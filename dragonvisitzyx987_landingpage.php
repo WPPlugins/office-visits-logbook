@@ -259,7 +259,7 @@
                     $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                     //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                     wp_safe_redirect($myurl, 302);
-                    exit();
+					exit();
                 }
             } else {
                 $dragon_visit_submitform_Result = 'This website can not use mysqli. Please contact website admin.';
@@ -270,7 +270,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
         } elseif(!empty($_POST['dragonvisitzyx987_hidden_security_editvisit'])) {
             if(!wp_verify_nonce($_POST['dragonvisitzyx987_hidden_security_editvisit'], 'dragonvisitzyx987_editvisit')) {
@@ -282,7 +282,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
             $current_user = wp_get_current_user();
             if($current_user === null || $current_user->data->ID === null || intval($current_user->data->ID) <= 0) {
@@ -294,7 +294,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
 
             $visitid_post = sanitize_text_field(strip_tags($_POST['id']));
@@ -310,7 +310,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
 
             $input = array_map(function($v){
@@ -329,7 +329,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
             $visittimein  = $input["visittimein"]  ? $input["visittimein"]  : '';
             $visittimeout = $input["visittimeout"] ? $input["visittimeout"] : '';
@@ -342,7 +342,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
             global $wpdb;
             require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
@@ -364,7 +364,7 @@
                     $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                     //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                     wp_safe_redirect($myurl, 302);
-                    exit();
+					exit();
                 } else {
                     if(intval($visit[0]->status) !== 1 || ($visit[0]->timeout !== '' && $visit[0]->timeout !== null)) {
                         $dragon_visit_submitform_Result =  "We update the visit record only when it is active and timeout is empty.";
@@ -375,7 +375,7 @@
                         $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                         //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                         wp_safe_redirect($myurl, 302);
-                        exit();
+				        exit();
                     }
                 }
 
@@ -437,7 +437,7 @@
                         $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                         //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                         wp_safe_redirect($myurl, 302);
-                        exit();
+				        exit();
                     }
                     $stmt->close();
                     $dragon_visit_submitform_Result = "";
@@ -448,7 +448,7 @@
                     $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                     //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                     wp_safe_redirect($myurl, 302);
-                    exit();
+				    exit();
                 } else {
                     $dragon_visit_submitform_Result = 'Nothing is updated.';
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
@@ -458,7 +458,7 @@
                     $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                     //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                     wp_safe_redirect($myurl, 302);
-                    exit();
+				    exit();
                 }
             } else {
                 $dragon_visit_submitform_Result = 'This website can not use mysqli. Please contact website admin.';
@@ -469,7 +469,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
         } elseif ((!empty($_POST['dragonvisitzyx987_hidden'])) && $_POST['dragonvisitzyx987_hidden'] === 'Y') {
             if((!empty($_POST['dragonvisitzyx987_setcookiebysubmitform'])) && $_POST['dragonvisitzyx987_setcookiebysubmitform'] === 'setcookiebysubmitform') {
@@ -481,7 +481,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
         }
     } elseif ($_SERVER['REQUEST_METHOD'] === 'GET') {
@@ -524,7 +524,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             } else {
                 if(intval($visit[0]->status) !== 1 || ($visit[0]->timeout !== '' && $visit[0]->timeout !== null)) {
                     $dragon_visit_submitform_Result =  "We update the visit record only when it is active and timeout is empty.";
@@ -535,7 +535,7 @@
                     $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                     //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                     wp_safe_redirect($myurl, 302);
-                    exit();
+				    exit();
                 }
             }
             $visit_temp = $wpdb->get_results("SELECT * from $table_name WHERE userid = " . intval($current_user->data->ID) . " AND id = " . $id . " LIMIT 1");
@@ -551,7 +551,7 @@
                 $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
                 //$referer = sanitize_text_field($_SERVER['HTTP_REFERER']);
                 wp_safe_redirect($myurl, 302);
-                exit();
+				exit();
             }
             $visit2_temp = $wpdb->get_results("SELECT * from $table_name WHERE id = " . $id);
             $visit2 = null;

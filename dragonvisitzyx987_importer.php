@@ -6,7 +6,7 @@
     Author: Ming's IT Services Ltd.
     Year: 2020-05-07
     Year: 2020-05-07
-    Version: 1.0
+    Version: 1.0.0.1
     All rights reserved.
     Author URI: https://www.mingsitservices.com/
     Disclaimer: While Ming's IT Services Ltd. makes every effort to deliver high quality products, we do not 
