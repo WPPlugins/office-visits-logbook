@@ -1852,7 +1852,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 </script>
 <div class="wrap">
 <?php echo "<h2>" . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</h2>"; ?>
-<p>This plugin helps you to record company office visitors' visit details.</p>
+<p>This plugin helps you to record company office visitors' visit details. To create a visit landing page, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. Please click "Documents" tab to learn more from the documentation file.</p>
 <?php if($userdetails[0]->canreadinadminpage !== '1') { ?>
     <p style="color:red;">You are not authorized to read this page. Please contact web admin.</p>
 <?php exit;} ?>

@@ -5,7 +5,7 @@ Tags: office, visit, visitor, log, logbook, sign in, sign out, log in, log out, 
 Requires at least: 5.4
 Tested up to: 6.1.1
 Requires PHP: 5.5 or higher
-Stable tag: 1.0.0.1
+Stable tag: 1.0.1
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
@@ -98,6 +98,8 @@ It can export visit records into an Excel file for download. It can also backup 
 The visitor management system market is increasing fast. According to this website https://www.globenewswire.com/news-release/2023/06/27/2695465/0/en/Global-Visitor-Management-System-Market-Size-To-Grow-USD-2-7-Billion-By-2032-CAGR-of-18-4.html, 
 Spherical Insights & Consulting published a report saying the global visitor management system market size was valued at USD 1.5 billion in 2022 and the worldwide visitor management system market size is expected to reach USD 2.7 billion by 2032.
 
+This plugin is very popular. It has been downloaded almost 1000 times in several months:
+https://wordpress.org/plugins/office-visits-logbook/advanced/
 
 == Installation ==
  
@@ -121,7 +123,9 @@ Spherical Insights & Consulting published a report saying the global visitor man
  
 == Changelog ==
  
-= 1.0 =
+= 1.0.1 =
+* Fix: Added the create new page image into the documentation_officevisitslogbook.docx and documentation_officevisitslogbook.pdf files.
+
  
 == Upgrade Notice ==
  

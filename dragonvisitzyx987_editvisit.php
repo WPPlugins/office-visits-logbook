@@ -145,7 +145,7 @@ a.filled {
                                 if(intval($visit->visittypeid) === intval($k)) {
                                    $selected = ' selected ';
                                 }
-                                echo "<option value='$k'" . $selected . ">$v</option>";
+                                echo "<option value='" . esc_html($k) . "'" . $selected . ">" . esc_html($v) . "</option>";
                             }
                         }
                     }
