@@ -1,6 +1,6 @@
 <script>
 var ajaxurl = "<?php echo admin_url('admin-ajax.php'); ?>";
-var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $myurl = strtok($protocol . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'], '?');if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo $myurl; ?>";            
+var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";           
 var dragonvisitzyx987_createVisit_nonce = "<?php echo wp_create_nonce('dragonvisitzyx987_createVisit'); ?>";
 function formSubmit(event) {
     event.preventDefault();
@@ -177,12 +177,13 @@ a.filled {
                 <br />
                 <input type="submit" id="submitcreatevisit" name="submit" class="btn btn-primary btn-lg bold" value="Submit" />
                 <input type="button" name="reset" class="btn btn-default btn-lg bold" onclick="resetVisitData();" value="Reset" style="background-color:grey;" />
-                <br/><br/><a class="btn btn-default btn-lg bold" role="button" tabindex="0" aria-label="cancel" href="<?php $protocol = is_ssl() ? 'https://' : 'http://';
-                    $myurl = strtok($protocol . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'], '?');
-                    if(substr($myurl, -1) === '/') {
-                        $myurl = substr($myurl, 0, -1);
-                    } 
-                    echo esc_html($myurl);?>" target="_self">CANCEL</a>
+                <br/><br/><a class="btn btn-default btn-lg bold" role="button" tabindex="0" aria-label="cancel" href="<?php 				
+		                    $protocol = is_ssl() ? 'https://' : 'http://'; 
+				            $urlparts = wp_parse_url(home_url()); 
+				            $domain = sanitize_text_field($urlparts['host']); 
+				            $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
+				            if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} 
+				            echo esc_html($myurl);?>" target="_self">CANCEL</a>
                 <p id="compose-error"></p>
             </div>            
         </div>

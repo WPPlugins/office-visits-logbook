@@ -6,7 +6,7 @@
     Author: Ming's IT Services Ltd.
     Year: 2020-05-07
     Year: 2020-05-07
-    Version: 1.0.1
+    Version: 1.0.2
     All rights reserved.
     Author URI: https://www.mingsitservices.com/
     Disclaimer: While Ming's IT Services Ltd. makes every effort to deliver high quality products, we do not 
@@ -21,7 +21,9 @@
                 even if Ming's IT Services Ltd. has been advised of the possibility of such damages.
     */
 global $wpdb; global $dragon_visit_dbResult;
-$dragon_visit_dbResult = '';$timezone='';
+$dragon_visit_dbResult = '';
+$timezone=get_option('timezone_string');
+if(!empty($timezone)){date_default_timezone_set($timezone);}
 $wp_dragonvisitzyx987_table_name = 'wp_dragonvisitzyx987';
 $charset_collate = $wpdb->get_charset_collate();
 
@@ -248,8 +250,8 @@ function dragonvisitzyx987_createTable_constant()
     $constant_name = 'AMOUNT_PER_PAGE';
     $constant_description = '10';
     $mytemp = $wpdb->query($wpdb->prepare("INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT '" . $constant_name . "' as name,'" . $constant_description . "' as value,1 as status,UTC_TIMESTAMP() as createtimeutc) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= '" . $constant_name . "') LIMIT 1;"));
-    $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'COMPANY_TIMEZONE' as name, 'America/New_York' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'COMPANY_TIMEZONE') LIMIT 1;";
-    dbDelta($sql);    
+    //$sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'COMPANY_TIMEZONE' as name, 'America/New_York' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'COMPANY_TIMEZONE') LIMIT 1;";
+    //dbDelta($sql);    
     $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'LANGUAGE' as name, 'en' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'LANGUAGE') LIMIT 1;";
     dbDelta($sql);
     $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'COMPANY_NAME' as name,'' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'COMPANY_NAME') LIMIT 1;";
@@ -259,7 +261,9 @@ function dragonvisitzyx987_createTable_constant()
 	$sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'USE_BOOTSTRAP_JS' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'USE_BOOTSTRAP_JS') LIMIT 1;";
     dbDelta($sql);	
 	$sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'USE_BOOTSTRAP_CSS' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'USE_BOOTSTRAP_CSS') LIMIT 1;";
-    dbDelta($sql);
+    dbDelta($sql);	
+	$sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH') LIMIT 1;";
+    dbDelta($sql);	
 }
 
 function dragonvisitzyx987_createTable_department()
@@ -541,7 +545,13 @@ function dragonvisitzyx987_getVisits_not_by_ajax($amountperpage, $pagenumber, $m
     $storedprocedure_name = $wp_dragonvisitzyx987_table_name. '_getVisitList';
     $fromdate = $fromdate === '' ? '1000-01-01' : $fromdate;
     $todate = $todate === '' ? '9999-12-31' : $todate;
-    $needToCallStoredProcedure = false;
+    $needToCallStoredProcedure = true;
+    $table_name = $table_name_prefix . '_users';
+    $sql = "SELECT value FROM $table_name3 WHERE status = 1 AND name = 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH' LIMIT 1 ";
+    $temp = $wpdb->get_results($sql);
+    if(!empty($temp)) {
+        $needToCallStoredProcedure = (($temp[0]->value) === '1' ? true : false);
+    }	
     if($searchname !== '' || $searchvisitreason !== '' || $visittypeid > 0 || $visitstatus >= 0 || $fromdate !== '1000-01-01' || $todate !== '9999-12-31') {
         $needToCallStoredProcedure = true;
     }
@@ -630,12 +640,12 @@ function dragonvisitzyx987_getVisits_not_by_ajax($amountperpage, $pagenumber, $m
                 }
             }
         }
-        //error_log("at 633, visits: " . json_encode($visits));
+        //error_log("at 641, visits: " . json_encode($visits));
         $result = [];
         $result["visit"] = $visits;
         $result["total"] = $total;
         $result["settings"] = $result3;
-        //error_log("at 638, result: " . json_encode($result));
+        //error_log("at 646, result: " . json_encode($result));
         return $result;
     }
     return [];
@@ -990,7 +1000,7 @@ function dragonvisitzyx987_getVisits()
             $result = [];
             $result["visit"] = $visits;
             $result["total"] = $total;
-            //error_log("at 993, result: " . json_encode($result));
+            //error_log("at 1001, result: " . json_encode($result));
             header("Content-Type: application/json");
             echo json_encode($result);
             exit();
@@ -1816,7 +1826,7 @@ function dragonvisitzyx987_getUsertypes()
             $result = [];
             $result["usertype"] = $usertypes;
             $result["total"] = $total;
-            //error_log("at 1819, result: " . json_encode($result));
+            //error_log("at 1827, result: " . json_encode($result));
             header("Content-Type: application/json");
             echo json_encode($result);
             exit();
@@ -2722,14 +2732,14 @@ function dragonvisitzyx987_editConstantvalue()
         $constantvalue = $constantvalue_temp;
 
         $constantvalue2 = "";
-        if($constantname === 'COMPANY_TIMEZONE' && ($constantvalue === '-1' || $constantvalue === '')) {
-            echo "Please choose a timezone.";exit();
-        }
-        if($constantname === 'COMPANY_TIMEZONE') {
-            $temp = explode("|", $constantvalue);
-            $constantvalue = $temp[0];
-            $constantvalue2 = $temp[1];
-        }
+        //if($constantname === 'COMPANY_TIMEZONE' && ($constantvalue === '-1' || $constantvalue === '')) {
+        //    echo "Please choose a timezone.";exit();
+        //}
+        //if($constantname === 'COMPANY_TIMEZONE') {
+        //    $temp = explode("|", $constantvalue);
+        //    $constantvalue = $temp[0];
+        //    $constantvalue2 = $temp[1];
+        //}
         if($constantvalue2 === "" || $constantvalue2 === null) {
             $constantvalue2 = "+00:00";
         }
@@ -2760,7 +2770,7 @@ function dragonvisitzyx987_editConstantvalue()
             }
             $stmt->close();
 
-            if($constantname === 'COMPANY_TIMEZONE' && $constantvalue2 !== '') {
+            /*if($constantname === 'COMPANY_TIMEZONE' && $constantvalue2 !== '') {
                 $query = "UPDATE $table_name SET value = ?, updatetimeutc = UTC_TIMESTAMP() WHERE name='COMPANY_TIMEZONE_HOURS' ";
                 $stmt = $wpdb->dbh->prepare($query);
                 $types = '';
@@ -2776,7 +2786,7 @@ function dragonvisitzyx987_editConstantvalue()
                     $finalresult .= 'Edit constant COMPANY_TIMEZONE_HOURS failed. ';
                 }
                 $stmt->close();
-            }
+            }*/
             if($finalresult === '') {$finalresult = 'Success';
             }
             echo $finalresult;
@@ -3436,10 +3446,10 @@ function dragonvisitzyx987_getConstantsByAjax()
             foreach ($constants as $constant) {
                 foreach ($constant as $key => $value) {
                     $constant[$key] = $value === null ? '' : deslash($value);
-                    if($key === 'name' && $value === 'COMPANY_TIMEZONE' && $constants[$counter]['value'] !== null && $constants[$counter]['value'] !== '') {
-                        date_default_timezone_set($constants[$counter]['value']);
-                        $timezone = $constants[$counter]['value'];
-                    }
+                    //if($key === 'name' && $value === 'COMPANY_TIMEZONE' && $constants[$counter]['value'] !== null && $constants[$counter]['value'] !== '') {
+                    //    date_default_timezone_set($constants[$counter]['value']);
+                    //    $timezone = $constants[$counter]['value'];
+                    //}
                 }
                 $counter++;
             }
@@ -4290,8 +4300,8 @@ function dragonvisitzyx987_deleteVisit()
                 $table_name = $table_name_prefix . '_visit';
                 $visit = $wpdb->get_results("SELECT * FROM $table_name WHERE status = 1 AND id = $visitid LIMIT 1");
                 $visit2 = $wpdb->get_results("SELECT * FROM $table_name WHERE id = $visitid LIMIT 1");
-                //error_log("at 4293, visit: " . json_encode($visit) . ", visit2: " . json_encode($visit2));
-                //error_log("at 4294, count visit2: ". count($visit2).", and count visit:" . count($visit) . ", userid: " . $visit->userid);
+                //error_log("at 4301, visit: " . json_encode($visit) . ", visit2: " . json_encode($visit2));
+                //error_log("at 4302, count visit2: ". count($visit2).", and count visit:" . count($visit) . ", userid: " . $visit->userid);
                 if(count($visit2) > 0 && count($visit) > 0 && intval($visit[0]->userid) === dragonvisitzyx987_getUID()) {
                     $wpdb->dbh->begin_transaction();
                     $result = $wpdb->query($wpdb->prepare("UPDATE $table_name SET status = 0 WHERE id = %d", $visitid));

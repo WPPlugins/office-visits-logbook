@@ -1,6 +1,6 @@
 <script>
 var ajaxurl = "<?php echo admin_url('admin-ajax.php'); ?>";
-var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $myurl = strtok($protocol . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'], '?');if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo $myurl; ?>";            
+var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";            
 var dragonvisitzyx987_editVisit_nonce = "<?php echo wp_create_nonce('dragonvisitzyx987_editVisit'); ?>";
 function formSubmit(event) {
     event.preventDefault();
@@ -136,7 +136,7 @@ a.filled {
                             $myassociatearray = [];
                             foreach($temp1 as $temp2) {
                                 $temp3 = empty($temp2) ? array('','') : explode('_',$temp2,2);
-                                $myassociatearray[$temp3[0]] = $temp3[1];
+                                $myassociatearray[$temp3[0]] = esc_html($temp3[1]);
                             }
                         
                         if (count($myassociatearray)){
@@ -191,11 +191,11 @@ a.filled {
                 <input type="submit" id="submiteditvisit" name="submit" class="btn btn-primary btn-lg bold" value="Submit" />
                 <input type="button" name="reset" class="btn btn-default btn-lg bold" onclick="resetVisitData();" value="Reset" style="background-color:grey;" />
                 <br/><br/><a class="btn btn-default btn-lg bold" role="button" tabindex="0" aria-label="cancel" href="<?php $protocol = is_ssl() ? 'https://' : 'http://';
-                    $myurl = strtok($protocol . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'], '?');
-                    if(substr($myurl, -1) === '/') {
-                        $myurl = substr($myurl, 0, -1);
-                    } 
-                    echo $myurl;?>" target="_self">CANCEL</a>
+				            $urlparts = wp_parse_url(home_url()); 
+				            $domain = sanitize_text_field($urlparts['host']); 
+				            $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
+				            if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} 
+				            echo esc_html($myurl);?>" target="_self">CANCEL</a>
                 <p id="compose-error"></p>
             </div>            
         </div>

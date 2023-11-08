@@ -19,7 +19,8 @@
     global $dragon_visit_dbResult;
     global $user_ID;
     $dragon_visit_dbResult = null;
-    $timezone='';
+    $timezone=get_option('timezone_string');
+    if(!empty($timezone)){date_default_timezone_set($timezone);}
     $current_user = wp_get_current_user();
     if($current_user === null || $current_user->data->ID === null || intval($current_user->data->ID) <= 0) {
         echo "Invalid User.";exit;
@@ -1364,7 +1365,7 @@ function dragonvisitzyx987_getConstantsList() {
             <?php } ?>                
             tempRows += '<tr><td>'+ temp_button + '</td><td>' + dragonvisitzyx987_validString(objArr[i].id) + '</td><td>' + temp_name + '</td>';
             if(temp_name === 'COMPANY_TIMEZONE') {
-                tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span>';
+                /*tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span>';
                 tempRows += '<select class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
                 
                 //tempRows += '<option value="-1">Please choose one...</option>';
@@ -1452,7 +1453,7 @@ function dragonvisitzyx987_getConstantsList() {
                 tempRows += '</select>';                    
                 
                 tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ',\'COMPANY_TIMEZONE\');" /></td>';                    
-                jQuery('span#dragonvisit_form_3_5_1_backup_timezone').text(dragonvisitzyx987_validString(objArr[i].value));
+                jQuery('span#dragonvisit_form_3_5_1_backup_timezone').text(dragonvisitzyx987_validString(objArr[i].value));*/
             } else if(temp_name === 'DBBACKUP_FREQUENCY') {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span>';
                 tempRows += '<select class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
@@ -1495,6 +1496,16 @@ function dragonvisitzyx987_getConstantsList() {
                 tempRows += '</select>';
 
                 tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ',\'USE_BOOTSTRAP_CSS\');" /></td>';
+            } else if(temp_name === 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH') {
+                tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value === '1' ? 'yes' : 'no') + '</span>';
+                tempRows += '<select class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
+                
+                //tempRows += '<option value="-1">Please choose one...</option>';
+                tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].value) === '1' ? 'selected' : '') + '>Yes</option>';
+                tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].value) === '0' ? 'selected' : '') + '>No</option>';
+                tempRows += '</select>';
+
+                tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ',\'SHOW_ALL_VISITS_WHEN_NOT_SEARCH\');" /></td>';
             } else {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span><input class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].value) + '" /><input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';
             }
@@ -2557,7 +2568,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 <div id="dragonvisit_tabs_4">    
     <?php echo "<h3>" . __( '7. Constant:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <div id="dragonvisit_constant_container">
-		<p style="color:red;font-weight:bold;">For this plugin to get your company's current local date, you must set value for COMPANY_TIMEZONE in this table.</p>	
+		<p style="color:red;font-weight:bold;">For this plugin to get your company's current local date, you must set the timezone value correctly. You can edit the timezone at Dashboard -> Settings -> General -> Timezone -> check if the value has been set correctly.</p>	
         Total constants: <span id="totalconstantquantity"></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_constantlist_loader" alt="loading" style="display:none;" />
         <table class="table table-bordered table-striped table-hover">
             <thead>
