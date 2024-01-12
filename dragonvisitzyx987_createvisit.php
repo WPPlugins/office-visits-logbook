@@ -1,5 +1,5 @@
 <script>
-var ajaxurl = "<?php echo admin_url('admin-ajax.php'); ?>";
+var ajaxurl = "<?php echo esc_html(admin_url('admin-ajax.php')); ?>";
 var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";           
 var dragonvisitzyx987_createVisit_nonce = "<?php echo wp_create_nonce('dragonvisitzyx987_createVisit'); ?>";
 function formSubmit(event) {

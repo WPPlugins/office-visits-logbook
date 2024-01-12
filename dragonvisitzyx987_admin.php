@@ -551,7 +551,7 @@ function dragonvisitzyx987_getTypesList(pagenumber) {
             tempRows += '<option value="-1">Please choose one...</option>';
             <?php foreach ($activetypecategories as $typecategory) { ?>
             <?php $typecategory_status_temp = $typecategory->status === '1' ? '' : 'color:grey;'; ?>
-            tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].typecategoryid) === <?php echo $typecategory->id === null ? 0 : $typecategory->id; ?> ? 'selected' : '') + " value='<?php echo $typecategory->id; ?>' style='<?php echo esc_html($typecategory_status_temp); ?>'><?php echo esc_html($typecategory->name); ?></option>";
+            tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].typecategoryid) === <?php echo $typecategory->id === null ? 0 : intval($typecategory->id); ?> ? 'selected' : '') + " value='<?php echo intval($typecategory->id); ?>' style='<?php echo esc_html($typecategory_status_temp); ?>'><?php echo esc_html($typecategory->name); ?></option>";
             <?php } ?>                
             tempRows += '</select></div>';                
             tempRows += '</td>';
@@ -1013,7 +1013,7 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             tempRows += '<select name="dragonvisit_user_reportto_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_reportto_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Please choose one...</option>';
             <?php foreach ($activeWPusers as $user) { ?>
-            tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].reportto) === <?php echo $user->ID === null ? 0 : $user->ID; ?> ? 'selected' : '') + " value='<?php echo $user->ID; ?>' ><?php echo esc_html($user->fullname) . ' (' . esc_html($user->ID) . ')'; ?></option>";
+            tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].reportto) === <?php echo $user->ID === null ? 0 : intval($user->ID); ?> ? 'selected' : '') + " value='<?php echo intval($user->ID); ?>' ><?php echo esc_html($user->fullname) . ' (' . intval($user->ID) . ')'; ?></option>";
             <?php } ?>                
             tempRows += '</select></div>';                
             tempRows += '</td>';
@@ -1023,7 +1023,7 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             tempRows += '<option value="-1">Please choose one...</option>';
             <?php foreach ($activeroles as $role) { ?>
             <?php $role_status_temp = $role->status === '1' ? '' : 'color:grey;'; ?>
-            tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].roleid) === <?php echo $role->id === null ? 0 : $role->id; ?> ? 'selected' : '') + " value='<?php echo $role->id; ?>' style='<?php echo esc_html($role_status_temp); ?>'><?php echo esc_html($role->name); ?></option>";
+            tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].roleid) === <?php echo $role->id === null ? 0 : intval($role->id); ?> ? 'selected' : '') + " value='<?php echo intval($role->id); ?>' style='<?php echo esc_html($role_status_temp); ?>'><?php echo esc_html($role->name); ?></option>";
             <?php } ?>                
             tempRows += '</select></div>';                
             tempRows += '</td>';                                
@@ -1033,7 +1033,7 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             tempRows += '<option value="-1">Please choose one...</option>';
             <?php foreach ($activedepartments as $department) { ?>
             <?php $department_status_temp = $department->status === '1' ? '' : 'color:grey;'; ?>
-            tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].departmentid) === <?php echo $department->id === null ? 0 : $department->id; ?> ? 'selected' : '') + " value='<?php echo $department->id; ?>' style='<?php echo esc_html($department_status_temp); ?>'><?php echo esc_html($department->name); ?></option>";
+            tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].departmentid) === <?php echo $department->id === null ? 0 : intval($department->id); ?> ? 'selected' : '') + " value='<?php echo intval($department->id); ?>' style='<?php echo esc_html($department_status_temp); ?>'><?php echo esc_html($department->name); ?></option>";
             <?php } ?>                
             tempRows += '</select></div>';                
             tempRows += '</td>';                
@@ -1791,7 +1791,7 @@ function dragonvisitzyx987_submitConstantValue(textboxid, constantid, constantna
     var myvalue = jQuery('#' + textboxid).val();
     var myname = ((typeof constantname === 'undefined') ? '' : (constantname === null ? '' : constantname));
     
-    var mypluginurl = "<?php $protocol = stripos($_SERVER['SERVER_PROTOCOL'],'https') === 0 ? 'https://' : 'http://'; echo $protocol . $_SERVER['HTTP_HOST'];  ?>";                    
+    var mypluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . strip_tags(sanitize_text_field($_SERVER['REQUEST_URI'])), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";                   
     jQuery.ajax({
         type: "POST",
         url: ajaxurl,
@@ -1897,7 +1897,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                 <?php
                 if(!empty($activevisittypes)){
                     foreach ($activevisittypes as $type){
-                        echo "<option value='" . esc_html($type->id) . "'>" . esc_html($type->name) . ' (' . esc_html($type->typecategoryname) . ")</option>";
+                        echo "<option value='" . intval($type->id) . "'>" . esc_html($type->name) . ' (' . esc_html($type->typecategoryname) . ")</option>";
                     }
                 }
                 ?>            
@@ -1976,7 +1976,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '2. Type Category:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '2.1 Create a new type category', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form2_1" method="post" action="<?php echo str_replace( '%7E', '~', $_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form2_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addTypecategory"); ?>">                
         <p><?php _e("Type Category Name *: " ); ?><input type="text" name="dragonvisitzyx987_addtypecategoryname" value="" size="100"><?php _e(" e.g. Cancelled" ); ?></p>
@@ -2058,14 +2058,14 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '3. Type:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '3.1 Create a new type', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form3_1" method="post" action="<?php echo str_replace( '%7E', '~', $_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form3_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addType"); ?>">        
         <p><?php _e("Type category *: "); ?>
         <select id="dragonvisitzyx987_addtypetypecategory"  name="dragonvisitzyx987_addtypetypecategory" class="presetto_1">
            <option value="-1">Please choose one...</option>
            <?php foreach ($activetypecategories as $typecategory) { ?>
-           <option value="<?php echo $typecategory->id; ?>" ><?php echo esc_html($typecategory->name); ?></option>
+           <option value="<?php echo intval($typecategory->id); ?>" ><?php echo esc_html($typecategory->name); ?></option>
            <?php } ?>
          </select></p>
         
@@ -2151,7 +2151,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '4. Role:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '4.1 Create a new role', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form4_1" method="post" action="<?php echo str_replace( '%7E', '~', $_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form4_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addRole"); ?>">
                 
@@ -2234,7 +2234,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '5. Department:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" . __( '5.1 Create a new department', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form5_1" method="post" action="<?php echo str_replace( '%7E', '~', $_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form5_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addDepartment"); ?>">
                 
@@ -2317,7 +2317,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '6. User:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" . __( '6.1 Create a new user', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form6_1" method="post" action="<?php echo str_replace( '%7E', '~', $_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form6_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addUser"); ?>">
                 
@@ -2327,7 +2327,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <select name="dragonvisitzyx987_adduserid"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeWPusers as $user) { ?>
-           <option value="<?php echo $user->ID; ?>" style=""><?php echo esc_html($user->fullname) . " (" . $user->ID . ")"; ?></option>
+           <option value="<?php echo intval($user->ID); ?>" style=""><?php echo esc_html($user->fullname) . " (" . intval($user->ID) . ")"; ?></option>
            <?php } ?>        
         </select></p>
         
@@ -2335,7 +2335,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <select name="dragonvisitzyx987_adduserreportto"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeWPusers as $user) { ?>
-           <option value="<?php echo $user->ID; ?>" style=""><?php echo esc_html($user->fullname) . " (" . $user->ID . ")"; ?></option>
+           <option value="<?php echo intval($user->ID); ?>" style=""><?php echo esc_html($user->fullname) . " (" . intval($user->ID) . ")"; ?></option>
            <?php } ?>        
         </select></p>
         
@@ -2375,7 +2375,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <select name="dragonvisitzyx987_adduserrole"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeroles as $role) { ?>
-           <option value="<?php echo $role->id; ?>" style="<?php echo $role->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($role->name) . " (" . $role->id . ")"; ?></option>
+           <option value="<?php echo intval($role->id); ?>" style="<?php echo $role->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($role->name) . " (" . intval($role->id) . ")"; ?></option>
            <?php } ?>        
         </select></p>
         
@@ -2383,7 +2383,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <select name="dragonvisitzyx987_adduserdepartment"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activedepartments as $department) { ?>
-           <option value="<?php echo $department->id; ?>" style="<?php echo $department->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($department->name) . " (" . $department->id . ")"; ?></option>
+           <option value="<?php echo intval($department->id); ?>" style="<?php echo $department->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($department->name) . " (" . intval($department->id) . ")"; ?></option>
            <?php } ?>        
         </select></p>        
         
@@ -2418,7 +2418,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <select id="dragonvisit_user_userid" name="dragonvisit_user_userid" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeWPusers as $user) { ?>
-           <option value="<?php echo $user->ID; ?>" style=""><?php echo esc_html($user->fullname) . " (" . $user->ID . ")"; ?></option>
+           <option value="<?php echo intval($user->ID); ?>" style=""><?php echo esc_html($user->fullname) . " (" . intval($user->ID) . ")"; ?></option>
            <?php } ?>        
         </select></p>
 
@@ -2430,7 +2430,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <select id="dragonvisit_user_reportto" name="dragonvisit_user_reportto" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeWPusers as $user) { ?>
-           <option value="<?php echo $user->ID; ?>" style=""><?php echo esc_html($user->fullname) . " (" . $user->ID . ")"; ?></option>
+           <option value="<?php echo intval($user->ID); ?>" style=""><?php echo esc_html($user->fullname) . " (" . intval($user->ID) . ")"; ?></option>
            <?php } ?>        
         </select></p>
         
@@ -2470,7 +2470,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <select id="dragonvisit_user_roleid" name="dragonvisit_user_roleid" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeroles as $role) { ?>
-           <option value="<?php echo $role->id; ?>" style="<?php echo $role->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($role->name) . " (" . $role->id . ")"; ?></option>
+           <option value="<?php echo intval($role->id); ?>" style="<?php echo $role->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($role->name) . " (" . intval($role->id) . ")"; ?></option>
            <?php } ?>        
         </select></p>
         
@@ -2478,7 +2478,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <select id="dragonvisit_user_departmentid" name="dragonvisit_user_departmentid" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activedepartments as $department) { ?>
-           <option value="<?php echo $department->id; ?>" style="<?php echo $department->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($department->name) . " (" . $department->id . ")"; ?></option>
+           <option value="<?php echo intval($department->id); ?>" style="<?php echo $department->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($department->name) . " (" . intval($department->id) . ")"; ?></option>
            <?php } ?>        
         </select></p>        
 
@@ -2677,7 +2677,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 <div id="dragonvisit_tabs_6">
     <p>Attention: The old stored procedures will be dropped. Then the new stored procedures will be created.</p>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form_3_7_14" method="post" action="<?php echo str_replace( '%7E', '~', $_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form_3_7_14" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_dropAllStoredprocedures"); ?>">        
         <p class="submit">

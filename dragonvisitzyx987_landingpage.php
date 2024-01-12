@@ -708,7 +708,7 @@
     }
     get_header(); ?>
 <script>
-var mytemp = "<?php echo dragonvisitzyx987_getConstants('LANGUAGE'); ?>", mylang = "en", mytrans = {};
+var mytemp = "<?php echo esc_html(dragonvisitzyx987_getConstants('LANGUAGE')); ?>", mylang = "en", mytrans = {};
 if(mytemp === "bp") {
     mylang = "pt";
 } else if(mytemp === "zhs" || mytemp === "zht") {
@@ -1129,17 +1129,17 @@ function master_impersonate(element, id, name) {
 <meta http-equiv="Content-Type" content="<?php bloginfo( 'html_type' ); ?>; charset=<?php bloginfo( 'charset' ); ?>" />
 <noscript>Your browser does not support JavaScript! Please enable Javascript in your browser and refresh the page!</noscript>
 <script>
-var ajaxurl = "<?php echo admin_url('admin-ajax.php'); ?>";
+var ajaxurl = "<?php echo esc_html(admin_url('admin-ajax.php')); ?>";
 var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo $myurl; ?>";
 var dragonvisitzyx987_deleteVisit_nonce = "<?php echo wp_create_nonce('dragonvisitzyx987_deleteVisit'); ?>";
-var b1n9j5t7R9P1 = <?php $current_user = wp_get_current_user(); echo $current_user->data->ID === null ? 0 : $current_user->data->ID; ?>;
+var b1n9j5t7R9P1 = <?php $current_user = wp_get_current_user(); echo $current_user->data->ID === null ? 0 : intval($current_user->data->ID); ?>;
 var b1n9j5t7R9P2 = <?php $temp_user = json_decode($_SESSION["dragonvisitzyx987_user"], true); $temp_data = empty($temp_user) ? array() : (empty($temp_user["data"]) ? array() : $temp_user["data"]); echo empty($temp_data) ? 0 : (empty($temp_data["ID"]) ? 0 : esc_html(sanitize_text_field($temp_data["ID"])));  ?>;
 var settings =  <?php echo json_encode($settings);  ?>;
 var pg_onload = <?php echo intval($pagenumber); ?>;
 var st_onload = "<?php echo esc_html($mysortby); ?>";
 var o_onload = "<?php echo esc_html($myorder);  ?>";
 var a_onload = "<?php echo intval($amountperpage); ?>";
-var totalpagenumber_onload = <?php echo $amountperpage === 0 ? 1 : ceil($total / $amountperpage); ?>;
+var totalpagenumber_onload = <?php echo $amountperpage === 0 ? 1 : ceil(intval($total) / intval($amountperpage)); ?>;
 var searchIsReset = false;
 if(settings.length ===0) {
     alert("Setting is empty. Please contact web admin.");
@@ -1612,7 +1612,7 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
         }
     } ?>
     </div><br/>
-    <p tabindex="0" style="text-align:right !important;margin-right: 1.25rem !important;">You are logged in as <?php echo $current_user->data->user_login; ?></p>
+    <p tabindex="0" style="text-align:right !important;margin-right: 1.25rem !important;">You are logged in as <?php echo esc_html($current_user->data->user_login); ?></p>
     <p tabindex="0" style="color:red;font-size:2rem;font-weight:bold;text-align:center;" id="dragonvisit_message">Click the "CREATE VISIT" button to create your visit.</p>
     <p tabindex="0" style="color:red;font-size:2rem;font-weight:bold;text-align:center;">Enter your name and other info to find your visit.</p>
     <p tabindex="0" style="color:red;font-size:2rem;font-weight:bold;text-align:center;">A visit record can be updated only when it is active and timeout is empty.</p>

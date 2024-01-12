@@ -3,9 +3,9 @@ Contributors: Ming's IT Services Ltd.
 Donate link: https://paypal.me/mingsitservices?country.x=CA&locale.x=en_US
 Tags: office, visit, visitor, log, logbook, sign in, sign out, log in, log out, accessibility, plugin, wordpress, PHP, jQuery
 Requires at least: 5.4
-Tested up to: 6.3
+Tested up to: 6.4
 Requires PHP: 5.5 or higher
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
