@@ -3,9 +3,9 @@ Contributors: Ming's IT Services Ltd.
 Donate link: https://paypal.me/mingsitservices?country.x=CA&locale.x=en_US
 Tags: office, visit, visitor, log, logbook, sign in, sign out, log in, log out, accessibility, plugin, wordpress, PHP, jQuery
 Requires at least: 5.4
-Tested up to: 6.4
+Tested up to: 6.5.4
 Requires PHP: 5.5 or higher
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
@@ -43,7 +43,9 @@ For the best user experience, we recommend you to use this plugin in a desktop c
 
 For this plugin to get your company's current local date, you must set the timezone value correctly. You can edit the timezone at Dashboard -> Settings -> General -> Timezone -> check if the value has been set correctly.
 
-To create a visit landing page, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template.
+After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. 
+
+When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. 
 
 Documentation file is in the root folder with the name documentation_officevisitslogbook.pdf. Please follow the instructions in the file to install this plugin.
 
@@ -126,6 +128,9 @@ https://wordpress.org/plugins/office-visits-logbook/advanced/
  
  
 == Changelog ==
+
+= 1.1.0 =
+* New: From now on, by default, when you activate this plugin, it will automatically create a visit landing page for you. You do not need to copy the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates if you are using the twentytwenty theme. For some themes, if it does not automatically create a visit landing page for you, you still need to add this plugin root folder template-officevisitslogbook.php file to your template folder. 
 
 = 1.0.2 =
 * Updated: For this plugin to get your company's current local date, you must set the timezone value correctly. You can edit the timezone at Dashboard -> Settings -> General -> Timezone -> check if the value has been set correctly.

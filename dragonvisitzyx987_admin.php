@@ -1791,7 +1791,7 @@ function dragonvisitzyx987_submitConstantValue(textboxid, constantid, constantna
     var myvalue = jQuery('#' + textboxid).val();
     var myname = ((typeof constantname === 'undefined') ? '' : (constantname === null ? '' : constantname));
     
-    var mypluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . strip_tags(sanitize_text_field($_SERVER['REQUEST_URI'])), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";                   
+    var mypluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . strip_tags(sanitize_text_field($_SERVER['REQUEST_URI'])), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";                 
     jQuery.ajax({
         type: "POST",
         url: ajaxurl,
@@ -1862,8 +1862,27 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 }    
 </script>
 <div class="wrap">
-<?php echo "<h2>" . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</h2>"; ?>
-<p>This plugin helps you to record company office visitors' visit details. To create a visit landing page, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. Please click "Documents" tab to learn more from the documentation file.</p>
+<?php 
+    // Search for an existing page with the specified page slug.
+    $slug = 'officevisitslogbook';
+    $valid_pages_found = $wpdb->get_results( $wpdb->prepare( "SELECT guid FROM $wpdb->posts WHERE post_type='page' AND post_status NOT IN ( 'pending', 'trash', 'future', 'auto-draft' )  AND post_name = %s;", $slug ) );
+    if ( count($valid_pages_found) > 1 ) {
+        echo '<h2 style="text-decoration: none;font-weight: bold;">' . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</h2>";
+        echo "<p style='color:red !important;'>" . __( "More than one visit page were created:", "dragonvisit_trdom" ) . "</p>";
+        $pagecounter = 1;
+        foreach( $valid_pages_found as $page ) {
+            echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Page ' . $pagecounter . ': ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
+            $pagecounter ++;
+        }
+    } else if ( count($valid_pages_found) == 1 ) {
+        foreach( $valid_pages_found as $page ) {
+            echo '<h2><a target="_blank" style="text-decoration: none;font-weight: bold;" href=' . $page->guid . ">" . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</a></h2>";
+        }
+    } else {
+        echo '<h2 style="text-decoration: none;font-weight: bold;">' . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</h2>"; 
+    }
+?>
+<p>This plugin helps you to record company office visitors' visit details. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. Please click "Documents" tab to learn more from the documentation file.</p>
 <?php if($userdetails[0]->canreadinadminpage !== '1') { ?>
     <p style="color:red;">You are not authorized to read this page. Please contact web admin.</p>
 <?php exit;} ?>

@@ -2,10 +2,10 @@
     /*
     Plugin Name: Office Visits Logbook
     Plugin URI:
-    Description: A WordPress plugin to record company office visits. It will save office visitor's name, visit reason, visit type, visit date, time in and time out into database. To create a visit landing page, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. Please read the documents in the admin plugin setting page before using this software.
+    Description: A WordPress plugin to record company office visits. It will save office visitor's name, visit reason, visit type, visit date, time in and time out into database. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. Please read the documents in the admin plugin setting page before using this software.
     Author: Ming's IT Services Ltd.
     Year: 2020-05-07
-    Version: 1.0.3
+    Version: 1.1.0
     All rights reserved.
     Author URI: https://www.mingsitservices.com/
     Disclaimer: While Ming's IT Services Ltd. makes every effort to deliver high quality products, we do not 
@@ -66,8 +66,8 @@ function dragonvisitzyx987_users_already_has_admin_user()
 
 function dragonvisitzyx987_createFirstAdminUser()
 {
-	global $wpdb;
-	$current_user = wp_get_current_user();
+    global $wpdb;
+    $current_user = wp_get_current_user();
     if($current_user === null || $current_user->data->ID === null || intval($current_user->data->ID) <= 0) {
         echo "Invalid User.";exit;
     }    
@@ -257,11 +257,11 @@ function dragonvisitzyx987_createTable_constant()
     dbDelta($sql);
     $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'COMPANY_ADDRESS' as name,'' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'COMPANY_ADDRESS') LIMIT 1;";
     dbDelta($sql);
-	$sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'USE_BOOTSTRAP_JS' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'USE_BOOTSTRAP_JS') LIMIT 1;";
+    $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'USE_BOOTSTRAP_JS' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'USE_BOOTSTRAP_JS') LIMIT 1;";
     dbDelta($sql);	
-	$sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'USE_BOOTSTRAP_CSS' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'USE_BOOTSTRAP_CSS') LIMIT 1;";
+    $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'USE_BOOTSTRAP_CSS' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'USE_BOOTSTRAP_CSS') LIMIT 1;";
     dbDelta($sql);	
-	$sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH') LIMIT 1;";
+    $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH') LIMIT 1;";
     dbDelta($sql);	
 }
 
@@ -462,6 +462,44 @@ function dragonvisitzyx987_createView()
 {
 }
 
+function dragonvisitzyx987_createWebpage()
+{
+    global $wpdb;
+    $title =   "Office Visits Log Book";
+    $slug = 'officevisitslogbook';
+
+    // Search for an existing page with the specified page slug.
+    $valid_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status NOT IN ( 'pending', 'trash', 'future', 'auto-draft' )  AND post_name = %s LIMIT 1;", $slug ) );
+    if ( $valid_page_found ) {
+        return $valid_page_found;
+    }
+    
+    // Search for a matching valid trashed page with the specified page slug.
+    $trashed_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status = 'trash' AND post_name = %s LIMIT 1;", $slug ) );
+
+    if ( $trashed_page_found ) {
+        $page_id   = $trashed_page_found;
+        $page_data = array(
+            'ID'          => $page_id,
+            'post_status' => 'publish',
+        );
+        wp_update_post( $page_data );
+        return $page_id;
+    } else {
+        $postData = array(
+            'post_title' => $title,
+            'post_name' => $slug,
+            'post_status' => 'publish',
+            'post_content' => '',
+            'post_author' => $current_user->data->ID,
+            'post_type'         =>   'page',
+            'post_category' => array()
+        );
+        $page_id = wp_insert_post($postData);	
+        return $page_id;
+    }
+}
+
 function dragonvisitzyx987_create_db()
 {
     global $wpdb;global $wp_dragonvisitzyx987_table_name;global $charset_collate;
@@ -478,8 +516,11 @@ function dragonvisitzyx987_create_db()
 
     dragonvisitzyx987_createView();
     dragonvisitzyx987_createStoredProcedure();
-	dragonvisitzyx987_createFirstAdminUser();
+    dragonvisitzyx987_createFirstAdminUser();
     dragonvisitzyx987_additional_creation();
+
+    //create a new web page for this plugin
+    dragonvisitzyx987_createWebpage();
 }
 
 register_activation_hook(__FILE__, 'dragonvisitzyx987_create_db');
@@ -495,6 +536,16 @@ function dragonvisitzyx987_admin_actions()
 }
 
 add_action('admin_menu', 'dragonvisitzyx987_admin_actions');
+
+function dragonvisitzyx987_redirect_requests($query)
+{
+    //error_log("at 543, wp_query: " . json_encode($query));
+    $currentPost = $query->get_queried_object();
+    //error_log("at 545, current Post: " . json_encode($currentPost));
+    if($currentPost->post_name !== 'officevisitslogbook') {return;}	
+    dragonvisitzyx987_showLandingPage();
+}
+add_action('parse_query', 'dragonvisitzyx987_redirect_requests', 10, 1);
 
 function dragonvisitzyx987_validateDate($date, $format = 'Y-m-d H:i:s')
 {
@@ -1120,7 +1171,7 @@ function dragonvisitzyx987_saveTypecategory()
         $typecategoryid = empty($_POST['id']) ? 0 : intval($_POST['id']);
 
         if($typecategoryid <= 0 || $_POST['status'] === null || $_POST['status'] === '') {
-			echo "Invalid id.";exit();
+            echo "Invalid id.";exit();
         }
 
         $typecategoryname_temp = $_POST['name'] === null ? '' : strip_tags($_POST['name']);
