@@ -5,7 +5,7 @@ Tags: office, visit, visitor, log, logbook, sign in, sign out, log in, log out, 
 Requires at least: 5.4
 Tested up to: 6.5.4
 Requires PHP: 5.5 or higher
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
@@ -128,6 +128,10 @@ https://wordpress.org/plugins/office-visits-logbook/advanced/
  
  
 == Changelog ==
+
+= 1.1.1 =
+* Updated: Small changes - 1. Removed white spaces. 2. Replaced sanitize_text_field($_SERVER['REQUEST_URI']) with sanitize_url($_SERVER['REQUEST_URI']).
+* Updated: Replaced sanitize_url($_SERVER['REQUEST_URI']) with esc_html($_SERVER['REQUEST_URI']).
 
 = 1.1.0 =
 * New: From now on, by default, when you activate this plugin, it will automatically create a visit landing page for you. You do not need to copy the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates if you are using the twentytwenty theme. For some themes, if it does not automatically create a visit landing page for you, you still need to add this plugin root folder template-officevisitslogbook.php file to your template folder. 

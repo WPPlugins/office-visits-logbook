@@ -4,17 +4,17 @@
         setcookie('dragon_visit_submitform_Result', '', time() - 42000, '/', '', true, true);
         unset($_COOKIE['dragon_visit_submitform_Result']);
     }
-	$activeconstants = dragonvisitzyx987_getAllSettings(true);
+    $activeconstants = dragonvisitzyx987_getAllSettings(true);
     $settings = [];
-	$settings["USE_BOOTSTRAP_JS"] = '1';
-	$settings["USE_BOOTSTRAP_CSS"] = '1';
-	foreach ($activeconstants as $constant) { 
-	    if($constant->name === 'USE_BOOTSTRAP_JS') {
-			$settings["USE_BOOTSTRAP_JS"] = $constant->value;
-		}elseif($constant->name === 'USE_BOOTSTRAP_CSS') {
-			$settings["USE_BOOTSTRAP_CSS"] = $constant->value;
-		}
-	}
+    $settings["USE_BOOTSTRAP_JS"] = '1';
+    $settings["USE_BOOTSTRAP_CSS"] = '1';
+    foreach ($activeconstants as $constant) { 
+        if($constant->name === 'USE_BOOTSTRAP_JS') {
+            $settings["USE_BOOTSTRAP_JS"] = $constant->value;
+        }elseif($constant->name === 'USE_BOOTSTRAP_CSS') {
+            $settings["USE_BOOTSTRAP_CSS"] = $constant->value;
+        }
+    }
     wp_enqueue_script('jquery');
     wp_enqueue_script('jquery-ui');
     wp_enqueue_script('jquery-ui-dialog'); 
@@ -28,15 +28,15 @@
     wp_enqueue_script('jquery-ui-droppable2', includes_url() . 'js/jquery/ui/droppable.min.js');
     wp_enqueue_script('jquery-ui-datepicker2', includes_url() . 'js/jquery/ui/datepicker.min.js');
     wp_enqueue_script('jquery-ui-datetimepicker2', plugins_url('js/jquery.datetimepicker.full.min.js', __FILE__ ));
-	if($settings["USE_BOOTSTRAP_JS"] === '1') {
+    if($settings["USE_BOOTSTRAP_JS"] === '1') {
         wp_enqueue_script('custom-script-bootstrap', plugins_url('bootstrap/js/bootstrap.min.js', __FILE__ ));
-	}
+    }
     wp_enqueue_script('custom-script-visit', plugins_url('js/visit.js', __FILE__ ));
     function high_priority_style2($mysettings) {
-		if($mysettings["USE_BOOTSTRAP_CSS"] === '1') {
+        if($mysettings["USE_BOOTSTRAP_CSS"] === '1') {
             wp_enqueue_style('bootstrap', plugins_url('bootstrap/css/bootstrap.min.css', __FILE__ ));
             wp_enqueue_style('bootstrap-icons', plugins_url('bootstrap/css/bootstrap-icons.css', __FILE__ ));
-		}
+        }
         wp_enqueue_style('jquery-ui2', plugins_url('css/jquery-ui.css', __FILE__ ));
         wp_enqueue_style('jquery-datetimepicker2', plugins_url('css/jquery.datetimepicker.min.css', __FILE__ ));
         wp_enqueue_style('dragonvisit', plugins_url('css/dragonvisit.css?v=' . date('Ymd'), __FILE__ ));

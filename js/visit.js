@@ -77,68 +77,68 @@ function getGMTTime(mydate) {
 }
 
 function submitVisitData(formid, submitbuttonid) {
-	if(formid ==='') {return "Form id is emtpy.";}
-	var vtype = jQuery.trim(jQuery("select#visittypeid").val());
-	var vtypeid = parseInt(vtype) || 0;
+    if(formid ==='') {return "Form id is emtpy.";}
+    var vtype = jQuery.trim(jQuery("select#visittypeid").val());
+    var vtypeid = parseInt(vtype) || 0;
     var vname = jQuery.trim(jQuery("input#visitorname").val());
     var vreason = jQuery.trim(jQuery("textarea#visitreason").val());
-	var vtimein = jQuery.trim(jQuery("input#visittimein").val());
-	var vtimeout = jQuery.trim(jQuery("input#visittimeout").val());
-	var vdate = '';
-	if(jQuery("input#visitdate").length > 0) {
-		vdate =jQuery.trim(jQuery("input#visitdate").val());
-	}
-	
-    if(vtype === '-1' || vtypeid <= 0 || vname === '' || vtimein === '' || (formid === 'editvisit' && vdate === '')) {
-		return alert("Please enter all the required information.");
-	}
-	//validate date
-	if(formid === 'editvisit') {
-		if(!isValidDate(vdate)) {
-			return alert("Visit date is not valid.");
-		}		
-	}
-	
-	//validate timein, timeout
-	var startTimeWrongDateFormat = false;
-	var regex=new RegExp("^[0-2][0-9][:][0-5][0-9]$");
-	var dateOk=regex.test(vtimein);
-	if(!dateOk) {
-		startTimeWrongDateFormat = true;					
-	}
-	var temp01 = parseFloat(vtimein.replace(':', '.'));
-	if(temp01 < 0 || temp01 > 24.0) {
-		startTimeWrongDateFormat = true;
-	}	
-	if(startTimeWrongDateFormat) {
-		return alert("Start time has wrong format.");
-	}
+    var vtimein = jQuery.trim(jQuery("input#visittimein").val());
+    var vtimeout = jQuery.trim(jQuery("input#visittimeout").val());
+    var vdate = '';
+    if(jQuery("input#visitdate").length > 0) {
+        vdate =jQuery.trim(jQuery("input#visitdate").val());
+    }
 
-	if(vtimeout !== '') {
-		var endTimeWrongDateFormat = false;
-		var dateOk2=regex.test(vtimeout);
-		if(!dateOk2) {
-			endTimeWrongDateFormat = true;					
-		}
-		var temp02 = parseFloat(vtimeout.replace(':', '.'));
-		if(temp02 < 0 || temp02 > 24.0) {
-			endTimeWrongDateFormat = true;
-		}	
-		if(endTimeWrongDateFormat) {
-			return alert("End time has wrong format.");
-		}
-		if(temp02 < temp01) {
-			return alert("Timeout should be later than timein.");
-		}
-	}
+    if(vtype === '-1' || vtypeid <= 0 || vname === '' || vtimein === '' || (formid === 'editvisit' && vdate === '')) {
+        return alert("Please enter all the required information.");
+    }
+    //validate date
+    if(formid === 'editvisit') {
+        if(!isValidDate(vdate)) {
+            return alert("Visit date is not valid.");
+        }
+    }
+
+    //validate timein, timeout
+    var startTimeWrongDateFormat = false;
+    var regex=new RegExp("^[0-2][0-9][:][0-5][0-9]$");
+    var dateOk=regex.test(vtimein);
+    if(!dateOk) {
+        startTimeWrongDateFormat = true;
+    }
+    var temp01 = parseFloat(vtimein.replace(':', '.'));
+    if(temp01 < 0 || temp01 > 24.0) {
+        startTimeWrongDateFormat = true;
+    }
+    if(startTimeWrongDateFormat) {
+        return alert("Start time has wrong format.");
+    }
+
+    if(vtimeout !== '') {
+        var endTimeWrongDateFormat = false;
+        var dateOk2=regex.test(vtimeout);
+        if(!dateOk2) {
+            endTimeWrongDateFormat = true;
+        }
+        var temp02 = parseFloat(vtimeout.replace(':', '.'));
+        if(temp02 < 0 || temp02 > 24.0) {
+            endTimeWrongDateFormat = true;
+        }
+        if(endTimeWrongDateFormat) {
+            return alert("End time has wrong format.");
+        }
+        if(temp02 < temp01) {
+            return alert("Timeout should be later than timein.");
+        }
+    }
     myform.removeEventListener('submit',formSubmit);
-	jQuery('#' + submitbuttonid).click();
+    jQuery('#' + submitbuttonid).click();
 }
 
 function resetVisitData() {
-	jQuery("select#visittypeid").val('-1');
+    jQuery("select#visittypeid").val('-1');
     jQuery("input#visitorname").val('');
     jQuery("textarea#visitreason").val('');
-	jQuery("input#visittimein").val('');
-	jQuery("input#visittimeout").val('');	
+    jQuery("input#visittimein").val('');
+    jQuery("input#visittimeout").val('');
 }

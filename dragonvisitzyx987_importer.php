@@ -2,10 +2,10 @@
     /*
     Plugin Name: Office Visits Logbook
     Plugin URI:
-    Description: A WordPress plugin to record company office visits. It will save office visitor's name, visit reason, visit type, visit date, time in and time out into database. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. Please read the documents in the admin plugin setting page before using this software.
+    Description: A WordPress plugin to record company office visits. It will save office visitor's name, visit reason, visit type, visit date, time in and time out into database. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. Please read the documents in the admin plugin setting page before using this software.
     Author: Ming's IT Services Ltd.
     Year: 2020-05-07
-    Version: 1.1.0
+    Version: 1.1.1
     All rights reserved.
     Author URI: https://www.mingsitservices.com/
     Disclaimer: While Ming's IT Services Ltd. makes every effort to deliver high quality products, we do not 
@@ -465,7 +465,7 @@ function dragonvisitzyx987_createView()
 function dragonvisitzyx987_createWebpage()
 {
     global $wpdb;
-    $title =   "Office Visits Log Book";
+    $title = "Office Visits Log Book";
     $slug = 'officevisitslogbook';
 
     // Search for an existing page with the specified page slug.
@@ -492,7 +492,7 @@ function dragonvisitzyx987_createWebpage()
             'post_status' => 'publish',
             'post_content' => '',
             'post_author' => $current_user->data->ID,
-            'post_type'         =>   'page',
+            'post_type'   => 'page',
             'post_category' => array()
         );
         $page_id = wp_insert_post($postData);	
@@ -539,10 +539,10 @@ add_action('admin_menu', 'dragonvisitzyx987_admin_actions');
 
 function dragonvisitzyx987_redirect_requests($query)
 {
-    //error_log("at 543, wp_query: " . json_encode($query));
+    //error_log("at 542, wp_query: " . json_encode($query));
     $currentPost = $query->get_queried_object();
-    //error_log("at 545, current Post: " . json_encode($currentPost));
-    if($currentPost->post_name !== 'officevisitslogbook') {return;}	
+    //error_log("at 544, current Post: " . json_encode($currentPost));
+    if($currentPost->post_name !== 'officevisitslogbook') {return;}
     dragonvisitzyx987_showLandingPage();
 }
 add_action('parse_query', 'dragonvisitzyx987_redirect_requests', 10, 1);
@@ -1121,7 +1121,7 @@ function dragonvisitzyx987_addTypecategory()
             $parameterArray[0] = $types;
             call_user_func_array(array($stmt, 'bind_param'), $parameterArray);
             $stmt->execute();
-            $myresult = $stmt->insert_id;                        
+            $myresult = $stmt->insert_id;
             $stmt->close();
 
             if($myresult <= 0) {

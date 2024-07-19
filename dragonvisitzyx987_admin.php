@@ -1791,7 +1791,7 @@ function dragonvisitzyx987_submitConstantValue(textboxid, constantid, constantna
     var myvalue = jQuery('#' + textboxid).val();
     var myname = ((typeof constantname === 'undefined') ? '' : (constantname === null ? '' : constantname));
     
-    var mypluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . strip_tags(sanitize_text_field($_SERVER['REQUEST_URI'])), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";                 
+    var mypluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $protocol = esc_html($urlparts['scheme']) . '://'; $domain = esc_html($urlparts['host']); $myurl = strtok($protocol . $domain . strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI']))), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";                 
     jQuery.ajax({
         type: "POST",
         url: ajaxurl,
@@ -1882,7 +1882,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         echo '<h2 style="text-decoration: none;font-weight: bold;">' . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</h2>"; 
     }
 ?>
-<p>This plugin helps you to record company office visitors' visit details. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. Please click "Documents" tab to learn more from the documentation file.</p>
+<p>This plugin helps you to record company office visitors' visit details. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. Please click "Documents" tab to learn more from the documentation file.</p>
 <?php if($userdetails[0]->canreadinadminpage !== '1') { ?>
     <p style="color:red;">You are not authorized to read this page. Please contact web admin.</p>
 <?php exit;} ?>
@@ -1977,10 +1977,10 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                     <th>Visit Date</th>
                     <th>Time In</th>
                     <th>Time Out</th>
-                    <th>Status</th>    
+                    <th>Status</th>
                     <th>User Name</th>
                     <th>User Name 2</th>
-                    <th>User Id</th>            
+                    <th>User Id</th>
                 </tr>
             </thead>
             <tbody id="dragonvisit_visit">
@@ -1995,12 +1995,12 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '2. Type Category:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '2.1 Create a new type category', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form2_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form2_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
-        <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addTypecategory"); ?>">                
+        <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addTypecategory"); ?>">
         <p><?php _e("Type Category Name *: " ); ?><input type="text" name="dragonvisitzyx987_addtypecategoryname" value="" size="100"><?php _e(" e.g. Cancelled" ); ?></p>
         <p><?php _e("Description: " ); ?><br/><textarea name="dragonvisitzyx987_addtypecategorydescription" rows="4" cols="100"></textarea><br/></p>
-               
+
         <p class="submit">
             <input type="submit" name="Submit" onclick="return dragonvisitzyx987_validateInput();" value="<?php _e('Create Type Category', 'dragonvisit_trdom' ) ?>" />
         </p>
@@ -2077,7 +2077,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '3. Type:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '3.1 Create a new type', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form3_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form3_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addType"); ?>">        
         <p><?php _e("Type category *: "); ?>
@@ -2170,7 +2170,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '4. Role:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '4.1 Create a new role', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form4_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form4_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addRole"); ?>">
                 
@@ -2253,7 +2253,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '5. Department:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" . __( '5.1 Create a new department', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form5_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form5_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addDepartment"); ?>">
                 
@@ -2336,7 +2336,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php echo "<h3>" . __( '6. User:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" . __( '6.1 Create a new user', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form6_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form6_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addUser"); ?>">
                 
@@ -2696,7 +2696,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 <div id="dragonvisit_tabs_6">
     <p>Attention: The old stored procedures will be dropped. Then the new stored procedures will be created.</p>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
-    <form name="dragonvisit_form_3_7_14" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(sanitize_text_field($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
+    <form name="dragonvisit_form_3_7_14" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_dropAllStoredprocedures"); ?>">        
         <p class="submit">

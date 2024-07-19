@@ -1,6 +1,6 @@
 <script>
 var ajaxurl = "<?php echo admin_url('admin-ajax.php'); ?>";
-var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $domain = sanitize_text_field($urlparts['host']); $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";            
+var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $protocol = esc_html($urlparts['scheme']) . '://'; $domain = esc_html($urlparts['host']); $myurl = strtok($protocol . $domain . esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";
 var dragonvisitzyx987_editVisit_nonce = "<?php echo wp_create_nonce('dragonvisitzyx987_editVisit'); ?>";
 function formSubmit(event) {
     event.preventDefault();
@@ -8,7 +8,7 @@ function formSubmit(event) {
 var myform;
 jQuery(function() {
     jQuery('h3#editvisit_header').focus();
-    myform = document.getElementById('editvisit');    
+    myform = document.getElementById('editvisit');
     myform.addEventListener('submit',formSubmit);
 });
 </script>
@@ -138,7 +138,7 @@ a.filled {
                                 $temp3 = empty($temp2) ? array('','') : explode('_',$temp2,2);
                                 $myassociatearray[$temp3[0]] = esc_html($temp3[1]);
                             }
-                        
+
                         if (count($myassociatearray)){
                             foreach ($myassociatearray as $k => $v){
                                 $selected = '';
@@ -150,11 +150,11 @@ a.filled {
                         }
                     }
                 }
-                ?>                
-            </select>            
+                ?>
+            </select>
             </div>
         </div>
-        
+
           <div class="row"><br/>
             <div class="col-xs-12 col-md-12 bold" ><span tabindex="0">Visitor Name*:</span>
                 <input tabindex="0" aria-label="Visitor Name" type="text" name="visitorname" id="visitorname" class="fromdate form-control bold" value="<?php echo $visit->visitorname; ?>" />
@@ -172,32 +172,33 @@ a.filled {
                 <br/><input tabindex="0" aria-label="Visit Date" type="text" name="visitdate" id="visitdate" class="fromdate datepicker form-control bold" value="<?php echo $visit->visitdate; ?>" />
             </div>
         </div>
-        
+
         <div class="row"><br/>
             <div  class="col-xs-12 col-md-12 bold" ><span tabindex="0">Time In* (For example, 09:00, 15:45, not 9, not 3:45pm):</span>
                 <br/><input tabindex="0" aria-label="Time In" type="text" name="visittimein" id="visittimein" class="fromdate timepicker form-control bold" value="<?php echo $visit->timein; ?>" />
             </div>
         </div>
-        
+
         <div class="row"><br/>
             <div  class="col-xs-12 col-md-12 bold" ><span tabindex="0">Time Out (For example, 09:00, 15:45, not 9, not 3:45pm):</span>
                 <br/><input tabindex="0" aria-label="Time Out" type="text" name="visittimeout" id="visittimeout" class="fromdate timepicker form-control bold" value="<?php echo $visit->timeout; ?>" />
             </div>
-        </div>        
-        
+        </div>
+
         <div class="row">
             <div class="col-xs-12 col-md-12">
                 <br />
                 <input type="submit" id="submiteditvisit" name="submit" class="btn btn-primary btn-lg bold" value="Submit" />
                 <input type="button" name="reset" class="btn btn-default btn-lg bold" onclick="resetVisitData();" value="Reset" style="background-color:grey;" />
-                <br/><br/><a class="btn btn-default btn-lg bold" role="button" tabindex="0" aria-label="cancel" href="<?php $protocol = is_ssl() ? 'https://' : 'http://';
-				            $urlparts = wp_parse_url(home_url()); 
-				            $domain = sanitize_text_field($urlparts['host']); 
-				            $myurl = strtok($protocol . $domain . sanitize_text_field($_SERVER['REQUEST_URI']), '?'); 
-				            if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} 
-				            echo esc_html($myurl);?>" target="_self">CANCEL</a>
+                <br/><br/><a class="btn btn-default btn-lg bold" role="button" tabindex="0" aria-label="cancel" href="<?php $protocol = is_ssl() ? 'https://' : 'http://'; 
+                            $urlparts = wp_parse_url(home_url());
+                            $protocol = esc_html($urlparts['scheme']) . '://';
+                            $domain = esc_html($urlparts['host']);
+                            $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                            if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                            echo esc_html($myurl);?>" target="_self">CANCEL</a>
                 <p id="compose-error"></p>
-            </div>            
+            </div>
         </div>
 
         <br/>
