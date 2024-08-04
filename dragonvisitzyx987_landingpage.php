@@ -104,26 +104,38 @@
             if(!wp_verify_nonce($_POST['dragonvisitzyx987_hidden_security_createvisit'], 'dragonvisitzyx987_createvisit')) {
                 $dragon_visit_submitform_Result =  'Invalid data.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
             $current_user = wp_get_current_user();
             if($current_user === null || $current_user->data->ID === null || intval($current_user->data->ID) <= 0) {
                 $dragon_visit_submitform_Result =  'Invalid user info.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
             $input = array_map(function($v){
@@ -131,30 +143,42 @@
                 return dragonvisitzyx987_stripAllBackSlashes(sanitize_text_field($temp));
             }, $_POST);
             if($input["visittypeid"] === '' || intval($input["visittypeid"]) <= 0 || $input["visitorname"] === '' || $input["visittimein"] === '' || dragonvisitzyx987_validateTime($input["visittimein"]) === false || ($input["visittimeout"] !== '' && dragonvisitzyx987_validateTime($input["visittimeout"]) === false)) {
-                //error_log("at 130, input: " . json_encode($input));
+                //error_log("at 138, input: " . json_encode($input));
                 $dragon_visit_submitform_Result =  'Please fill in all the required fields.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
             $visittimein  = $input["visittimein"]  ? $input["visittimein"]  : '';
             $visittimeout = $input["visittimeout"] ? $input["visittimeout"] : '';
             if($visittimeout !== '' && $visittimeout < $visittimein) {
-                $dragon_visit_submitform_Result =  'Timeout should be later than timein.';
+                $dragon_visit_submitform_Result =  'Time out should be later than time in.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
             global $wpdb;
@@ -239,64 +263,94 @@
                     }
 
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                    $protocol = is_ssl() ? 'https://' : 'http://'; 
+                    /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                     $urlparts = wp_parse_url(home_url());
                     $protocol = esc_html($urlparts['scheme']) . '://';
                     $domain = esc_html($urlparts['host']);
-                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                    wp_safe_redirect(esc_html($myurl), 302);
+                    wp_safe_redirect($myurl, 302);
                     exit();
                 } catch(Exception $e) {
                     $wpdb->dbh->rollback();
                     $finalresult .= $dragon_visit_submitform_Result = 'Error adding a visit into table ' . $table_name . ". Exception Message: " .$e->getMessage();
                     dragonvisitzyx987_saveToLogTable($finalresult, "Create visit", 'error', intval($current_user->data->ID));
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                    $protocol = is_ssl() ? 'https://' : 'http://'; 
+                    /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                     $urlparts = wp_parse_url(home_url());
                     $protocol = esc_html($urlparts['scheme']) . '://';
                     $domain = esc_html($urlparts['host']);
-                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                    wp_safe_redirect(esc_html($myurl), 302);
+                    wp_safe_redirect($myurl, 302);
                     exit();
                 }
             } else {
                 $dragon_visit_submitform_Result = 'This website can not use mysqli. Please contact website admin.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
         } elseif(!empty($_POST['dragonvisitzyx987_hidden_security_editvisit'])) {
             if(!wp_verify_nonce($_POST['dragonvisitzyx987_hidden_security_editvisit'], 'dragonvisitzyx987_editvisit')) {
                 $dragon_visit_submitform_Result =  'Invalid data.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
             $current_user = wp_get_current_user();
             if($current_user === null || $current_user->data->ID === null || intval($current_user->data->ID) <= 0) {
                 $dragon_visit_submitform_Result =  'Invalid user info.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
 
@@ -307,13 +361,19 @@
             if($visitid <= 0) {
                 $dragon_visit_submitform_Result =  "Invalid visit id.";
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
 
@@ -324,36 +384,48 @@
             if($input["visittypeid"] === '' || intval($input["visittypeid"]) <= 0 || $input["visitorname"] === '' || $input["visittimein"] === '' || dragonvisitzyx987_validateTime($input["visittimein"]) === false 
                || $input["visitdate"] === '' || dragonvisitzyx987_validateDate($input["visitdate"], 'Y-m-d') === false
                || ($input["visittimeout"] !== '' && dragonvisitzyx987_validateTime($input["visittimeout"]) === false)) {
-                //error_log("at 313, input: " . json_encode($input));
+                //error_log("at 347, input: " . json_encode($input));
                 $dragon_visit_submitform_Result =  'Please fill in all the required fields correctly.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
             $visittimein  = $input["visittimein"]  ? $input["visittimein"]  : '';
             $visittimeout = $input["visittimeout"] ? $input["visittimeout"] : '';
             if($visittimeout !== '' && $visittimeout < $visittimein) {
-                $dragon_visit_submitform_Result =  'Timeout should be later than timein.';
+                $dragon_visit_submitform_Result =  'Time out should be later than time in.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
             global $wpdb;
             require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
             $table_name = 'wp_dragonvisitzyx987_visit';
-            $finalresult = '';            
+            $finalresult = '';
             if($wpdb->use_mysqli) {
                 if($wpdb->dbh->connect_error) {
                     die("Connection failed: " . $wpdb->dbh->connect_error);
@@ -364,25 +436,37 @@
                 if(count($visit) !== 1) {
                     $dragon_visit_submitform_Result =  "We found incorrect amount of record for this visit id (" . $visitid . "): " . count($visit);
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                    $protocol = is_ssl() ? 'https://' : 'http://'; 
+                    /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                     $urlparts = wp_parse_url(home_url());
                     $protocol = esc_html($urlparts['scheme']) . '://';
                     $domain = esc_html($urlparts['host']);
-                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                    wp_safe_redirect(esc_html($myurl), 302);
+                    wp_safe_redirect($myurl, 302);
                     exit();
                 } else {
                     if(intval($visit[0]->status) !== 1 || ($visit[0]->timeout !== '' && $visit[0]->timeout !== null)) {
                         $dragon_visit_submitform_Result =  "We update the visit record only when it is active and timeout is empty.";
                         setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                        $protocol = is_ssl() ? 'https://' : 'http://'; 
+                        /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                         $urlparts = wp_parse_url(home_url());
                         $protocol = esc_html($urlparts['scheme']) . '://';
                         $domain = esc_html($urlparts['host']);
-                        $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                        $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?')*/
+                        $urlparts = wp_parse_url(home_url());
+                        $protocol = esc_html($urlparts['scheme']);
+                        $domain = esc_html($urlparts['host']);
+                        $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                        $myurl = str_replace("&amp;", "&", $myurl);
+                        $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                         if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                        wp_safe_redirect(esc_html($myurl), 302);
+                        wp_safe_redirect($myurl, 302);
                         exit();
                     }
                 }
@@ -439,61 +523,91 @@
                     if($wpdb->dbh->errno > 0 || $stmt->errno > 0) {
                         $dragon_visit_submitform_Result = 'Edit visit failed.';
                         setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                        $protocol = is_ssl() ? 'https://' : 'http://'; 
+                        /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                         $urlparts = wp_parse_url(home_url());
                         $protocol = esc_html($urlparts['scheme']) . '://';
                         $domain = esc_html($urlparts['host']);
-                        $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                        $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                        $urlparts = wp_parse_url(home_url());
+                        $protocol = esc_html($urlparts['scheme']);
+                        $domain = esc_html($urlparts['host']);
+                        $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                        $myurl = str_replace("&amp;", "&", $myurl);
+                        $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                         if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                        wp_safe_redirect(esc_html($myurl), 302);
+                        wp_safe_redirect($myurl, 302);
                         exit();
                     }
                     $stmt->close();
                     $dragon_visit_submitform_Result = "";
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                    $protocol = is_ssl() ? 'https://' : 'http://'; 
+                    /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                     $urlparts = wp_parse_url(home_url());
                     $protocol = esc_html($urlparts['scheme']) . '://';
                     $domain = esc_html($urlparts['host']);
-                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                    wp_safe_redirect(esc_html($myurl), 302);
+                    wp_safe_redirect($myurl, 302);
                     exit();
                 } else {
                     $dragon_visit_submitform_Result = 'Nothing is updated.';
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                    $protocol = is_ssl() ? 'https://' : 'http://'; 
+                    /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                     $urlparts = wp_parse_url(home_url());
                     $protocol = esc_html($urlparts['scheme']) . '://';
                     $domain = esc_html($urlparts['host']);
-                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                    wp_safe_redirect(esc_html($myurl), 302);
+                    wp_safe_redirect($myurl, 302);
                     exit();
                 }
             } else {
                 $dragon_visit_submitform_Result = 'This website can not use mysqli. Please contact website admin.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
         } elseif ((!empty($_POST['dragonvisitzyx987_hidden'])) && $_POST['dragonvisitzyx987_hidden'] === 'Y') {
             if((!empty($_POST['dragonvisitzyx987_setcookiebysubmitform'])) && $_POST['dragonvisitzyx987_setcookiebysubmitform'] === 'setcookiebysubmitform') {
                 $dragon_visit_submitform_Result = dragonvisitzyx987_setCookie_not_by_ajax();
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                /*$protocol = is_ssl() ? 'https://' : 'http://'; 
                 $urlparts = wp_parse_url(home_url());
                 $protocol = esc_html($urlparts['scheme']) . '://';
                 $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']);
+                $domain = esc_html($urlparts['host']);
+                $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
         }
@@ -531,25 +645,19 @@
             if(count($visit) !== 1) {
                 $dragon_visit_submitform_Result =  "We found incorrect amount of record for this visit id (" . $id . "): " . count($visit);
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
-                $urlparts = wp_parse_url(home_url());
-                $protocol = esc_html($urlparts['scheme']) . '://';
-                $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = esc_html(add_query_arg($wp->query_vars, home_url()));
+                $myurl = str_replace("&amp;", "&", $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             } else {
                 if(intval($visit[0]->status) !== 1 || ($visit[0]->timeout !== '' && $visit[0]->timeout !== null)) {
                     $dragon_visit_submitform_Result =  "We update the visit record only when it is active and timeout is empty.";
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                    $protocol = is_ssl() ? 'https://' : 'http://'; 
-                    $urlparts = wp_parse_url(home_url());
-                    $protocol = esc_html($urlparts['scheme']) . '://';
-                    $domain = esc_html($urlparts['host']);
-                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                    $myurl = esc_html(add_query_arg($wp->query_vars, home_url()));
+                    $myurl = str_replace("&amp;", "&", $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                    wp_safe_redirect(esc_html($myurl), 302);
+                    wp_safe_redirect($myurl, 302);
                     exit();
                 }
             }
@@ -560,13 +668,10 @@
             } else {
                 $dragon_visit_submitform_Result = 'You can not edit this visit.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $protocol = is_ssl() ? 'https://' : 'http://'; 
-                $urlparts = wp_parse_url(home_url());
-                $protocol = esc_html($urlparts['scheme']) . '://';
-                $domain = esc_html($urlparts['host']);
-                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
+                $myurl = esc_html(add_query_arg($wp->query_vars, home_url()));
+                $myurl = str_replace("&amp;", "&", $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect(esc_html($myurl), 302);
+                wp_safe_redirect($myurl, 302);
                 exit();
             }
             $visit2_temp = $wpdb->get_results("SELECT * from $table_name WHERE id = " . $id);
@@ -574,7 +679,7 @@
             if(count($visit2_temp) > 0) {
                 $visit2 = $visit2_temp[0];
             }
-            //error_log("at 551, id: " . $id. ", visit: " . json_encode($visit2));
+            //error_log("at 606, id: " . $id. ", visit: " . json_encode($visit2));
             if($visit2 && $visit && ($visit->userid == intval($current_user->data->ID)) ) {
                 $droparea_extra = '';
                 $table_name3 = $table_name_prefix . '_type';
@@ -588,7 +693,7 @@
                 $sql2 .= " WHERE t.status = 1 AND c.status = 1";
                 $sql2 .= " GROUP BY t.typecategoryid ORDER BY mykey  ";
                 $visittypes = $wpdb->get_results($sql2);
-                //error_log("at 565, visit: " . json_encode($visit2) . ", header_extra: " . json_encode($header_extra) . ", droparea_extra: " . json_encode($droparea_extra) . ", visit_timerange: " . json_encode($visit_timerange) . ", types: " . json_encode($types) . ", typecategories: " . json_encode($typecategories));
+                //error_log("at 620, visit: " . json_encode($visit2) . ", header_extra: " . json_encode($header_extra) . ", droparea_extra: " . json_encode($droparea_extra) . ", visit_timerange: " . json_encode($visit_timerange) . ", types: " . json_encode($types) . ", typecategories: " . json_encode($typecategories));
                 $visit = $visit2;
                 require_once('dragonvisitzyx987_masterpage.php');
                 require_once('dragonvisitzyx987_editvisit.php');
@@ -680,7 +785,7 @@
         $visitstatus_temp = trim($_GET['status']) === '' ? '' : strip_tags($_GET['status']);
         $visitstatus_temp = sanitize_text_field($visitstatus_temp);
         $visitstatus = trim($visitstatus_temp) === '' ? $visitstatus : intval($visitstatus_temp);
-        //error_log("at 657, $amountperpage: " . $amountperpage . ", pagenumber: " . $pagenumber . ", offset: " . $offset . ", mysortby: " . $mysortby . ", myorder: " . $myorder . ", visittypeid: " . $visittypeid . ", searchname: " . $searchname . ", searchvisitreason: " . $searchvisitreason . ", visitfromdate: " . $visitfromdate . ", visittodate: " . $visittodate . ", visitstatus: " . $visitstatus);
+        //error_log("at 712, $amountperpage: " . $amountperpage . ", pagenumber: " . $pagenumber . ", offset: " . $offset . ", mysortby: " . $mysortby . ", myorder: " . $myorder . ", visittypeid: " . $visittypeid . ", searchname: " . $searchname . ", searchvisitreason: " . $searchvisitreason . ", visitfromdate: " . $visitfromdate . ", visittodate: " . $visittodate . ", visitstatus: " . $visitstatus);
         $myresult = dragonvisitzyx987_getVisits_not_by_ajax($amountperpage, $pagenumber, $offset, $mysortby, $myorder, $visittypeid, $searchname, $searchvisitreason, $visitfromdate, $visittodate, $visitstatus);
 
         if(count($myresult) > 0) {
@@ -1136,7 +1241,7 @@ function master_showResultOnReloadedPage(type, pagenumber, mysortby, myorder) {
         });
     }
     var str = jQuery.param(mydata);
-    //console.log('at 1113, str: ' + str);
+    //console.log('at 1158, str: ' + str);
     var mytemp = window.location.href.split('?');
     window.location.href = mytemp[0] + '?' + str;
 }
@@ -1149,14 +1254,14 @@ function master_delete(element, id, name, mypluginurl, myajaxurl, my_dragonvisit
         finaldata['action'] = "dragonvisitzyx987_deleteVisit"; 
         finaldata['dragonvisitzyx987_hidden_security_deletevisit'] = my_dragonvisitzyx987_deleteVisit_nonce || '';        
         finaldata['dragonvisitzyx987_hidden'] = "Y";          
-        //console.log('at 1126, finaldata: ' + JSON.stringify(finaldata));
+        //console.log('at 1171, finaldata: ' + JSON.stringify(finaldata));
         jQuery.ajax({
             method: "POST",
             url: myajaxurl,
             data: finaldata
         })
         .done(function( msg ) {
-            //console.log("at 1133, msg: " + msg );
+            //console.log("at 1178, msg: " + msg );
             if(msg === 'Success') {
                 window.location.href = mypluginurl;
             } else {
@@ -1185,7 +1290,17 @@ function master_impersonate(element, id, name) {
 <noscript>Your browser does not support JavaScript! Please enable Javascript in your browser and refresh the page!</noscript>
 <script>
 var ajaxurl = "<?php echo esc_html(admin_url('admin-ajax.php')); ?>";
-var pluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $protocol = esc_html($urlparts['scheme']) . '://'; $domain = esc_html($urlparts['host']); $myurl = strtok($protocol . $domain . esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";
+var pluginurl0 = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $protocol = esc_html($urlparts['scheme']) . '://'; $domain = esc_html($urlparts['host']); $myurl = strtok($protocol . $domain . esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";
+var pluginurl = "<?php
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg(array('action','id'), $myurl);
+                    if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    echo $myurl; ?>";
+pluginurl = pluginurl.replace(/&amp;/g, '&');
 var dragonvisitzyx987_deleteVisit_nonce = "<?php echo wp_create_nonce('dragonvisitzyx987_deleteVisit'); ?>";
 var b1n9j5t7R9P1 = <?php $current_user = wp_get_current_user(); echo $current_user->data->ID === null ? 0 : intval($current_user->data->ID); ?>;
 var b1n9j5t7R9P2 = <?php $temp_user = json_decode($_SESSION["dragonvisitzyx987_user"], true); $temp_data = empty($temp_user) ? array() : (empty($temp_user["data"]) ? array() : $temp_user["data"]); echo empty($temp_data) ? 0 : (empty($temp_data["ID"]) ? 0 : esc_html(sanitize_text_field($temp_data["ID"])));  ?>;
@@ -1202,7 +1317,7 @@ if(settings.length ===0) {
 
 function dragonvisitzyx987_getCookie(name) {
     var nameString = name + "=";
-    //console.log("at 1179, cookies: " + document.cookie);
+    //console.log("at 1225, cookies: " + document.cookie);
     var cookieArr = document.cookie.split(';');
     for(var i=0;i < cookieArr.length;i++) {
         var c = cookieArr[i];
@@ -1287,7 +1402,16 @@ function dragonvisitzyx987_showResultOnReloadedPage(type, pagenumber) {
     mydata['status'] = (mystatus === undefined || mystatus === null) ? '' : mystatus;
 
     var str = jQuery.param(mydata);
-    var mytemp = window.location.href.split('?');
+    var mypluginurl = "<?php
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
+                    if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    echo $myurl; ?>";
+    mypluginurl = mypluginurl.replace(/&amp;/g, '&');
     if(mydata['pg'] === 1 && mydata['st'] === 'id' && mydata['o'] === 'desc' && mydata['a'] === '10'
        && mydata['n'] === '' && mydata['r'] === '' && mydata['f'] === '' && mydata['t'] === ''
        && mydata['tid'] === '-1' && mydata['status'] === '-1'
@@ -1297,9 +1421,20 @@ function dragonvisitzyx987_showResultOnReloadedPage(type, pagenumber) {
         searchIsReset = false;
     }
     if(searchIsReset) {
-        window.location.href = mytemp[0];
+        window.location.href = mypluginurl;
     } else {
-        window.location.href = mytemp[0] + '?' + str;
+        var myurlArr = mypluginurl.split("?");
+        if(myurlArr.length == 2) {
+            if(myurlArr[1].trim() === "") { 
+                window.location.href = myurlArr[0] + '?' + str;
+            } else {
+                window.location.href = mypluginurl + '&' + str;
+            }
+        } else if(myurlArr.length == 1) {
+            window.location.href = myurlArr[0] + '?' + str;
+        } else {
+            window.location.href = mypluginurl;
+        }
     }
 }
 
@@ -1548,7 +1683,7 @@ function dragonvisitzyx987_createUserPagination(totalpagenumber, topagenumber, i
         if(topagenumber===1) {
             temp += '<li class="page-item disabled"><a  class="page-link" aria-label="previous page, button is disabled" role="img" ><span aria-hidden="true">&laquo;</span></a></li><li class="page-item active" ><a  class="page-link" tabindex="0" >1</a></li>';
         } else {
-            temp += '<li class="page-item prev"><a  class="page-link" tabindex="0" aria-label="previous page" role="img" ><span aria-hidden="true">&laquo;</span></a></li><li class="page-item"><a  class="page-link" tabindex="0" >1</a></li>';                
+            temp += '<li class="page-item prev"><a  class="page-link" tabindex="0" aria-label="previous page" role="img" ><span aria-hidden="true">&laquo;</span></a></li><li class="page-item"><a  class="page-link" tabindex="0" >1</a></li>';
         }
         temp += (topagenumber > 4) ? '<li class="page-item noborder"><a class="page-link" >...</a></li>' : '';
         for(i=(topagenumber-2);i<=((topagenumber+2)>(totalpagenumber-1) ? (totalpagenumber-1) : (topagenumber+2));i++) {
@@ -1758,7 +1893,15 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
             </div><br/>
         </form>
         <p>
-            <a href="<?php echo $myurl . '?action=create';  ?>" role="button" tabindex="0" aria-label="create visit" id="dragonvisit_visit_create" name="dragonvisit_visit_create" class="btn btn-success btn-lg" >CREATE VISIT</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <a href="<?php
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
+                    if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    echo esc_html(add_query_arg(array('action' => 'create'), $myurl)); ?>" role="button" tabindex="0" aria-label="create visit" id="dragonvisit_visit_create" name="dragonvisit_visit_create" class="btn btn-success btn-lg" >CREATE VISIT</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         </p>
         <span tabindex="0">Total visits: </span><span tabindex="0" id="totalvisitquantity" aria-label="Total visits number is <?php echo $total; ?>" ><?php echo $total; ?></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_visitlist_loader" alt="loading" style="display:none;" />
 
@@ -1790,7 +1933,16 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
                     for ($i = 0; $i < count($visits); $i++) {
                         $temp_button = '';
                         if(intval($visits[$i]["status"]) === 1 && ($visits[$i]["timeout"] === '' || $visits[$i]["timeout"] === null)) {
-                            $temp_button .= '<td style="min-width:80px !important;"><a href="' . $myurl . '?action=edit&id=' . esc_html($visits[$i]["id"]) . '" role="button" tabindex="0" aria-label="edit" class="btn btn-primary btn-lg" >EDIT</a>';
+                            $urlparts = wp_parse_url(home_url());
+                            $protocol = esc_html($urlparts['scheme']);
+                            $domain = esc_html($urlparts['host']);
+                            $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                            $myurl = str_replace("&amp;", "&", $myurl);
+                            $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
+                            $myurl = esc_html(add_query_arg(array('action' => 'edit', 'id' => esc_html($visits[$i]["id"])), $myurl));
+                            if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+
+                            $temp_button .= '<td style="min-width:80px !important;"><a href="' . $myurl . '" role="button" tabindex="0" aria-label="edit" class="btn btn-primary btn-lg" >EDIT</a>';
                             $temp_button .= '&nbsp;&nbsp;<a href="javascript:void(0);" role="button" tabindex="0" aria-label="delete" onclick="master_delete(this, ' . esc_html($visits[$i]["id"]) . ', \'visit\', pluginurl, ajaxurl, dragonvisitzyx987_deleteVisit_nonce);" class="btn btn-danger btn-lg dragonvisit_visit_container_' . esc_html($visits[$i]["id"]) . '" >DELETE</a></td>';
                         } else {
                             $temp_button .= '<td></td>';

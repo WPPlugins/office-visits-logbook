@@ -5,7 +5,7 @@ Tags: office, visit, visitor, log, logbook, sign in, sign out, log in, log out, 
 Requires at least: 5.4
 Tested up to: 6.5.4
 Requires PHP: 5.5 or higher
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
@@ -128,6 +128,9 @@ https://wordpress.org/plugins/office-visits-logbook/advanced/
  
  
 == Changelog ==
+
+= 1.1.2 =
+* Updated: Now it works for all the permalink settings URL: Plain (https://yourwebsite.com/?p=123), Day and name (https://yourwebsite.com/2024/08/04/officevisitslogbook/), Month and name (https://yourwebsite.com/2024/08/officevisitslogbook/), Numeric (https://yourwebsite.com/archives/123), Post name (https://yourwebsite.com/officevisitslogbook/).
 
 = 1.1.1 =
 * Updated: Small changes - 1. Removed white spaces. 2. Replaced sanitize_text_field($_SERVER['REQUEST_URI']) with sanitize_url($_SERVER['REQUEST_URI']).

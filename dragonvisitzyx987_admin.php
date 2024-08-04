@@ -7,7 +7,7 @@
     if (function_exists( 'mysqli_connect' ) && $wpdb->use_mysqli) {
     } else if (function_exists( 'mysqli_connect' ) && !$wpdb->use_mysqli) {
         ?><div class="nomysqli" style="color:#721c24;background-color:#f8d7da;"><p><strong><?php
-            _e("Bad news. Mysqli is NOT used in your WordPress. So this plugin can NOT be used for your website.");        
+            _e("Bad news. Mysqli is NOT used in your WordPress. So this plugin can NOT be used for your website.");
         ?></strong></p></div><?php
         exit;
     } else if (!function_exists( 'mysqli_connect' ) && !$wpdb->use_mysqli) {
@@ -54,24 +54,24 @@
             dragonvisitzyx987_dropAllStoredprocedures();
         }
     }
-    
+
     $allvisits = dragonvisitzyx987_getAllVisits();
     $activevisits = dragonvisitzyx987_getAllVisits(true);
     $allvisittypes = dragonvisitzyx987_getAllVisitTypes();
-    $activevisittypes = dragonvisitzyx987_getAllVisitTypes(true);    
+    $activevisittypes = dragonvisitzyx987_getAllVisitTypes(true);
     $alltypecategories = dragonvisitzyx987_getAllTypecategories();
-    $activetypecategories = dragonvisitzyx987_getAllTypecategories(true);    
+    $activetypecategories = dragonvisitzyx987_getAllTypecategories(true);
     $alltypes = dragonvisitzyx987_getAllTypes();
-    $activetypes = dragonvisitzyx987_getAllTypes(true);    
+    $activetypes = dragonvisitzyx987_getAllTypes(true);
     $allWPusers = dragonvisitzyx987_getAllWPUsers();
-    $activeWPusers = dragonvisitzyx987_getAllWPUsers(true);    
+    $activeWPusers = dragonvisitzyx987_getAllWPUsers(true);
     $allusers = dragonvisitzyx987_getAllUsers();
-    $activeusers = dragonvisitzyx987_getAllUsers(true);        
+    $activeusers = dragonvisitzyx987_getAllUsers(true);
     $allroles = dragonvisitzyx987_getAllRoles();
-    $activeroles = dragonvisitzyx987_getAllRoles(true);        
+    $activeroles = dragonvisitzyx987_getAllRoles(true);
     $alldepartments = dragonvisitzyx987_getAllDepartments();
-    $activedepartments = dragonvisitzyx987_getAllDepartments(true);    
-    
+    $activedepartments = dragonvisitzyx987_getAllDepartments(true);
+
     $log_Arr = dragonvisitzyx987_getAllLogtypesProcessnamesUserids();
     $log_types = $log_Arr["type"];
     $log_processnames = $log_Arr["processname"];

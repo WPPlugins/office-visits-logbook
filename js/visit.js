@@ -128,7 +128,7 @@ function submitVisitData(formid, submitbuttonid) {
             return alert("End time has wrong format.");
         }
         if(temp02 < temp01) {
-            return alert("Timeout should be later than timein.");
+            return alert("Time out should be later than time in.");
         }
     }
     myform.removeEventListener('submit',formSubmit);

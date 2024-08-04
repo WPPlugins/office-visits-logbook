@@ -128,7 +128,7 @@ a.filled {
                 <option value="-1">Select one...</option>
                 <?php
                 if(!empty($visittypes)){
-                    foreach ($visittypes as $type){                    
+                    foreach ($visittypes as $type){
                             $temp1 = empty($type->list) ? array() : explode('|',$type->list);
                             $myassociatearray = [];
                             foreach($temp1 as $temp2) {
@@ -177,13 +177,15 @@ a.filled {
                 <br />
                 <input type="submit" id="submitcreatevisit" name="submit" class="btn btn-primary btn-lg bold" value="Submit" />
                 <input type="button" name="reset" class="btn btn-default btn-lg bold" onclick="resetVisitData();" value="Reset" style="background-color:grey;" />
-                <br/><br/><a class="btn btn-default btn-lg bold" role="button" tabindex="0" aria-label="cancel" href="<?php $protocol = is_ssl() ? 'https://' : 'http://'; 
-                            $urlparts = wp_parse_url(home_url());
-                            $protocol = esc_html($urlparts['scheme']) . '://';
-                            $domain = esc_html($urlparts['host']);
-                            $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
-                            if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                            echo esc_html($myurl);?>" target="_self">CANCEL</a>
+                <br/><br/><a class="btn btn-default btn-lg bold" role="button" tabindex="0" aria-label="cancel" href="<?php
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']);
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = remove_query_arg('action', $myurl);
+                    if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    echo $myurl;?>" target="_self">CANCEL</a>
                 <p id="compose-error"></p>
             </div>
         </div>

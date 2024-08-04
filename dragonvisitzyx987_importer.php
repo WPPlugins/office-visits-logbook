@@ -5,7 +5,7 @@
     Description: A WordPress plugin to record company office visits. It will save office visitor's name, visit reason, visit type, visit date, time in and time out into database. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. Please read the documents in the admin plugin setting page before using this software.
     Author: Ming's IT Services Ltd.
     Year: 2020-05-07
-    Version: 1.1.1
+    Version: 1.1.2
     All rights reserved.
     Author URI: https://www.mingsitservices.com/
     Disclaimer: While Ming's IT Services Ltd. makes every effort to deliver high quality products, we do not 
@@ -537,15 +537,24 @@ function dragonvisitzyx987_admin_actions()
 
 add_action('admin_menu', 'dragonvisitzyx987_admin_actions');
 
-function dragonvisitzyx987_redirect_requests($query)
+function dragonvisitzyx987_load_landing_page()
 {
-    //error_log("at 542, wp_query: " . json_encode($query));
-    $currentPost = $query->get_queried_object();
-    //error_log("at 544, current Post: " . json_encode($currentPost));
-    if($currentPost->post_name !== 'officevisitslogbook') {return;}
+    $urlparts = wp_parse_url(home_url());
+    $protocol = esc_html($urlparts['scheme']);
+    $domain = esc_html($urlparts['host']);
+    $actual_url = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
+    $actual_url = str_replace("&amp;", "&", $actual_url);
+    $post_id = url_to_postid($actual_url);
+    if($post_id <= 0) {return;}
+    $currentpost = get_post($post_id);
+    //error_log("at 550, actual_url: " . $actual_url);
+    //error_log("at 551, post_id: " . $post_id);
+    //error_log("at 552, current Post: " . json_encode($currentpost));
+    if($currentpost->post_name !== 'officevisitslogbook') {return;}
+
     dragonvisitzyx987_showLandingPage();
 }
-add_action('parse_query', 'dragonvisitzyx987_redirect_requests', 10, 1);
+add_action('init', 'dragonvisitzyx987_load_landing_page');
 
 function dragonvisitzyx987_validateDate($date, $format = 'Y-m-d H:i:s')
 {
