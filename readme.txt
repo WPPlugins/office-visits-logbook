@@ -1,11 +1,11 @@
-=== Office Visits Logbook Plugin for WordPress ===
+=== Visitor Check-In/Check-Out Logbook - WordPress Visitor Management ===
 Contributors: Ming's IT Services Ltd.
 Donate link: https://paypal.me/mingsitservices?country.x=CA&locale.x=en_US
 Tags: office, visit, visitor, log, logbook, sign in, sign out, log in, log out, accessibility, plugin, wordpress, PHP, jQuery
 Requires at least: 5.4
-Tested up to: 6.5.4
+Tested up to: 6.8.1
 Requires PHP: 5.5 or higher
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
@@ -54,31 +54,23 @@ https://paypal.me/mingsitservices?country.x=CA&locale.x=en_US
 
 demo website:
 
-https://mingsitservicesfree.infinityfreeapp.com/officevisitslogbook/
-
-admin page:
-
-https://mingsitservicesfree.infinityfreeapp.com/wp-admin
+https://www.mingsitservices.ca/officevisitslogbook
 
 Log in WordPress admin page using
 
 username:
 
-admin_order
+user1
 
 password:
 
-m8Yl*KWKq4nEa5JUDk
+user1
 
-Then, go to
-
-https://mingsitservicesfree.infinityfreeapp.com/wp-admin/options-general.php?page=Office+Visits+Logbook
-
-to set up the admin page.
+This user can not access the plugin setting page to change settings.
 
 Documentation:
 
-https://mingsitservicesfree.infinityfreeapp.com/wp-content/plugins/office-visits-logbook/documentation_officevisitslogbook.pdf
+https://www.mingsitservices.ca/wp-content/plugins/officevisitslogbookfree/documentation_officevisitslogbook.pdf
 
 Platform and Database:
 
