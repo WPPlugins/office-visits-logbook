@@ -1,11 +1,11 @@
 <?php
     /*
-    Plugin Name: Visitor Check-In/Check-Out Logbook - WordPress Visitor Management
+    Plugin Name: Office Visits Logbook
     Plugin URI:
     Description: A WordPress plugin to record company office visits. It will save office visitor's name, visit reason, visit type, visit date, time in and time out into database. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. Please read the documents in the admin plugin setting page before using this software.
     Author: Ming's IT Services Ltd.
     Year: 2020-05-07
-    Version: 1.1.3
+    Version: 1.1.4
     All rights reserved.
     Author URI: https://www.mingsitservices.ca/
     Disclaimer: While Ming's IT Services Ltd. makes every effort to deliver high quality products, we do not 
@@ -262,6 +262,8 @@ function dragonvisitzyx987_createTable_constant()
     $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'USE_BOOTSTRAP_CSS' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'USE_BOOTSTRAP_CSS') LIMIT 1;";
     dbDelta($sql);	
     $sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH' as name,'1' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH') LIMIT 1;";
+	dbDelta($sql);
+	$sql = "INSERT INTO " . $wp_dragonvisitzyx987_table_name . "_constant (`name`,`value`,`status`,`createtimeutc`) SELECT * FROM (SELECT 'SHOW_REASON_FOR_VISIT' as name,'0' as value,1 as status,UTC_TIMESTAMP()) AS tmp WHERE NOT EXISTS (SELECT * FROM " . $wp_dragonvisitzyx987_table_name . "_constant WHERE `name`= 'SHOW_REASON_FOR_VISIT') LIMIT 1;";
     dbDelta($sql);	
 }
 
@@ -532,7 +534,7 @@ function dragonvisitzyx987_admin()
 
 function dragonvisitzyx987_admin_actions()
 {
-    add_options_page("Office Visits Logbook", "Office Visits Logbook", 1, "Office Visits Logbook", "dragonvisitzyx987_admin");
+    add_menu_page("Office Visits Logbook", "Office Visits Logbook", 'manage_options', "Office Visits Logbook", "dragonvisitzyx987_admin");
 }
 
 add_action('admin_menu', 'dragonvisitzyx987_admin_actions');
@@ -543,7 +545,9 @@ function dragonvisitzyx987_load_landing_page()
     $protocol = esc_html($urlparts['scheme']);
     $domain = esc_html($urlparts['host']);
     $actual_url = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-    $actual_url = str_replace("&amp;", "&", $actual_url);
+    while (strpos($actual_url, "&amp;") !== false) {
+        $actual_url = str_replace("&amp;", "&", $actual_url);
+    }
     $post_id = url_to_postid($actual_url);
     if($post_id <= 0) {return;}
     $currentpost = get_post($post_id);
@@ -699,12 +703,12 @@ function dragonvisitzyx987_getVisits_not_by_ajax($amountperpage, $pagenumber, $m
                 }
             }
         }
-        //error_log("at 641, visits: " . json_encode($visits));
+        //error_log("at 704, visits: " . json_encode($visits));
         $result = [];
         $result["visit"] = $visits;
         $result["total"] = $total;
         $result["settings"] = $result3;
-        //error_log("at 646, result: " . json_encode($result));
+        //error_log("at 709, result: " . json_encode($result));
         return $result;
     }
     return [];
@@ -1059,7 +1063,7 @@ function dragonvisitzyx987_getVisits()
             $result = [];
             $result["visit"] = $visits;
             $result["total"] = $total;
-            //error_log("at 1001, result: " . json_encode($result));
+            //error_log("at 1062, result: " . json_encode($result));
             header("Content-Type: application/json");
             echo json_encode($result);
             exit();
@@ -1885,7 +1889,7 @@ function dragonvisitzyx987_getUsertypes()
             $result = [];
             $result["usertype"] = $usertypes;
             $result["total"] = $total;
-            //error_log("at 1827, result: " . json_encode($result));
+            //error_log("at 1888, result: " . json_encode($result));
             header("Content-Type: application/json");
             echo json_encode($result);
             exit();
@@ -4359,8 +4363,8 @@ function dragonvisitzyx987_deleteVisit()
                 $table_name = $table_name_prefix . '_visit';
                 $visit = $wpdb->get_results("SELECT * FROM $table_name WHERE status = 1 AND id = $visitid LIMIT 1");
                 $visit2 = $wpdb->get_results("SELECT * FROM $table_name WHERE id = $visitid LIMIT 1");
-                //error_log("at 4301, visit: " . json_encode($visit) . ", visit2: " . json_encode($visit2));
-                //error_log("at 4302, count visit2: ". count($visit2).", and count visit:" . count($visit) . ", userid: " . $visit->userid);
+                //error_log("at 4362, visit: " . json_encode($visit) . ", visit2: " . json_encode($visit2));
+                //error_log("at 4363, count visit2: ". count($visit2).", and count visit:" . count($visit) . ", userid: " . $visit->userid);
                 if(count($visit2) > 0 && count($visit) > 0 && intval($visit[0]->userid) === dragonvisitzyx987_getUID()) {
                     $wpdb->dbh->begin_transaction();
                     $result = $wpdb->query($wpdb->prepare("UPDATE $table_name SET status = 0 WHERE id = %d", $visitid));
@@ -4401,4 +4405,22 @@ function dragonvisitzyx987_user_has_role($user_id, $role_name)
     $user_roles = $user_meta->roles;
     return in_array($role_name, $user_roles);
 }
-?>
+
+/**
+ * After log in, redirect user3 to landing page.
+ *
+ * @param string $redirect_to The redirect destination URL.
+ * @param string $request     The requested redirect destination URL.
+ * @param object $user        The user.
+ *
+ * @return bool
+ * @since  1.0
+ */
+function dragonvisitzyx987_login_redirect( $redirect_to, $request, $user ) {
+	if ( 'user3' === $user->user_login ) {
+		return home_url( '/officevisitslogbook' );
+	} else {
+		return $redirect_to;
+	}
+}
+add_filter( 'login_redirect', 'dragonvisitzyx987_login_redirect', 10, 3 );

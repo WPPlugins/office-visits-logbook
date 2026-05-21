@@ -1,35 +1,23 @@
-=== Visitor Check-In/Check-Out Logbook - WordPress Visitor Management ===
+=== Visitor Management System – Office Visitor Check-In Logbook ===
 Contributors: Ming's IT Services Ltd.
 Donate link: https://paypal.me/mingsitservices?country.x=CA&locale.x=en_US
-Tags: office, visit, visitor, log, logbook, sign in, sign out, log in, log out, accessibility, plugin, wordpress, PHP, jQuery
+Tags: office, visit, visitor, log, logbook
 Requires at least: 5.4
-Tested up to: 6.8.1
-Requires PHP: 5.5 or higher
-Stable tag: 1.1.3
+Tested up to: 6.9
+Requires PHP: 5.5
+Stable tag: 1.1.4
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
+A simple visitor management system for small businesses. Let office guests, interview candidates, contractors, and clients check in and out digitally from a tablet or kiosk. Features include visitor logs, search history, responsive design, accessibility support, and receptionist monitoring.
 
-Your company is still using paper log sheets for office visitors? Everything is digital and paperless now. Being paperless can also save trees and protect the environment. We provide you an efficient plugin for your company office visitors to sign in and sign out. Data is saved in the same MySQL database for your WordPress website. You do not need paper office visit logbook any more! And you can search office visit history easily. So efficient and easy to use.
 == Description ==
- 
-Your company is still using paper log sheets for office visitors? Everything is digital and paperless now. Being paperless can also save trees and protect the environment. We provide you an efficient plugin for your company office visitors to sign in and sign out. Data is saved in the same MySQL database for your WordPress website. 
 
-You do not need paper office visit logbook any more! And you can search office visit history easily. So efficient and easy to use.
+A simple visitor management system for small businesses. Let office guests, interview candidates, contractors, and clients check in and out digitally from a tablet or kiosk. Features include visitor logs, search history, responsive design, accessibility support, and receptionist monitoring.
 
 This office visits logbook plugin is for the sign-in and sign-out of office interview, business, meeting, etc. You can add any new visit type categories and new visit types if you want. For example, for hospitals and clinics, you can add new visit types such as surgery, emergency, ICU. For dental offices, you can add new visit types such as wash teeth, root canal, dental implants, wisdom tooth extraction, reconstructive surgery, and cosmetic surgery. 
 
-By default, this plugin uses Bootstrap (https://getbootstrap.com/) for the formatting. But sometimes you already have your own formatting css files. So you may need to remove these Bootstrap css and javascript files when you use this plugin. If this is the case, you can choose not to use Bootstrap’s css and javascript files by changing the values of USE_BOOTSTRAP_JS and USE_BOOTSTRAP_CSS to no (0) in the constant table.
-
-If you did not find USE_BOOTSTRAP_JS and USE_BOOTSTRAP_CSS in your constant table, please deactivate this plugin and activate it again. Then USE_BOOTSTRAP_JS and USE_BOOTSTRAP_CSS will be automatically added to your constant table.
-
-If you find out that the search result is not showing all the fields' data, you can try to re-create stored procedures in the admin plugin page. Go to admin page, click "Settings", and then click "Office Visits Logbook". Then click tab "Re-create stored procedures", and press the button to re-create all the stored procedures again.
-
 This plugin has the web accessibility feature for the disabled people to listen to the screen reader. The disabled people just need to press the tab key to access the elements on the page. Then use keyboard to input. Then press enter key for submit, reset and cancel. To use this feature, you can download and use any screen reader software such as NVDA (for Windows), VoiceOver (for Apple), etc. Most of this kind of software is free to download and use. 
-
-By default, the landing page shows all the visits. But sometimes you want to protect other visitors' privacy and hide other visits' details when a new visitor is using this landing page. To do this, just set the value of SHOW_ALL_VISITS_WHEN_NOT_SEARCH in your constant table to no (0).
-
-If you did not find SHOW_ALL_VISITS_WHEN_NOT_SEARCH in your constant table, please deactivate this plugin and activate it again. Then SHOW_ALL_VISITS_WHEN_NOT_SEARCH will be automatically added to your constant table.
 
 A visit record can be updated only when it is active and timeout is empty. Deleted visits and finished visits are not available for editing.
 
@@ -37,57 +25,22 @@ This plugin has an access restriction feature. You can give a user access to the
 
 After you are added to the wp_dragonvisitzyx987_users table, you must log in WordPress website to access this plugin’s landing page. On the admin setting page, admin and assigned users can access admin setting page to see table lists. 
 
-This plugin uses a responsive design. You can use it from your cellphone, tablet, laptop, and PC. The layout will change accordingly. 
-
-For the best user experience, we recommend you to use this plugin in a desktop computer with three monitors. Two monitors share the same content. The visitor uses one monitor, keyboard and mouse. The receptionist uses another monitor to watch the visitor’s input and behavior. The receptionist also uses a third monitor showing the dashboard’s plugin setting page. The third monitor is for the receptionist to verify visitor’s input after visitor finishes input.
+This plugin uses a responsive design. You can use it from your cellphone, tablet, laptop, and PC. The layout will change accordingly.
 
 For this plugin to get your company's current local date, you must set the timezone value correctly. You can edit the timezone at Dashboard -> Settings -> General -> Timezone -> check if the value has been set correctly.
 
-After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. 
-
-When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. 
+By default, a WordPress login session timeout is usually about 2 days if “Remember Me” is not checked. If “Remember Me” is checked, it can last about 14 days. So, a receptionist only needs to log in one time in the morning, and the visitor management system does not need to log in again during the day. This makes this visitor management system perfect for being in a tablet in a kiosk. Guests just go to the tablet and check in.
 
 Documentation file is in the root folder with the name documentation_officevisitslogbook.pdf. Please follow the instructions in the file to install this plugin.
 
 Donate URL link:
 https://paypal.me/mingsitservices?country.x=CA&locale.x=en_US
 
-demo website:
-
-https://www.mingsitservices.ca/officevisitslogbook
-
-Log in WordPress admin page using
-
-username:
-
-user1
-
-password:
-
-user1
-
-This user can not access the plugin setting page to change settings.
-
 Documentation:
 
-https://www.mingsitservices.ca/wp-content/plugins/officevisitslogbookfree/documentation_officevisitslogbook.pdf
-
-Platform and Database:
+https://mingsitservicesfree.infinityfreeapp.com/wp-content/plugins/office-visits-logbook/documentation_officevisitslogbook.pdf
 
 You can run it on any platform: Windows, Mac, Linux.
-
-Database is MySQL. It’s free.
-
-PHP version: PHP >= 5.4
-
-Attention: PHP version and WordPress version may have compatibility issues. For example, WordPress 5.4 may not match PHP 8. Check this website for details: 
-https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/
-
-1. PHP has support for the mysqli extension (to used for prepared statement)
-
-2. Must use HTTPS, not http. If website use HTTP, tell the website admin - can not use the dragon ecommerce plugin.
-
-3. Since PHP 5.4 there are constants which can be used by json_encode() to format the json reponse how you want. To remove backslashes use: JSON_UNESCAPED_SLASHES. Like so: json_encode($response, JSON_UNESCAPED_SLASHES);
 
 There is an advanced version on sale here:
 https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress
@@ -96,7 +49,7 @@ It can export visit records into an Excel file for download. It can also backup 
 The visitor management system market is increasing fast. According to this website https://www.globenewswire.com/news-release/2023/06/27/2695465/0/en/Global-Visitor-Management-System-Market-Size-To-Grow-USD-2-7-Billion-By-2032-CAGR-of-18-4.html, 
 Spherical Insights & Consulting published a report saying the global visitor management system market size was valued at USD 1.5 billion in 2022 and the worldwide visitor management system market size is expected to reach USD 2.7 billion by 2032.
 
-This plugin is very popular. It has been downloaded over 1000 times in several months:
+This plugin is very popular. It has been downloaded over 4200 times so far:
 https://wordpress.org/plugins/office-visits-logbook/advanced/
 
 == Installation ==
@@ -105,11 +58,9 @@ https://wordpress.org/plugins/office-visits-logbook/advanced/
 
 2. Log in to your WordPress admin page. Click “Plugins” and click “Activate” to activate the plugin. http://yourwebsite.com/wp-login.php
 
-3. Hover on left menu’s “Settings” and you will find “Office Visits Logbook” in the sub-menu. Click it and you will see the admin page for Office Visits Logbook.
+3. On the left menu, you will find “Office Visits Logbook”. Click it and you will see the admin page for Office Visits Logbook.
 
-4. Go to this plugin's root folder. Copy template-officevisitslogbook.php to \wordpress\wp-content\themes\twentytwenty\templates folder.
-
-5. Please refer to the document documentation_officevisitslogbook.pdf for further details.
+4. Please refer to the document documentation_officevisitslogbook.pdf for further details.
 
  
 == Frequently Asked Questions ==
@@ -120,6 +71,11 @@ https://wordpress.org/plugins/office-visits-logbook/advanced/
  
  
 == Changelog ==
+
+= 1.1.4 =
+* Updated: from now on, the dashboard plugin link shows in the root menu, not in the "Settings" submenu any more. Easier for you to find the plugin setting link.
+* New: in the admin dashboard, in the plugin setting page, below the plugin title, added a URL link to the plugin landing page. Easier for you to go to the landing page.
+* New: added a new constant called SHOW_REASON_FOR_VISIT to hide visit reasons from the landing page. It's for protecting the visitors' privacy. You can set it to true to show visit reasons on the landing page.
 
 = 1.1.2 =
 * Updated: Now it works for all the permalink settings URL: Plain (https://yourwebsite.com/?p=123), Day and name (https://yourwebsite.com/2024/08/04/officevisitslogbook/), Month and name (https://yourwebsite.com/2024/08/officevisitslogbook/), Numeric (https://yourwebsite.com/archives/123), Post name (https://yourwebsite.com/officevisitslogbook/).

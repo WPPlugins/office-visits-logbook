@@ -84,6 +84,7 @@
     $settings = [];
     $settings["USE_BOOTSTRAP_JS"] = '1';
     $settings["USE_BOOTSTRAP_CSS"] = '1';
+	$settings["SHOW_REASON_FOR_VISIT"] = '0';
     $total = 0;
     $amountperpage = dragonvisitzyx987_getConstantRowPerTable();
     $amountperpage = empty($amountperpage) ? 10 : intval($amountperpage);
@@ -113,9 +114,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -132,9 +134,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -143,7 +146,7 @@
                 return dragonvisitzyx987_stripAllBackSlashes(sanitize_text_field($temp));
             }, $_POST);
             if($input["visittypeid"] === '' || intval($input["visittypeid"]) <= 0 || $input["visitorname"] === '' || $input["visittimein"] === '' || dragonvisitzyx987_validateTime($input["visittimein"]) === false || ($input["visittimeout"] !== '' && dragonvisitzyx987_validateTime($input["visittimeout"]) === false)) {
-                //error_log("at 138, input: " . json_encode($input));
+                //error_log("at 149, input: " . json_encode($input));
                 $dragon_visit_submitform_Result =  'Please fill in all the required fields.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
                 /*$protocol = is_ssl() ? 'https://' : 'http://'; 
@@ -155,9 +158,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -175,9 +179,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -272,9 +277,10 @@
                     $protocol = esc_html($urlparts['scheme']);
                     $domain = esc_html($urlparts['host']);
                     $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     wp_safe_redirect($myurl, 302);
                     exit();
                 } catch(Exception $e) {
@@ -282,18 +288,13 @@
                     $finalresult .= $dragon_visit_submitform_Result = 'Error adding a visit into table ' . $table_name . ". Exception Message: " .$e->getMessage();
                     dragonvisitzyx987_saveToLogTable($finalresult, "Create visit", 'error', intval($current_user->data->ID));
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                    /*$protocol = is_ssl() ? 'https://' : 'http://'; 
+                    $protocol = is_ssl() ? 'https://' : 'http://'; 
                     $urlparts = wp_parse_url(home_url());
                     $protocol = esc_html($urlparts['scheme']) . '://';
                     $domain = esc_html($urlparts['host']);
-                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
-                    $urlparts = wp_parse_url(home_url());
-                    $protocol = esc_html($urlparts['scheme']);
-                    $domain = esc_html($urlparts['host']);
-                    $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                    $myurl = str_replace("&amp;", "&", $myurl);
-                    $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
+                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     wp_safe_redirect($myurl, 302);
                     exit();
                 }
@@ -309,9 +310,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -328,9 +330,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -347,9 +350,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -370,9 +374,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -384,7 +389,7 @@
             if($input["visittypeid"] === '' || intval($input["visittypeid"]) <= 0 || $input["visitorname"] === '' || $input["visittimein"] === '' || dragonvisitzyx987_validateTime($input["visittimein"]) === false 
                || $input["visitdate"] === '' || dragonvisitzyx987_validateDate($input["visitdate"], 'Y-m-d') === false
                || ($input["visittimeout"] !== '' && dragonvisitzyx987_validateTime($input["visittimeout"]) === false)) {
-                //error_log("at 347, input: " . json_encode($input));
+                //error_log("at 390, input: " . json_encode($input));
                 $dragon_visit_submitform_Result =  'Please fill in all the required fields correctly.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
                 /*$protocol = is_ssl() ? 'https://' : 'http://'; 
@@ -396,9 +401,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -416,9 +422,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -445,9 +452,10 @@
                     $protocol = esc_html($urlparts['scheme']);
                     $domain = esc_html($urlparts['host']);
                     $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     wp_safe_redirect($myurl, 302);
                     exit();
                 } else {
@@ -458,14 +466,15 @@
                         $urlparts = wp_parse_url(home_url());
                         $protocol = esc_html($urlparts['scheme']) . '://';
                         $domain = esc_html($urlparts['host']);
-                        $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?')*/
+                        $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');*/
                         $urlparts = wp_parse_url(home_url());
                         $protocol = esc_html($urlparts['scheme']);
                         $domain = esc_html($urlparts['host']);
                         $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                        $myurl = str_replace("&amp;", "&", $myurl);
+                        $myurl = str_replace("&amp;", "&", esc_html($myurl));
                         $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                         if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                        $myurl = str_replace("&amp;", "&", esc_html($myurl));
                         wp_safe_redirect($myurl, 302);
                         exit();
                     }
@@ -532,9 +541,10 @@
                         $protocol = esc_html($urlparts['scheme']);
                         $domain = esc_html($urlparts['host']);
                         $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                        $myurl = str_replace("&amp;", "&", $myurl);
+                        $myurl = str_replace("&amp;", "&", esc_html($myurl));
                         $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                         if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                        $myurl = str_replace("&amp;", "&", esc_html($myurl));
                         wp_safe_redirect($myurl, 302);
                         exit();
                     }
@@ -550,9 +560,10 @@
                     $protocol = esc_html($urlparts['scheme']);
                     $domain = esc_html($urlparts['host']);
                     $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     wp_safe_redirect($myurl, 302);
                     exit();
                 } else {
@@ -567,9 +578,10 @@
                     $protocol = esc_html($urlparts['scheme']);
                     $domain = esc_html($urlparts['host']);
                     $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     wp_safe_redirect($myurl, 302);
                     exit();
                 }
@@ -585,9 +597,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -604,9 +617,10 @@
                 $protocol = esc_html($urlparts['scheme']);
                 $domain = esc_html($urlparts['host']);
                 $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             }
@@ -645,18 +659,26 @@
             if(count($visit) !== 1) {
                 $dragon_visit_submitform_Result =  "We found incorrect amount of record for this visit id (" . $id . "): " . count($visit);
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $myurl = esc_html(add_query_arg($wp->query_vars, home_url()));
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']) . '://';
+                $domain = esc_html($urlparts['host']);
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                $myurl = str_replace("&amp;", "&", esc_html($myurl));
                 wp_safe_redirect($myurl, 302);
                 exit();
             } else {
                 if(intval($visit[0]->status) !== 1 || ($visit[0]->timeout !== '' && $visit[0]->timeout !== null)) {
                     $dragon_visit_submitform_Result =  "We update the visit record only when it is active and timeout is empty.";
                     setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                    $myurl = esc_html(add_query_arg($wp->query_vars, home_url()));
-                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $protocol = is_ssl() ? 'https://' : 'http://'; 
+                    $urlparts = wp_parse_url(home_url());
+                    $protocol = esc_html($urlparts['scheme']) . '://';
+                    $domain = esc_html($urlparts['host']);
+                    $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     wp_safe_redirect($myurl, 302);
                     exit();
                 }
@@ -668,10 +690,13 @@
             } else {
                 $dragon_visit_submitform_Result = 'You can not edit this visit.';
                 setcookie('dragon_visit_submitform_Result', $dragon_visit_submitform_Result, 0, '/', '', true, true);
-                $myurl = esc_html(add_query_arg($wp->query_vars, home_url()));
-                $myurl = str_replace("&amp;", "&", $myurl);
+                $protocol = is_ssl() ? 'https://' : 'http://'; 
+                $urlparts = wp_parse_url(home_url());
+                $protocol = esc_html($urlparts['scheme']) . '://';
+                $domain = esc_html($urlparts['host']);
+                $myurl = strtok($protocol . $domain . esc_html($_SERVER['REQUEST_URI']), '?');
                 if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                wp_safe_redirect($myurl, 302);
+                wp_safe_redirect(esc_html($myurl), 302);
                 exit();
             }
             $visit2_temp = $wpdb->get_results("SELECT * from $table_name WHERE id = " . $id);
@@ -679,7 +704,7 @@
             if(count($visit2_temp) > 0) {
                 $visit2 = $visit2_temp[0];
             }
-            //error_log("at 606, id: " . $id. ", visit: " . json_encode($visit2));
+            //error_log("at 770, id: " . $id. ", visit: " . json_encode($visit2));
             if($visit2 && $visit && ($visit->userid == intval($current_user->data->ID)) ) {
                 $droparea_extra = '';
                 $table_name3 = $table_name_prefix . '_type';
@@ -693,7 +718,7 @@
                 $sql2 .= " WHERE t.status = 1 AND c.status = 1";
                 $sql2 .= " GROUP BY t.typecategoryid ORDER BY mykey  ";
                 $visittypes = $wpdb->get_results($sql2);
-                //error_log("at 620, visit: " . json_encode($visit2) . ", header_extra: " . json_encode($header_extra) . ", droparea_extra: " . json_encode($droparea_extra) . ", visit_timerange: " . json_encode($visit_timerange) . ", types: " . json_encode($types) . ", typecategories: " . json_encode($typecategories));
+                //error_log("at 720, visit: " . json_encode($visit2) . ", header_extra: " . json_encode($header_extra) . ", droparea_extra: " . json_encode($droparea_extra) . ", visit_timerange: " . json_encode($visit_timerange) . ", types: " . json_encode($types) . ", typecategories: " . json_encode($typecategories));
                 $visit = $visit2;
                 require_once('dragonvisitzyx987_masterpage.php');
                 require_once('dragonvisitzyx987_editvisit.php');
@@ -785,7 +810,7 @@
         $visitstatus_temp = trim($_GET['status']) === '' ? '' : strip_tags($_GET['status']);
         $visitstatus_temp = sanitize_text_field($visitstatus_temp);
         $visitstatus = trim($visitstatus_temp) === '' ? $visitstatus : intval($visitstatus_temp);
-        //error_log("at 712, $amountperpage: " . $amountperpage . ", pagenumber: " . $pagenumber . ", offset: " . $offset . ", mysortby: " . $mysortby . ", myorder: " . $myorder . ", visittypeid: " . $visittypeid . ", searchname: " . $searchname . ", searchvisitreason: " . $searchvisitreason . ", visitfromdate: " . $visitfromdate . ", visittodate: " . $visittodate . ", visitstatus: " . $visitstatus);
+        //error_log("at 812, $amountperpage: " . $amountperpage . ", pagenumber: " . $pagenumber . ", offset: " . $offset . ", mysortby: " . $mysortby . ", myorder: " . $myorder . ", visittypeid: " . $visittypeid . ", searchname: " . $searchname . ", searchvisitreason: " . $searchvisitreason . ", visitfromdate: " . $visitfromdate . ", visittodate: " . $visittodate . ", visitstatus: " . $visitstatus);
         $myresult = dragonvisitzyx987_getVisits_not_by_ajax($amountperpage, $pagenumber, $offset, $mysortby, $myorder, $visittypeid, $searchname, $searchvisitreason, $visitfromdate, $visittodate, $visitstatus);
 
         if(count($myresult) > 0) {
@@ -805,6 +830,8 @@
                     $settings["USE_BOOTSTRAP_JS"] = $settings_temp[$i]["value"];
                 }elseif($settings_temp[$i]["name"] === 'USE_BOOTSTRAP_CSS') {
                     $settings["USE_BOOTSTRAP_CSS"] = $settings_temp[$i]["value"];
+                }elseif($settings_temp[$i]["name"] === 'SHOW_REASON_FOR_VISIT') {
+                    $settings["SHOW_REASON_FOR_VISIT"] = $settings_temp[$i]["value"];
                 }
             }
         }
@@ -1124,6 +1151,12 @@ if(mytemp === "en") {
 }
 
 jQuery(document).ready(function(){
+    var myelement = jQuery('div#dragonvisit_wrap');
+    while (myelement.length > 0) {
+        myelement.css({'width': '100%', 'max-width': '100%', 'padding': '0', 'flex': 'none'});
+        myelement = myelement.parent();
+    }
+
     jQuery('input.datetimepicker').each(function(){
         jQuery(this).datetimepicker({
             scrollMonth: false,
@@ -1241,7 +1274,7 @@ function master_showResultOnReloadedPage(type, pagenumber, mysortby, myorder) {
         });
     }
     var str = jQuery.param(mydata);
-    //console.log('at 1158, str: ' + str);
+    //console.log('at 1332, str: ' + str);
     var mytemp = window.location.href.split('?');
     window.location.href = mytemp[0] + '?' + str;
 }
@@ -1252,16 +1285,16 @@ function master_delete(element, id, name, mypluginurl, myajaxurl, my_dragonvisit
         var finaldata = {};
         finaldata["id"] = id;
         finaldata['action'] = "dragonvisitzyx987_deleteVisit"; 
-        finaldata['dragonvisitzyx987_hidden_security_deletevisit'] = my_dragonvisitzyx987_deleteVisit_nonce || '';        
-        finaldata['dragonvisitzyx987_hidden'] = "Y";          
-        //console.log('at 1171, finaldata: ' + JSON.stringify(finaldata));
+        finaldata['dragonvisitzyx987_hidden_security_deletevisit'] = my_dragonvisitzyx987_deleteVisit_nonce || '';
+        finaldata['dragonvisitzyx987_hidden'] = "Y";
+        //console.log('at 1345, finaldata: ' + JSON.stringify(finaldata));
         jQuery.ajax({
             method: "POST",
             url: myajaxurl,
             data: finaldata
         })
         .done(function( msg ) {
-            //console.log("at 1178, msg: " + msg );
+            //console.log("at 1352, msg: " + msg );
             if(msg === 'Success') {
                 window.location.href = mypluginurl;
             } else {
@@ -1296,9 +1329,13 @@ var pluginurl = "<?php
                     $protocol = esc_html($urlparts['scheme']);
                     $domain = esc_html($urlparts['host']);
                     $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     $myurl = remove_query_arg(array('action','id'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
+                    while (strpos($myurl, "&amp;") !== false) {
+                        $myurl = str_replace("&amp;", "&", $myurl);
+                    }
                     echo $myurl; ?>";
 pluginurl = pluginurl.replace(/&amp;/g, '&');
 var dragonvisitzyx987_deleteVisit_nonce = "<?php echo wp_create_nonce('dragonvisitzyx987_deleteVisit'); ?>";
@@ -1317,7 +1354,7 @@ if(settings.length ===0) {
 
 function dragonvisitzyx987_getCookie(name) {
     var nameString = name + "=";
-    //console.log("at 1225, cookies: " + document.cookie);
+    //console.log("at 1412, cookies: " + document.cookie);
     var cookieArr = document.cookie.split(';');
     for(var i=0;i < cookieArr.length;i++) {
         var c = cookieArr[i];
@@ -1407,9 +1444,13 @@ function dragonvisitzyx987_showResultOnReloadedPage(type, pagenumber) {
                     $protocol = esc_html($urlparts['scheme']);
                     $domain = esc_html($urlparts['host']);
                     $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
+                    while (strpos($myurl, "&amp;") !== false) {
+                        $myurl = str_replace("&amp;", "&", $myurl);
+                    }
                     echo $myurl; ?>";
     mypluginurl = mypluginurl.replace(/&amp;/g, '&');
     if(mydata['pg'] === 1 && mydata['st'] === 'id' && mydata['o'] === 'desc' && mydata['a'] === '10'
@@ -1768,10 +1809,10 @@ div#wpadminbar {
     display: none !important;
 }
 label, select, textarea, input, a.btn-lg {
-    font-size: 2.25rem !important;
+    <!-- font-size: 2.25rem !important; -->
 }
 .bold, div.contentcontainer h3, div#dragonvisit_visit_container {
-    font-size: 2.25rem !important;
+    <!-- font-size: 2.25rem !important; -->
     font-weight: bold !important;
 }
 div#dragonvisit_visit_container table thead tr th:first-child {
@@ -1839,7 +1880,8 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
 
                                             if (count($myassociatearray)){
                                                 foreach ($myassociatearray as $k => $v){
-                                                   echo "<option value='" . esc_html($k) . "'>" . esc_html($v) . "</option>";
+                                                    $selected = (intval($k) === intval($visittypeid)) ? ' selected ' : '';
+                                                    echo "<option value='" . esc_html($k) . "' " . $selected ." >" . esc_html($v) . "</option>";
                                                 }
                                             }
                                         }
@@ -1886,8 +1928,8 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
                         <option value="-1">Please choose one...</option>
                         <option value="id|asc" <?php if ($mysortby . '|' . $myorder === 'id|asc'){echo 'selected';} ?> >ID low-high</option>
                         <option value="id|desc" <?php if ($mysortby . '|' . $myorder === 'id|desc'){echo 'selected';} ?> >ID high-low</option>
-                        <option value="date|asc" <?php if ($mysortby . '|' . $myorder === 'date|asc'){echo 'selected';} ?> >Visit date old-new</option>
-                        <option value="date|desc" <?php if ($mysortby . '|' . $myorder === 'date|desc'){echo 'selected';} ?> >Visit date new-old</option>
+                        <option value="date|asc" <?php if ($mysortby . '|' . $myorder === 'visitdate|asc'){echo 'selected';} ?> >Visit date old-new</option>
+                        <option value="date|desc" <?php if ($mysortby . '|' . $myorder === 'visitdate|desc'){echo 'selected';} ?> >Visit date new-old</option>
                     </select>
                 </div>
             </div><br/>
@@ -1898,10 +1940,15 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
                     $protocol = esc_html($urlparts['scheme']);
                     $domain = esc_html($urlparts['host']);
                     $myurl = $protocol . "://" . $domain . esc_html($_SERVER['REQUEST_URI']);
-                    $myurl = str_replace("&amp;", "&", $myurl);
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
                     $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                     if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
-                    echo esc_html(add_query_arg(array('action' => 'create'), $myurl)); ?>" role="button" tabindex="0" aria-label="create visit" id="dragonvisit_visit_create" name="dragonvisit_visit_create" class="btn btn-success btn-lg" >CREATE VISIT</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    $myurl = esc_html(add_query_arg(array('action' => 'create'), $myurl)); 
+                    $myurl = str_replace("&amp;", "&", esc_html($myurl));
+                    while (strpos($myurl, "&amp;") !== false) {
+                        $myurl = str_replace("&amp;", "&", $myurl);
+                    }
+                    echo $myurl;?>" role="button" tabindex="0" aria-label="create visit" id="dragonvisit_visit_create" name="dragonvisit_visit_create" class="btn btn-success btn-lg" >CREATE VISIT</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         </p>
         <span tabindex="0">Total visits: </span><span tabindex="0" id="totalvisitquantity" aria-label="Total visits number is <?php echo $total; ?>" ><?php echo $total; ?></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_visitlist_loader" alt="loading" style="display:none;" />
 
@@ -1916,7 +1963,9 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
                     <th tabindex="0">ID</th>
                     <th tabindex="0">Visit Type</th>
                     <th tabindex="0">Visitor Name</th>
+				<?php if(intval($settings["SHOW_REASON_FOR_VISIT"]) == 1) { ?>
                     <th tabindex="0">Reason For Visit</th>
+				<?php } ?>
                     <th tabindex="0">Visit Date</th>
                     <th tabindex="0">Time In</th>
                     <th tabindex="0">Time Out</th>
@@ -1941,6 +1990,10 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
                             $myurl = remove_query_arg(array('action','id','pg','st','o','a','n','r','f','t','tid','status'), $myurl);
                             $myurl = esc_html(add_query_arg(array('action' => 'edit', 'id' => esc_html($visits[$i]["id"])), $myurl));
                             if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);}
+                            $myurl = str_replace("&amp;", "&", esc_html($myurl));
+                            while (strpos($myurl, "&amp;") !== false) {
+                                $myurl = str_replace("&amp;", "&", $myurl);
+                            }
 
                             $temp_button .= '<td style="min-width:80px !important;"><a href="' . $myurl . '" role="button" tabindex="0" aria-label="edit" class="btn btn-primary btn-lg" >EDIT</a>';
                             $temp_button .= '&nbsp;&nbsp;<a href="javascript:void(0);" role="button" tabindex="0" aria-label="delete" onclick="master_delete(this, ' . esc_html($visits[$i]["id"]) . ', \'visit\', pluginurl, ajaxurl, dragonvisitzyx987_deleteVisit_nonce);" class="btn btn-danger btn-lg dragonvisit_visit_container_' . esc_html($visits[$i]["id"]) . '" >DELETE</a></td>';
@@ -1950,7 +2003,9 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
                         $tempRows .= '<tr>' . $temp_button . '<td><span tabindex="0">' . esc_html($visits[$i]["id"]) . '</span></td>';
                         $tempRows .= '<td><span tabindex="0">' . esc_html($visits[$i]["visittypename"]) . '</span></td>';
                         $tempRows .= '<td><span tabindex="0">' . esc_html($visits[$i]["visitorname"]) . '</span></td>';
-                        $tempRows .= '<td><span tabindex="0">' . esc_html($visits[$i]["visitreason"]) . '</span></td>';
+						if(intval($settings["SHOW_REASON_FOR_VISIT"]) == 1) {
+                            $tempRows .= '<td><span tabindex="0">' . esc_html($visits[$i]["visitreason"]) . '</span></td>';
+						}
                         $tempRows .= '<td><span tabindex="0">' . esc_html($visits[$i]["visitdate"]) . '</span></td>';
                         $tempRows .= '<td><span tabindex="0">' . esc_html($visits[$i]["timein"]) . '</span></td>';
                         $tempRows .= '<td><span tabindex="0">' . esc_html($visits[$i]["timeout"]) . '</span></td>';

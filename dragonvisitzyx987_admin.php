@@ -502,27 +502,27 @@ function dragonvisitzyx987_getTypesList(pagenumber) {
     var sortby = jQuery('select#dragonvisit_type_sortby').val();
     if(sortby === 'id|asc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'id|desc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     } else if(sortby === 'name|asc') {
         dataObj.sortby = 'name';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'name|desc') {
         dataObj.sortby = 'name';
-        dataObj.order = 'desc';                      
+        dataObj.order = 'desc';
     } else if(sortby === 'createtimeutc|asc') {
         dataObj.sortby = 'createtimeutc';
-        dataObj.order = 'asc';      
+        dataObj.order = 'asc';
     } else if(sortby === 'createtimeutc|desc') {
         dataObj.sortby = 'createtimeutc';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     }
-            
+
     jQuery('tbody#dragonvisit_type').html('');
     jQuery('span#totaltypequantity').text('');
-    jQuery('img#admin_typelist_loader').show();        
+    jQuery('img#admin_typelist_loader').show();
 
     jQuery.ajax({
         type: "POST",
@@ -542,7 +542,7 @@ function dragonvisitzyx987_getTypesList(pagenumber) {
             tempRows += '<div style="display:none;" class="dragonvisit_type_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_type_name_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_type_name_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].name).replace(/"/g, '\\&#34;') + '" /></div>';
 
             tempRows += '</td><td>' + dragonvisitzyx987_validString(objArr[i].description);
-            tempRows += '<div style="display:none;" class="dragonvisit_type_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_type_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_type_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';                
+            tempRows += '<div style="display:none;" class="dragonvisit_type_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_type_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_type_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';
             tempRows += '</td>';
 
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].typecategoryname);
@@ -552,8 +552,8 @@ function dragonvisitzyx987_getTypesList(pagenumber) {
             <?php foreach ($activetypecategories as $typecategory) { ?>
             <?php $typecategory_status_temp = $typecategory->status === '1' ? '' : 'color:grey;'; ?>
             tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].typecategoryid) === <?php echo $typecategory->id === null ? 0 : intval($typecategory->id); ?> ? 'selected' : '') + " value='<?php echo intval($typecategory->id); ?>' style='<?php echo esc_html($typecategory_status_temp); ?>'><?php echo esc_html($typecategory->name); ?></option>";
-            <?php } ?>                
-            tempRows += '</select></div>';                
+            <?php } ?>
+            tempRows += '</select></div>';
             tempRows += '</td>';
             
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
@@ -564,7 +564,7 @@ function dragonvisitzyx987_getTypesList(pagenumber) {
             tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].status) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
             tempRows += '</select></div>';
             tempRows += '</td></tr>';
-        }                                    
+        }
         jQuery('tbody#dragonvisit_type').html(tempRows);
         var totaltypequantity = mydata["total"] == null ? '0' : mydata["total"];
         jQuery('span#totaltypequantity').text(totaltypequantity);
@@ -573,18 +573,18 @@ function dragonvisitzyx987_getTypesList(pagenumber) {
         if(amountperpage === -1) {amountperpage = parseInt(TYPE_ITEMS_PER_PAGE_PRESET_VALUE);}
         if(amountperpage > 0) {
             totalpagenumber_onload_admin_type = Math.ceil(totaltypequantity / amountperpage);
-            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_type, pagenumber , 'type');        
-        }                    
+            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_type, pagenumber , 'type');
+        }
         jQuery('img#admin_typelist_loader').hide();
     }).fail(function( jqXHR, textStatus ) {
         //alert( "Request type list failed: " + textStatus );
     });
 }
 
-function dragonvisitzyx987_resetTypesSearchParameters() {    
-    jQuery('input#dragonvisit_type_name').val('');        
+function dragonvisitzyx987_resetTypesSearchParameters() {
+    jQuery('input#dragonvisit_type_name').val('');
     jQuery('select#dragonvisit_type_status').val('-1');
-    jQuery('select#dragonvisit_type_itemsperpage').val('-1');    
+    jQuery('select#dragonvisit_type_itemsperpage').val('-1');
     jQuery('select#dragonvisit_type_sortby').val('-1');
 }
 
@@ -594,29 +594,29 @@ function dragonvisitzyx987_editType(typeid, containerid) {
     }
 }
 
-function dragonvisitzyx987_saveType(typeid, selectid) {        
+function dragonvisitzyx987_saveType(typeid, selectid) {
     var typename = '';
     if(jQuery('input#' + selectid + 'name_' + typeid).length > 0) {
-        typename = jQuery('input#' + selectid + 'name_' + typeid).val();    
+        typename = jQuery('input#' + selectid + 'name_' + typeid).val();
     }        
     var typedescription = '';
     if(jQuery('input#' + selectid + 'description_' + typeid).length > 0) {
-        typedescription = jQuery('input#' + selectid + 'description_' + typeid).val();    
+        typedescription = jQuery('input#' + selectid + 'description_' + typeid).val();
     }
     var typecategoryid = '-1';
     if(jQuery('select#' + selectid + 'typecategoryid_' + typeid).length > 0) {
-        typecategoryid = jQuery('select#' + selectid + 'typecategoryid_' + typeid).val();    
-    }    
-    var typestatus = '-1';                            
-    if(jQuery('select#' + selectid + 'status_' + typeid).length > 0) {            
+        typecategoryid = jQuery('select#' + selectid + 'typecategoryid_' + typeid).val();
+    }
+    var typestatus = '-1';
+    if(jQuery('select#' + selectid + 'status_' + typeid).length > 0) {
         typestatus = jQuery('select#' + selectid + 'status_' + typeid).val();
-    }        
+    }
     if(typename === '' && typedescription === '' && typecategoryid === '-1' && (typestatus !== '0' && typestatus !== '1')) {
         return alert("Please enter a value.");
     }
     if(typename === '' || (typestatus !== '0' && typestatus !== '1') || typecategoryid === '-1') {
         return alert("Name, type category, and status are required.");
-    }        
+    }
     var typestatusvalue = parseInt(typestatus);
     var dataObj = {dragonvisitzyx987_hidden_security_savetype:"<?php echo wp_create_nonce('dragonvisitzyx987_saveType'); ?>",dragonvisitzyx987_hidden:"Y",action:"dragonvisitzyx987_saveType",id: typeid};
     dataObj.name = typename;
@@ -649,27 +649,27 @@ function dragonvisitzyx987_getRolesList(pagenumber) {
     var sortby = jQuery('select#dragonvisit_role_sortby').val();
     if(sortby === 'id|asc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'id|desc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     } else if(sortby === 'name|asc') {
         dataObj.sortby = 'name';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'name|desc') {
         dataObj.sortby = 'name';
-        dataObj.order = 'desc';                      
+        dataObj.order = 'desc';
     } else if(sortby === 'createtimeutc|asc') {
         dataObj.sortby = 'createtimeutc';
-        dataObj.order = 'asc';      
+        dataObj.order = 'asc';
     } else if(sortby === 'createtimeutc|desc') {
         dataObj.sortby = 'createtimeutc';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     }
-            
+
     jQuery('tbody#dragonvisit_role').html('');
     jQuery('span#totalrolequantity').text('');
-    jQuery('img#admin_rolelist_loader').show();        
+    jQuery('img#admin_rolelist_loader').show();
 
     jQuery.ajax({
         type: "POST",
@@ -690,7 +690,7 @@ function dragonvisitzyx987_getRolesList(pagenumber) {
 
             tempRows += '</td><td>' + dragonvisitzyx987_validString(objArr[i].description);
             tempRows += '<div style="display:none;" class="dragonvisit_role_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_role_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_role_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';
-            
+
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_role_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
@@ -700,7 +700,7 @@ function dragonvisitzyx987_getRolesList(pagenumber) {
             tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].status) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
             tempRows += '</select></div>';
             tempRows += '</td></tr>';
-        }                                    
+        }
         jQuery('tbody#dragonvisit_role').html(tempRows);
         var totalrolequantity = mydata["total"] == null ? '0' : mydata["total"];
         jQuery('span#totalrolequantity').text(totalrolequantity);
@@ -709,18 +709,18 @@ function dragonvisitzyx987_getRolesList(pagenumber) {
         if(amountperpage === -1) {amountperpage = parseInt(ROLE_ITEMS_PER_PAGE_PRESET_VALUE);}
         if(amountperpage > 0) {
             totalpagenumber_onload_admin_type = Math.ceil(totalrolequantity / amountperpage);
-            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_role, pagenumber , 'role');        
-        }                    
+            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_role, pagenumber , 'role');
+        }
         jQuery('img#admin_rolelist_loader').hide();
     }).fail(function( jqXHR, textStatus ) {
         //alert( "Request role list failed: " + textStatus );
     });
 }
 
-function dragonvisitzyx987_resetRolesSearchParameters() {    
-    jQuery('input#dragonvisit_role_name').val('');        
+function dragonvisitzyx987_resetRolesSearchParameters() {
+    jQuery('input#dragonvisit_role_name').val('');
     jQuery('select#dragonvisit_role_status').val('-1');
-    jQuery('select#dragonvisit_role_itemsperpage').val('-1');    
+    jQuery('select#dragonvisit_role_itemsperpage').val('-1');
     jQuery('select#dragonvisit_role_sortby').val('-1');
 }
 
@@ -730,29 +730,29 @@ function dragonvisitzyx987_editRole(roleid, containerid) {
     }
 }
 
-function dragonvisitzyx987_saveRole(roleid, selectid) {        
+function dragonvisitzyx987_saveRole(roleid, selectid) {
     var rolename = '';
     if(jQuery('input#' + selectid + 'name_' + roleid).length > 0) {
-        rolename = jQuery('input#' + selectid + 'name_' + roleid).val();    
-    }        
+        rolename = jQuery('input#' + selectid + 'name_' + roleid).val();
+    }
     var roledescription = '';
     if(jQuery('input#' + selectid + 'description_' + roleid).length > 0) {
-        roledescription = jQuery('input#' + selectid + 'description_' + roleid).val();    
-    }                                    
-    var rolestatus = '-1';                            
-    if(jQuery('select#' + selectid + 'status_' + roleid).length > 0) {            
+        roledescription = jQuery('input#' + selectid + 'description_' + roleid).val();
+    }
+    var rolestatus = '-1';
+    if(jQuery('select#' + selectid + 'status_' + roleid).length > 0) {
         rolestatus = jQuery('select#' + selectid + 'status_' + roleid).val();
-    }        
+    }
     if(rolename === '' && roledescription === '' && (rolestatus !== '0' && rolestatus !== '1')) {
         return alert("Please enter a value.");
     }
     if(rolename === '' || (rolestatus !== '0' && rolestatus !== '1')) {
         return alert("Name and status are required.");
-    }        
+    }
     var rolestatusvalue = parseInt(rolestatus);
     var dataObj = {dragonvisitzyx987_hidden_security_saverole:"<?php echo wp_create_nonce('dragonvisitzyx987_saveRole'); ?>",dragonvisitzyx987_hidden:"Y",action:"dragonvisitzyx987_saveRole",id: roleid};
     dataObj.name = rolename;
-    dataObj.description = roledescription;                
+    dataObj.description = roledescription;
     dataObj.status = rolestatusvalue;
     jQuery.ajax({
         type: "POST",
@@ -780,27 +780,27 @@ function dragonvisitzyx987_getDepartmentsList(pagenumber) {
     var sortby = jQuery('select#dragonvisit_department_sortby').val();
     if(sortby === 'id|asc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'id|desc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     } else if(sortby === 'name|asc') {
         dataObj.sortby = 'name';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'name|desc') {
         dataObj.sortby = 'name';
-        dataObj.order = 'desc';                      
+        dataObj.order = 'desc';
     } else if(sortby === 'createtimeutc|asc') {
         dataObj.sortby = 'createtimeutc';
-        dataObj.order = 'asc';      
+        dataObj.order = 'asc';
     } else if(sortby === 'createtimeutc|desc') {
         dataObj.sortby = 'createtimeutc';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     }
-            
+
     jQuery('tbody#dragonvisit_department').html('');
     jQuery('span#totaldepartmentquantity').text('');
-    jQuery('img#admin_departmentlist_loader').show();        
+    jQuery('img#admin_departmentlist_loader').show();
 
     jQuery.ajax({
         type: "POST",
@@ -821,7 +821,7 @@ function dragonvisitzyx987_getDepartmentsList(pagenumber) {
 
             tempRows += '</td><td>' + dragonvisitzyx987_validString(objArr[i].description);
             tempRows += '<div style="display:none;" class="dragonvisit_department_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_department_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_department_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';
-            
+
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_department_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
@@ -831,7 +831,7 @@ function dragonvisitzyx987_getDepartmentsList(pagenumber) {
             tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].status) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
             tempRows += '</select></div>';
             tempRows += '</td></tr>';
-        }                                    
+        }
         jQuery('tbody#dragonvisit_department').html(tempRows);
         var totaldepartmentquantity = mydata["total"] == null ? '0' : mydata["total"];
         jQuery('span#totaldepartmentquantity').text(totaldepartmentquantity);
@@ -840,18 +840,18 @@ function dragonvisitzyx987_getDepartmentsList(pagenumber) {
         if(amountperpage === -1) {amountperpage = parseInt(DEPARTMENT_ITEMS_PER_PAGE_PRESET_VALUE);}
         if(amountperpage > 0) {
             totalpagenumber_onload_admin_type = Math.ceil(totaldepartmentquantity / amountperpage);
-            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_department, pagenumber , 'department');        
-        }                    
+            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_department, pagenumber , 'department');
+        }
         jQuery('img#admin_departmentlist_loader').hide();
     }).fail(function( jqXHR, textStatus ) {
         //alert( "Request department list failed: " + textStatus );
     });
 }
 
-function dragonvisitzyx987_resetDepartmentsSearchParameters() {    
-    jQuery('input#dragonvisit_department_name').val('');        
+function dragonvisitzyx987_resetDepartmentsSearchParameters() {
+    jQuery('input#dragonvisit_department_name').val('');
     jQuery('select#dragonvisit_department_status').val('-1');
-    jQuery('select#dragonvisit_department_itemsperpage').val('-1');    
+    jQuery('select#dragonvisit_department_itemsperpage').val('-1');
     jQuery('select#dragonvisit_department_sortby').val('-1');
 }
 
@@ -861,29 +861,29 @@ function dragonvisitzyx987_editDepartment(departmentid, containerid) {
     }
 }
 
-function dragonvisitzyx987_saveDepartment(departmentid, selectid) {        
+function dragonvisitzyx987_saveDepartment(departmentid, selectid) {
     var departmentname = '';
     if(jQuery('input#' + selectid + 'name_' + departmentid).length > 0) {
-        departmentname = jQuery('input#' + selectid + 'name_' + departmentid).val();    
-    }        
+        departmentname = jQuery('input#' + selectid + 'name_' + departmentid).val();
+    }
     var departmentdescription = '';
     if(jQuery('input#' + selectid + 'description_' + departmentid).length > 0) {
-        departmentdescription = jQuery('input#' + selectid + 'description_' + departmentid).val();    
-    }                                    
-    var departmentstatus = '-1';                            
-    if(jQuery('select#' + selectid + 'status_' + departmentid).length > 0) {            
+        departmentdescription = jQuery('input#' + selectid + 'description_' + departmentid).val();
+    }
+    var departmentstatus = '-1';
+    if(jQuery('select#' + selectid + 'status_' + departmentid).length > 0) {
         departmentstatus = jQuery('select#' + selectid + 'status_' + departmentid).val();
-    }        
+    }
     if(departmentname === '' && departmentdescription === '' && departmentstatus === '-1') {
         return alert("Please enter a value.");
     }
     if(departmentname === '' || departmentstatus === '-1') {
         return alert("Name and status are required.");
-    }        
+    }
     var departmentstatusvalue = parseInt(departmentstatus);
     var dataObj = {dragonvisitzyx987_hidden_security_savedepartment:"<?php echo wp_create_nonce('dragonvisitzyx987_saveDepartment'); ?>",dragonvisitzyx987_hidden:"Y",action:"dragonvisitzyx987_saveDepartment",id: departmentid};
     dataObj.name = departmentname;
-    dataObj.description = departmentdescription;                
+    dataObj.description = departmentdescription;
     dataObj.status = departmentstatusvalue;
     jQuery.ajax({
         type: "POST",
@@ -902,8 +902,8 @@ function dragonvisitzyx987_saveDepartment(departmentid, selectid) {
 
 function dragonvisitzyx987_getUsersList(pagenumber) {
     var dataObj = {dragonvisitzyx987_hidden_security_getusers:"<?php echo wp_create_nonce('dragonvisitzyx987_getUsers'); ?>",dragonvisitzyx987_hidden:"Y",action:"dragonvisitzyx987_getUsers"};
-    dataObj.userid = (jQuery('select#dragonvisit_user_userid').length === 0 || jQuery('select#dragonvisit_user_userid').val() === '') ? -1 : parseInt(jQuery('select#dragonvisit_user_userid').val());    
-    dataObj.userfullname = jQuery('input#dragonvisit_user_userfullname').val();        
+    dataObj.userid = (jQuery('select#dragonvisit_user_userid').length === 0 || jQuery('select#dragonvisit_user_userid').val() === '') ? -1 : parseInt(jQuery('select#dragonvisit_user_userid').val());
+    dataObj.userfullname = jQuery('input#dragonvisit_user_userfullname').val();
     dataObj.email = jQuery('input#dragonvisit_user_email').val();
     dataObj.reportto = jQuery('select#dragonvisit_user_reportto').val();
     dataObj.canreadinadminpage = jQuery('select#dragonvisit_user_canreadinadminpage').val();
@@ -912,7 +912,7 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
     dataObj.canactivateinadminpage = jQuery('select#dragonvisit_user_canactivateinadminpage').val();
     dataObj.candeactivateinadminpage = jQuery('select#dragonvisit_user_candeactivateinadminpage').val();
     dataObj.roleid = jQuery('select#dragonvisit_user_roleid').val();
-    dataObj.departmentid = jQuery('select#dragonvisit_user_departmentid').val();        
+    dataObj.departmentid = jQuery('select#dragonvisit_user_departmentid').val();
     dataObj.userstatus = jQuery('select#dragonvisit_user_status').val();
     dataObj.amountperpage = jQuery('select#dragonvisit_user_itemsperpage').val();
     if(typeof pagenumber === 'undefined') {pagenumber = 1;}
@@ -921,31 +921,31 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
     var sortby = jQuery('select#dragonvisit_user_sortby').val();
     if(sortby === 'id|asc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'id|desc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     } else if(sortby === 'userid|asc') {
         dataObj.sortby = 'userid';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'userid|desc') {
         dataObj.sortby = 'userid';
-        dataObj.order = 'desc';                      
+        dataObj.order = 'desc';
     } else if(sortby === 'userfullname|asc') {
         dataObj.sortby = 'userfullname';
-        dataObj.order = 'asc';      
+        dataObj.order = 'asc';
     } else if(sortby === 'userfullname|desc') {
         dataObj.sortby = 'userfullname';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     } else {
         dataObj.sortby = 'id';
-        dataObj.order = 'asc';    
+        dataObj.order = 'asc';
     }
-            
+
     jQuery('tbody#dragonvisit_user').html('');
     jQuery('span#totaluserquantity').text('');
     jQuery('img#admin_userlist_loader').show();
-            
+
     jQuery.ajax({
         type: "POST",
         async: true,
@@ -957,8 +957,8 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
         for (var i = 0; i < objArr.length; i++) {
             var temp_button = '';
             <?php  if($userdetails[0]->caneditinadminpage === '1') {  ?>
-            temp_button += '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editUser(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_user_container_\');">Edit</a>';                    
-            temp_button += '<a role="button" tabindex="0" aria-label="save" href="javascript:void(0);" style="display:none;" class="btn btn-primary dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_saveUser(' + dragonvisitzyx987_validString(objArr[i].id) + ',' + dragonvisitzyx987_validString(objArr[i].userid) + ', \'dragonvisit_user_\');">Save</a>';                    
+            temp_button += '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editUser(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_user_container_\');">Edit</a>';
+            temp_button += '<a role="button" tabindex="0" aria-label="save" href="javascript:void(0);" style="display:none;" class="btn btn-primary dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_saveUser(' + dragonvisitzyx987_validString(objArr[i].id) + ',' + dragonvisitzyx987_validString(objArr[i].userid) + ', \'dragonvisit_user_\');">Save</a>';
             <?php } ?>
             tempRows += '<tr><td>'+ temp_button + '</td><td>' + dragonvisitzyx987_validString(objArr[i].id) + '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].firstname);
@@ -975,7 +975,7 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].canreadinadminpage) === 1 ? 'selected' : '') + '>YES</option>';
             tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].canreadinadminpage) === 0 ? 'selected' : '') + '>NO</option>';
             tempRows += '</select></div>';
-            tempRows += '</td>';                                
+            tempRows += '</td>';
             tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].cancreateinadminpage) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_cancreateinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_cancreateinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
@@ -983,7 +983,7 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].cancreateinadminpage) === 1 ? 'selected' : '') + '>YES</option>';
             tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].cancreateinadminpage) === 0 ? 'selected' : '') + '>NO</option>';
             tempRows += '</select></div>';
-            tempRows += '</td>';                
+            tempRows += '</td>';
             tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].caneditinadminpage) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_caneditinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_caneditinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
@@ -1007,15 +1007,15 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].candeactivateinadminpage) === 1 ? 'selected' : '') + '>YES</option>';
             tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].candeactivateinadminpage) === 0 ? 'selected' : '') + '>NO</option>';
             tempRows += '</select></div>';
-            tempRows += '</td>';                
+            tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].reportto);
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_reportto_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_reportto_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Please choose one...</option>';
             <?php foreach ($activeWPusers as $user) { ?>
             tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].reportto) === <?php echo $user->ID === null ? 0 : intval($user->ID); ?> ? 'selected' : '') + " value='<?php echo intval($user->ID); ?>' ><?php echo esc_html($user->fullname) . ' (' . intval($user->ID) . ')'; ?></option>";
-            <?php } ?>                
-            tempRows += '</select></div>';                
+            <?php } ?>
+            tempRows += '</select></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].rolename);
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
@@ -1024,9 +1024,9 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             <?php foreach ($activeroles as $role) { ?>
             <?php $role_status_temp = $role->status === '1' ? '' : 'color:grey;'; ?>
             tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].roleid) === <?php echo $role->id === null ? 0 : intval($role->id); ?> ? 'selected' : '') + " value='<?php echo intval($role->id); ?>' style='<?php echo esc_html($role_status_temp); ?>'><?php echo esc_html($role->name); ?></option>";
-            <?php } ?>                
-            tempRows += '</select></div>';                
-            tempRows += '</td>';                                
+            <?php } ?>
+            tempRows += '</select></div>';
+            tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].departmentname);
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_departmentid_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_departmentid_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
@@ -1034,9 +1034,9 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             <?php foreach ($activedepartments as $department) { ?>
             <?php $department_status_temp = $department->status === '1' ? '' : 'color:grey;'; ?>
             tempRows += "<option " + (dragonvisitzyx987_validString(objArr[i].departmentid) === <?php echo $department->id === null ? 0 : intval($department->id); ?> ? 'selected' : '') + " value='<?php echo intval($department->id); ?>' style='<?php echo esc_html($department_status_temp); ?>'><?php echo esc_html($department->name); ?></option>";
-            <?php } ?>                
-            tempRows += '</select></div>';                
-            tempRows += '</td>';                
+            <?php } ?>
+            tempRows += '</select></div>';
+            tempRows += '</td>';
             tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
@@ -1046,54 +1046,54 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             tempRows += '</select></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].email);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_email_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_email_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].email).replace(/"/g, '\\&#34;') + '" /></div>';                                                
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_email_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_email_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].email).replace(/"/g, '\\&#34;') + '" /></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].phone);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_phone_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_phone_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].phone).replace(/"/g, '\\&#34;') + '" /></div>';                                                
-            tempRows += '</td>';                
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_phone_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_phone_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].phone).replace(/"/g, '\\&#34;') + '" /></div>';
+            tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].address);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_address_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_address_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].address).replace(/"/g, '\\&#34;') + '" /></div>';                                                
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_address_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_address_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].address).replace(/"/g, '\\&#34;') + '" /></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].address2);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_address2_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_address2_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].address2).replace(/"/g, '\\&#34;') + '" /></div>';                                                
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_address2_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_address2_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].address2).replace(/"/g, '\\&#34;') + '" /></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].city);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_city_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_city_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].city).replace(/"/g, '\\&#34;') + '" /></div>';                                                
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_city_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_city_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].city).replace(/"/g, '\\&#34;') + '" /></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].province);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_province_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_province_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].province).replace(/"/g, '\\&#34;') + '" /></div>';                                                
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_province_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_province_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].province).replace(/"/g, '\\&#34;') + '" /></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].country);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_country_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_country_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].country).replace(/"/g, '\\&#34;') + '" /></div>';                                                
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_country_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_country_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].country).replace(/"/g, '\\&#34;') + '" /></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].zip);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_zip_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_zip_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].zip).replace(/"/g, '\\&#34;') + '" /></div>';                                                
-            tempRows += '</td>';                
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_zip_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_zip_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].zip).replace(/"/g, '\\&#34;') + '" /></div>';
+            tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].description);
-            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';                                                
-            tempRows += '</td>';                    
+            tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';
+            tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td></tr>';
-        }                                    
+        }
         jQuery('tbody#dragonvisit_user').html(tempRows);
         var totalUserQuantity = mydata["total"] == null ? '0' : mydata["total"];
-        jQuery('span#totaluserquantity').text(totalUserQuantity);            
+        jQuery('span#totaluserquantity').text(totalUserQuantity);
         totalUserQuantity = parseInt(mydata["total"]);
         var amountperpage = parseInt(jQuery('select#dragonvisit_user_itemsperpage').val());
         if(amountperpage === -1) {amountperpage = parseInt(USER_ITEMS_PER_PAGE_PRESET_VALUE);}
         if(amountperpage > 0) {
             totalpagenumber_onload_admin_user = Math.ceil(totalUserQuantity / amountperpage);
-            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_user, pagenumber , 'user');        
-        }            
-        jQuery('img#admin_userlist_loader').hide();                        
+            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_user, pagenumber , 'user');
+        }
+        jQuery('img#admin_userlist_loader').hide();
     }).fail(function( jqXHR, textStatus ) {
         //alert( "Get user list request failed: " + textStatus );
     });
 }
 
-function dragonvisitzyx987_resetUsersSearchParameters() {    
+function dragonvisitzyx987_resetUsersSearchParameters() {
     jQuery('select#dragonvisit_user_userid').val('-1');
-    jQuery('input#dragonvisit_user_userfullname').val('');        
-    jQuery('input#dragonvisit_user_email').val('');        
+    jQuery('input#dragonvisit_user_userfullname').val('');
+    jQuery('input#dragonvisit_user_email').val('');
     jQuery('select#dragonvisit_user_reportto').val('-1');
     jQuery('select#dragonvisit_user_canreadinadminpage').val('-1');
     jQuery('select#dragonvisit_user_cancreateinadminpage').val('-1');
@@ -1101,7 +1101,7 @@ function dragonvisitzyx987_resetUsersSearchParameters() {
     jQuery('select#dragonvisit_user_canactivateinadminpage').val('-1');
     jQuery('select#dragonvisit_user_candeactivateinadminpage').val('-1');
     jQuery('select#dragonvisit_user_roleid').val('-1');
-    jQuery('select#dragonvisit_user_departmentid').val('-1');        
+    jQuery('select#dragonvisit_user_departmentid').val('-1');
     jQuery('select#dragonvisit_user_status').val('-1');
     jQuery('select#dragonvisit_user_itemsperpage').val('-1');
     jQuery('select#dragonvisit_user_sortby').val('-1');
@@ -1113,99 +1113,99 @@ function dragonvisitzyx987_editUser(userid, containerid) {
     }
 }
 
-function dragonvisitzyx987_saveUser(id, userid, selectid) {    
+function dragonvisitzyx987_saveUser(id, userid, selectid) {
     var userfirstname = '';
     if(jQuery('input#' + selectid + 'firstname_' + id).length > 0) {
-        userfirstname = jQuery('input#' + selectid + 'firstname_' + id).val();    
+        userfirstname = jQuery('input#' + selectid + 'firstname_' + id).val();
     }
     var userlastname = '';
     if(jQuery('input#' + selectid + 'lastname_' + id).length > 0) {
-        userlastname = jQuery('input#' + selectid + 'lastname_' + id).val();    
-    }        
+        userlastname = jQuery('input#' + selectid + 'lastname_' + id).val();
+    }
     var usercanreadinadminpage = '-1';
     if(jQuery('select#' + selectid + 'canreadinadminpage_' + id).length > 0) {
-        usercanreadinadminpage = jQuery('select#' + selectid + 'canreadinadminpage_' + id).val();    
-    }        
+        usercanreadinadminpage = jQuery('select#' + selectid + 'canreadinadminpage_' + id).val();
+    }
     var usercancreateinadminpage = '-1';
     if(jQuery('select#' + selectid + 'cancreateinadminpage_' + id).length > 0) {
-        usercancreateinadminpage = jQuery('select#' + selectid + 'cancreateinadminpage_' + id).val();    
-    }        
+        usercancreateinadminpage = jQuery('select#' + selectid + 'cancreateinadminpage_' + id).val();
+    }
     var usercaneditinadminpage = '-1';
     if(jQuery('select#' + selectid + 'caneditinadminpage_' + id).length > 0) {
-        usercaneditinadminpage = jQuery('select#' + selectid + 'caneditinadminpage_' + id).val();    
-    }        
+        usercaneditinadminpage = jQuery('select#' + selectid + 'caneditinadminpage_' + id).val();
+    }
     var usercanactivateinadminpage = '-1';
     if(jQuery('select#' + selectid + 'canactivateinadminpage_' + id).length > 0) {
-        usercanactivateinadminpage = jQuery('select#' + selectid + 'canactivateinadminpage_' + id).val();    
-    }        
+        usercanactivateinadminpage = jQuery('select#' + selectid + 'canactivateinadminpage_' + id).val();
+    }
     var usercandeactivateinadminpage = '-1';
     if(jQuery('select#' + selectid + 'candeactivateinadminpage_' + id).length > 0) {
-        usercandeactivateinadminpage = jQuery('select#' + selectid + 'candeactivateinadminpage_' + id).val();    
+        usercandeactivateinadminpage = jQuery('select#' + selectid + 'candeactivateinadminpage_' + id).val();
     }
     var userreportto = '-1';
     if(jQuery('select#' + selectid + 'reportto_' + id).length > 0) {
-        userreportto = jQuery('select#' + selectid + 'reportto_' + id).val();    
+        userreportto = jQuery('select#' + selectid + 'reportto_' + id).val();
     }
     var userrole = '-1';
     if(jQuery('select#' + selectid + 'roleid_' + id).length > 0) {
-        userrole = jQuery('select#' + selectid + 'roleid_' + id).val();    
-    }        
+        userrole = jQuery('select#' + selectid + 'roleid_' + id).val();
+    }
     var userdepartment = '-1';
     if(jQuery('select#' + selectid + 'departmentid_' + id).length > 0) {
-        userdepartment = jQuery('select#' + selectid + 'departmentid_' + id).val();    
-    }        
-    var userstatus = '-1';                            
-    if(jQuery('select#' + selectid + 'status_' + id).length > 0) {            
+        userdepartment = jQuery('select#' + selectid + 'departmentid_' + id).val();
+    }
+    var userstatus = '-1';
+    if(jQuery('select#' + selectid + 'status_' + id).length > 0) {
         userstatus = jQuery('select#' + selectid + 'status_' + id).val();
-    }        
+    }
     var useremail = '';
     if(jQuery('input#' + selectid + 'email_' + id).length > 0) {
-        useremail = jQuery('input#' + selectid + 'email_' + id).val();    
+        useremail = jQuery('input#' + selectid + 'email_' + id).val();
     }
     var userphone = '';
     if(jQuery('input#' + selectid + 'phone_' + id).length > 0) {
-        userphone = jQuery('input#' + selectid + 'phone_' + id).val();    
-    }        
+        userphone = jQuery('input#' + selectid + 'phone_' + id).val();
+    }
     var useraddress = '';
     if(jQuery('input#' + selectid + 'address_' + id).length > 0) {
-        useraddress = jQuery('input#' + selectid + 'address_' + id).val();    
+        useraddress = jQuery('input#' + selectid + 'address_' + id).val();
     }
     var useraddress2 = '';
     if(jQuery('input#' + selectid + 'address2_' + id).length > 0) {
-        useraddress2 = jQuery('input#' + selectid + 'address2_' + id).val();    
-    }        
+        useraddress2 = jQuery('input#' + selectid + 'address2_' + id).val();
+    }
     var usercity = '';
     if(jQuery('input#' + selectid + 'city_' + id).length > 0) {
-        usercity = jQuery('input#' + selectid + 'city_' + id).val();    
+        usercity = jQuery('input#' + selectid + 'city_' + id).val();
     }
     var userprovince = '';
     if(jQuery('input#' + selectid + 'province_' + id).length > 0) {
-        userprovince = jQuery('input#' + selectid + 'province_' + id).val();    
+        userprovince = jQuery('input#' + selectid + 'province_' + id).val();
     }
     var usercountry = '';
     if(jQuery('input#' + selectid + 'country_' + id).length > 0) {
-        usercountry = jQuery('input#' + selectid + 'country_' + id).val();    
+        usercountry = jQuery('input#' + selectid + 'country_' + id).val();
     }
     var userzip = '';
     if(jQuery('input#' + selectid + 'zip_' + id).length > 0) {
-        userzip = jQuery('input#' + selectid + 'zip_' + id).val();    
-    }            
+        userzip = jQuery('input#' + selectid + 'zip_' + id).val();
+    }
     var userdescription = '';
     if(jQuery('input#' + selectid + 'description_' + id).length > 0) {
-        userdescription = jQuery.trim(jQuery('input#' + selectid + 'description_' + id).val());    
-    }                                            
+        userdescription = jQuery.trim(jQuery('input#' + selectid + 'description_' + id).val());
+    }
     if(userfirstname === '' && userlastname === '' && id <= 0 && userid <= 0 && userreportto === '-1') {
         return alert("First name, last name, user id and report to user id are required.");
     }
     if(userfirstname === '' || userlastname === '' || id <= 0 || userid <= 0 || userreportto === '-1') {
         return alert("First name, last name, user id and report to user id are required.");
-    }        
+    }
     var dataObj = {dragonvisitzyx987_hidden_security_saveuser:"<?php echo wp_create_nonce('dragonvisitzyx987_saveUser'); ?>",dragonvisitzyx987_hidden:"Y",action:"dragonvisitzyx987_saveUser",id: id};
     dataObj.firstname = userfirstname;
     dataObj.lastname = userlastname;
     dataObj.id = id;
     dataObj.userid = userid;
-    dataObj.reportto = userreportto;        
+    dataObj.reportto = userreportto;
     dataObj.canreadinadminpage = usercanreadinadminpage;
     dataObj.cancreateinadminpage = usercancreateinadminpage;
     dataObj.caneditinadminpage = usercaneditinadminpage;
@@ -1221,7 +1221,7 @@ function dragonvisitzyx987_saveUser(id, userid, selectid) {
     dataObj.province = userprovince;
     dataObj.country = usercountry;
     dataObj.zip = userzip;
-    dataObj.description = userdescription;                
+    dataObj.description = userdescription;
     dataObj.status = userstatus;
     jQuery.ajax({
         type: "POST",
@@ -1243,60 +1243,60 @@ function dragonvisitzyx987_updateusertypes_getTypesForUser() {
     jQuery('p#dragonvisitzyx987_updateusertypescheckboxes').hide();
     jQuery('p#dragonvisitzyx987_updateusertypescheckboxes').html('');
     if(userid <= 0) { return alert('Please choose a user.');}
-    jQuery('input#dragonvisitzyx987_updateusertypessubmit').hide();        
+    jQuery('input#dragonvisitzyx987_updateusertypessubmit').hide();
     jQuery.ajax({
         type: "POST",
         url: ajaxurl,
         data: {dragonvisitzyx987_hidden_security_gettypesforuser:"<?php echo wp_create_nonce('dragonvisitzyx987_gettypesforuser'); ?>",dragonvisitzyx987_hidden:"Y",action:"dragonvisitzyx987_gettypesforuser", id:userid}
     }).done(function (mydata) {
         jQuery('p#dragonvisitzyx987_updateusertypescheckboxes').show();
-        jQuery('input#dragonvisitzyx987_updateusertypessubmit').show();    
+        jQuery('input#dragonvisitzyx987_updateusertypessubmit').show();
         if(mydata.length > 0) {
             var temp = '';
             for (var i = 0; i < mydata.length; i++) {
                 temp += '<input type="checkbox" id="dragonvisitzyx987_updateusertypes_type_' + mydata[i]["id"] + '" name="dragonvisitzyx987_updateusertypes_type[]" value="' + mydata[i]["id"] + '" ' + (mydata[i]["userid"] === userid ? 'checked' : '') + '><span style="">' + mydata[i]["name"] + '(' + mydata[i]["id"] + ')' + '</span>&nbsp;&nbsp;&nbsp;&nbsp;';
             }
             jQuery('p#dragonvisitzyx987_updateusertypescheckboxes').html(temp);
-        }                        
+        }
     });
-}    
+}
 
 function dragonvisitzyx987_getLogsList(pagenumber) {
     var dataObj = {dragonvisitzyx987_hidden_security_getlogs:"<?php echo wp_create_nonce('dragonvisitzyx987_getLogs'); ?>",dragonvisitzyx987_hidden:"Y",action:"dragonvisitzyx987_getLogs"};
     dataObj.searchwords = jQuery('input#dragonvisit_log_description').val();
     dataObj.searchtype = jQuery.trim(jQuery('select#dragonvisit_log_type').val());
-    dataObj.processname = jQuery.trim(jQuery('select#dragonvisit_log_processname').val());    
+    dataObj.processname = jQuery.trim(jQuery('select#dragonvisit_log_processname').val());
     dataObj.userid = jQuery('select#dragonvisit_log_userid').val();
     dataObj.logstatus = jQuery('select#dragonvisit_log_status').val();
     dataObj.amountperpage = jQuery('select#dragonvisit_log_itemsperpage').val();
     if(typeof pagenumber === 'undefined') {pagenumber = 1;}
     dataObj.pagenumber = pagenumber;
-                
+
     var sortby = jQuery('select#dragonvisit_log_sortby').val();
     if(sortby === 'id|asc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'id|desc') {
         dataObj.sortby = 'id';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     } else if(sortby === 'type|asc') {
         dataObj.sortby = 'type';
-        dataObj.order = 'asc';                  
+        dataObj.order = 'asc';
     } else if(sortby === 'type|desc') {
         dataObj.sortby = 'type';
-        dataObj.order = 'desc';                      
+        dataObj.order = 'desc';
     } else if(sortby === 'createtimeutc|asc') {
         dataObj.sortby = 'createtimeutc';
         dataObj.order = 'asc';      
     } else if(sortby === 'createtimeutc|desc') {
         dataObj.sortby = 'createtimeutc';
-        dataObj.order = 'desc';                  
+        dataObj.order = 'desc';
     }
-            
+
     jQuery('tbody#dragonvisit_log').html('');
     jQuery('span#totallogquantity').text('');
-    jQuery('img#admin_loglist_loader').show();        
-    
+    jQuery('img#admin_loglist_loader').show();
+
     jQuery.ajax({
         type: "POST",
         async: true,
@@ -1305,13 +1305,13 @@ function dragonvisitzyx987_getLogsList(pagenumber) {
     }).done(function (mydata) {
         var objArr = mydata["log"];
         var tempRows = '';
-        for (var i = 0; i < objArr.length; i++) {        
+        for (var i = 0; i < objArr.length; i++) {
             tempRows += '<tr><td>' + dragonvisitzyx987_validString(objArr[i].id) + '</td><td>' + dragonvisitzyx987_validString(objArr[i].type) + '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].processname) + '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].userid) + '</td>';
             tempRows += '<td><span class="logspan" >' + dragonvisitzyx987_validString(objArr[i].description) + '</span><input class="logedittextbox" style="display:none;" name="log_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="log_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '&#34;') + '" /><input class="logedittextbox" style="display:none;" type="button" value="Update" name="logeditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="logeditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitLogValue(\'log_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>') + '</td></tr>';
-        }                                    
+        }
         jQuery('tbody#dragonvisit_log').html(tempRows);
         var totallogquantity = mydata["total"] == null ? '0' : mydata["total"];
         jQuery('span#totallogquantity').text(totallogquantity);
@@ -1320,23 +1320,22 @@ function dragonvisitzyx987_getLogsList(pagenumber) {
         if(amountperpage === -1) {amountperpage = parseInt(LOG_ITEMS_PER_PAGE_PRESET_VALUE);}
         if(amountperpage > 0) {
             totalpagenumber_onload_admin_log = Math.ceil(totallogquantity / amountperpage);
-            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_log, pagenumber , 'log');        
-        }                    
+            dragonvisitzyx987_createPagination(totalpagenumber_onload_admin_log, pagenumber , 'log');
+        }
         jQuery('img#admin_loglist_loader').hide();
     }).fail(function( jqXHR, textStatus ) {
         //alert( "Request log list failed: " + textStatus );
     });
 }
 
-function dragonvisitzyx987_resetLogsSearchParameters() {    
-    jQuery('select#dragonvisit_log_type').val('-1');        
-    jQuery('select#dragonvisit_log_processname').val('-1');                
+function dragonvisitzyx987_resetLogsSearchParameters() {
+    jQuery('select#dragonvisit_log_type').val('-1');
+    jQuery('select#dragonvisit_log_processname').val('-1');
     jQuery('select#dragonvisit_log_userid').val('-1');
     jQuery('input#dragonvisit_log_description').val('');
     jQuery('select#dragonvisit_log_status').val('-1');
-    jQuery('select#dragonvisit_log_itemsperpage').val('-1');    
+    jQuery('select#dragonvisit_log_itemsperpage').val('-1');
     jQuery('select#dragonvisit_log_sortby').val('-1');
-    
 }
 
 function dragonvisitzyx987_getConstantsList() {
@@ -1355,19 +1354,19 @@ function dragonvisitzyx987_getConstantsList() {
             var temp_name = dragonvisitzyx987_validString(objArr[i].name);
             if(temp_name === 'COMPANY_TIMEZONE_HOURS') {
                 temp_name += '&nbsp;(manually change it for daylight savings time)';;
-            }    
-            var temp_button = '';    
+            }
+            var temp_button = '';
             <?php  if($userdetails[0]->caneditinadminpage === '1') {  ?>
-            temp_button = '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editConstant(this, ' + dragonvisitzyx987_validString(objArr[i].id) + ');">Edit</a>';                                    
+            temp_button = '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editConstant(this, ' + dragonvisitzyx987_validString(objArr[i].id) + ');">Edit</a>';
             if(temp_name === 'DBBACKUP_DETAILS' || temp_name === 'PAYMENT_METHOD') {
                 temp_button = '';
             }
-            <?php } ?>                
+            <?php } ?>
             tempRows += '<tr><td>'+ temp_button + '</td><td>' + dragonvisitzyx987_validString(objArr[i].id) + '</td><td>' + temp_name + '</td>';
             if(temp_name === 'COMPANY_TIMEZONE') {
                 /*tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span>';
                 tempRows += '<select class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
-                
+
                 //tempRows += '<option value="-1">Please choose one...</option>';
                 tempRows += '<option value="Etc/GMT+12|-12:00" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'Etc/GMT+12' ? 'selected' : '') + '>(GMT-12:00) International Date Line West</option>';
                 tempRows += '<option value="Pacific/Midway|-11:00" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'Pacific/Midway' ? 'selected' : '') + '>(GMT-11:00) Midway Island, Samoa</option>';
@@ -1449,10 +1448,10 @@ function dragonvisitzyx987_getConstantsList() {
                 tempRows += '<option value="Asia/Magadan|+11:00" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'Asia/Magadan' ? 'selected' : '') + '>(GMT+11:00) Magadan, Solomon Is., New Caledonia</option>';
                 tempRows += '<option value="Pacific/Auckland|+12:00" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'Pacific/Auckland' ? 'selected' : '') + '>(GMT+12:00) Auckland, Wellington</option>';
                 tempRows += '<option value="Pacific/Fiji|+12:00" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'Pacific/Fiji' ? 'selected' : '') + '>(GMT+12:00) Fiji, Kamchatka, Marshall Is.</option>';
-                tempRows += '<option value="Pacific/Tongatapu|+13:00" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'Pacific/Tongatapu' ? 'selected' : '') + '>(GMT+13:00) Nuku\'alofa</option>';                
-                tempRows += '</select>';                    
-                
-                tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ',\'COMPANY_TIMEZONE\');" /></td>';                    
+                tempRows += '<option value="Pacific/Tongatapu|+13:00" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'Pacific/Tongatapu' ? 'selected' : '') + '>(GMT+13:00) Nuku\'alofa</option>';
+                tempRows += '</select>';
+
+                tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ',\'COMPANY_TIMEZONE\');" /></td>';
                 jQuery('span#dragonvisit_form_3_5_1_backup_timezone').text(dragonvisitzyx987_validString(objArr[i].value));*/
             } else if(temp_name === 'DBBACKUP_FREQUENCY') {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span>';
@@ -1460,26 +1459,25 @@ function dragonvisitzyx987_getConstantsList() {
                 tempRows += '<option value="daily" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'daily' ? 'selected' : '') + '>daily</option>';
                 tempRows += '<option value="weekly" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'weekly' ? 'selected' : '') + '>weekly (Since WordPress 5.4)</option>';
                 tempRows += '<option value="twicedaily" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'twicedaily' ? 'selected' : '') + '>twicedaily</option>';
-                tempRows += '<option value="hourly" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'hourly' ? 'selected' : '') + '>hourly</option>';            
-                tempRows += '</select>';                    
-                
-                tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';                    
-                
+                tempRows += '<option value="hourly" ' + (dragonvisitzyx987_validString(objArr[i].value) === 'hourly' ? 'selected' : '') + '>hourly</option>';
+                tempRows += '</select>';
+
+                tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';
             } else if(temp_name === 'DBBACKUP_LOCALTIME') {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span>';
-                tempRows += '<input class="constantedittextbox dragonvisitzyx987_datetimepicker" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].value) + '"/>';                    
-                tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';                    
+                tempRows += '<input class="constantedittextbox dragonvisitzyx987_datetimepicker" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].value) + '"/>';
+                tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';
             } else if(temp_name === 'DBBACKUP_DETAILS') {
                 if(dragonvisitzyx987_validString(objArr[i].value) === '') {
-                    tempRows += '<td><span class="constantspan" >VALUE IS NOT SET</span>';    
+                    tempRows += '<td><span class="constantspan" >VALUE IS NOT SET</span>';
                 } else {
-                    tempRows += '<td><span class="constantspan" >HAS VALUE, CONFIDENTIAL</span>';    
-                }                        
-                tempRows += '</td>';                    
+                    tempRows += '<td><span class="constantspan" >HAS VALUE, CONFIDENTIAL</span>';
+                }
+                tempRows += '</td>';
             } else if(temp_name === 'USE_BOOTSTRAP_JS') {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value === '1' ? 'yes' : 'no') + '</span>';
                 tempRows += '<select class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
-                
+
                 //tempRows += '<option value="-1">Please choose one...</option>';
                 tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].value) === '1' ? 'selected' : '') + '>Yes</option>';
                 tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].value) === '0' ? 'selected' : '') + '>No</option>';
@@ -1489,7 +1487,7 @@ function dragonvisitzyx987_getConstantsList() {
             } else if(temp_name === 'USE_BOOTSTRAP_CSS') {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value === '1' ? 'yes' : 'no') + '</span>';
                 tempRows += '<select class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
-                
+
                 //tempRows += '<option value="-1">Please choose one...</option>';
                 tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].value) === '1' ? 'selected' : '') + '>Yes</option>';
                 tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].value) === '0' ? 'selected' : '') + '>No</option>';
@@ -1499,50 +1497,60 @@ function dragonvisitzyx987_getConstantsList() {
             } else if(temp_name === 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH') {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value === '1' ? 'yes' : 'no') + '</span>';
                 tempRows += '<select class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
-                
+
                 //tempRows += '<option value="-1">Please choose one...</option>';
                 tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].value) === '1' ? 'selected' : '') + '>Yes</option>';
                 tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].value) === '0' ? 'selected' : '') + '>No</option>';
                 tempRows += '</select>';
 
                 tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ',\'SHOW_ALL_VISITS_WHEN_NOT_SEARCH\');" /></td>';
+            } else if(temp_name === 'SHOW_REASON_FOR_VISIT') {
+                tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value === '1' ? 'yes' : 'no') + '</span>';
+                tempRows += '<select class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
+
+                //tempRows += '<option value="-1">Please choose one...</option>';
+                tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].value) === '1' ? 'selected' : '') + '>Yes</option>';
+                tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].value) === '0' ? 'selected' : '') + '>No</option>';
+                tempRows += '</select>';
+
+                tempRows += '<input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ',\'SHOW_REASON_FOR_VISIT\');" /></td>';
             } else {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span><input class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].value) + '" /><input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';
             }
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? 'ACTIVE' : 'INACTIVE') + '</td></tr>';
-        }                                    
+        }
         jQuery('tbody#dragonvisit_constant').html(tempRows);
         var totalconstantquantity = mydata["total"] == null ? '0' : mydata["total"];
-        jQuery('span#totalconstantquantity').text(totalconstantquantity);                    
-        jQuery('img#admin_constantlist_loader').hide();            
-        jQuery(".dragonvisitzyx987_datetimepicker").datetimepicker({ scrollMonth: false, scrollInput: false, format:'Y-m-d H:i:s' });            
-        jQuery(".dragonvisitzyx987_datetimepicker2").datetimepicker({ scrollMonth: false, scrollInput: false, datepicker:false, format:'H:i:s' });            
+        jQuery('span#totalconstantquantity').text(totalconstantquantity);
+        jQuery('img#admin_constantlist_loader').hide();
+        jQuery(".dragonvisitzyx987_datetimepicker").datetimepicker({ scrollMonth: false, scrollInput: false, format:'Y-m-d H:i:s' });
+        jQuery(".dragonvisitzyx987_datetimepicker2").datetimepicker({ scrollMonth: false, scrollInput: false, datepicker:false, format:'H:i:s' });
     }).fail(function( jqXHR, textStatus ) {
         //alert( "Request constant list failed: " + textStatus );
     });
 }
 
 jQuery(document).ready(function(){
-    jQuery("select.presetto_1").val('-1');        
-    jQuery('div#dragonvisit_tabs').tabs();    
+    jQuery("select.presetto_1").val('-1');
+    jQuery('div#dragonvisit_tabs').tabs();
     jQuery('div#dragonvisit_tabs_1 select').val('14days');
     jQuery("body").append(mediummodalElementContainer);
     jQuery('div#mymediummodal').html('');
     jQuery("body").append(largemodalElementContainer);
     jQuery('div#mylargemodal').html('');
-    document.getElementById('mymediummodal').title = '';        
+    document.getElementById('mymediummodal').title = '';
     document.getElementById('mylargemodal').title = '';
     jQuery(".datepicker").val('');
     jQuery(".datepicker").datepicker({ changeMonth:true,changeYear:true,yearRange:"1900:c+10",dateFormat:'yy-mm-dd' });
     jQuery(".dragonvisitzyx987_datetimepicker").datetimepicker({ scrollMonth: false, scrollInput: false, format:'Y-m-d H:i:s' });
-    jQuery(".dragonvisitzyx987_datetimepicker2").datetimepicker({ scrollMonth: false, scrollInput: false, datepicker:false, format:'H:i:s' });        
-    jQuery("input:text").val('');        
-    
+    jQuery(".dragonvisitzyx987_datetimepicker2").datetimepicker({ scrollMonth: false, scrollInput: false, datepicker:false, format:'H:i:s' });
+    jQuery("input:text").val('');
+
     jQuery(window).resize(function() {ng
         jQuery("div#mylargemodal").parent().css("width", jQuery(window).width()).css("height", jQuery(window).height()).css("top", 0);
         jQuery("div#mylargemodal").css("width", jQuery(window).width());
     });
-    
+
     dragonvisitzyx987_getVisitsList();
     dragonvisitzyx987_getRolesList();
     dragonvisitzyx987_getConstantsList();
@@ -1550,8 +1558,8 @@ jQuery(document).ready(function(){
     dragonvisitzyx987_getTypesList();
     dragonvisitzyx987_getDepartmentsList();
     dragonvisitzyx987_getUsersList();
-    dragonvisitzyx987_getLogsList();        
-    
+    dragonvisitzyx987_getLogsList();
+
     if(jQuery('div.master_pwrapper').length > 0) {
         jQuery('div.master_pwrapper').on( 'click keydown', 'div.master_mypagination.master_mypagination_admin_visit > ul.pagination > li:not(.noborder):not(.disabled)', function (event) {
             if(dragonvisitzyx987_isClickEnterSpaceEvent(event) === true) {
@@ -1584,7 +1592,7 @@ jQuery(document).ready(function(){
                 dragonvisitzyx987_showResultOnAjaxReloadedPage(topagenumber, 'visitdetails');
             }
         });
-        
+
         jQuery('div.master_pwrapper').on( 'click keydown', 'div.master_mypagination.master_mypagination_admin_typecategory > ul.pagination > li:not(.noborder):not(.disabled)', function (event) {
             if(dragonvisitzyx987_isClickEnterSpaceEvent(event) === true) {
                 var topagenumber = isNaN(parseInt(jQuery(this).text())) ? 0 : parseInt(jQuery(this).text());
@@ -1616,7 +1624,7 @@ jQuery(document).ready(function(){
                 dragonvisitzyx987_showResultOnAjaxReloadedPage(topagenumber, 'type');
             }
         });
-        
+
         jQuery('div.master_pwrapper').on( 'click keydown', 'div.master_mypagination.master_mypagination_admin_role > ul.pagination > li:not(.noborder):not(.disabled)', function (event) {
             if(dragonvisitzyx987_isClickEnterSpaceEvent(event) === true) {
                 var topagenumber = isNaN(parseInt(jQuery(this).text())) ? 0 : parseInt(jQuery(this).text());
@@ -1632,7 +1640,7 @@ jQuery(document).ready(function(){
                 dragonvisitzyx987_showResultOnAjaxReloadedPage(topagenumber, 'role');
             }
         });
-        
+
         jQuery('div.master_pwrapper').on( 'click keydown', 'div.master_mypagination.master_mypagination_admin_user > ul.pagination > li:not(.noborder):not(.disabled)', function (event) {
             if(dragonvisitzyx987_isClickEnterSpaceEvent(event) === true) {
                 var topagenumber = isNaN(parseInt(jQuery(this).text())) ? 0 : parseInt(jQuery(this).text());
@@ -1679,8 +1687,8 @@ jQuery(document).ready(function(){
                 var sortby = jQuery("select#dragonvisit_usertype_sortby").val();
                 dragonvisitzyx987_showResultOnAjaxReloadedPage(topagenumber, 'usertype');
             }
-        });        
-    }        
+        });
+    }
 }); //end of jQuery(document).ready
 
 function dragonvisitzyx987_containElement(mystring, myelement) {
@@ -1692,13 +1700,13 @@ function dragonvisitzyx987_containElement(mystring, myelement) {
     }
     return false;
 }
-    
+
 function dragonvisitzyx987_validateInput(callback) {
     return true;
 }
 
 function dragonvisitzyx987_confirmDeleteEvent() {
-    if(confirm("Are you sure you want to delete this event?") == true) {           
+    if(confirm("Are you sure you want to delete this event?") == true) {
         return true;
     }
     return false;
@@ -1709,7 +1717,7 @@ function dragonvisitzyx987_confirmDisable(dropdownlistid, disableitemname) {
         alert('Please choose a ' + disableitemname + '.');
         return false;
     }
-    if(confirm("Are you sure you want to disable this " + disableitemname + "?") == true) {           
+    if(confirm("Are you sure you want to disable this " + disableitemname + "?") == true) {
         return true;
     }
     return false;
@@ -1720,7 +1728,7 @@ function dragonvisitzyx987_confirmUpload(dropdownlistid) {
         alert('Please choose an excel file.');
         return false;
     }
-    if(confirm("Are you sure you want to upload this excel file?") == true) {           
+    if(confirm("Are you sure you want to upload this excel file?") == true) {
         return true;
     }
     return false;
@@ -1731,16 +1739,16 @@ function dragonvisitzyx987_confirmDrop(dropitemname, includeRelatedTables) {
     if(typeof includeRelatedTables !== 'undefined') {
         if(includeRelatedTables === true) {
             temp = ' and related tables';
-        }            
+        }
     } else {
         temp = ' and related tables';
     }
     if(dropitemname !== 'all') {
-        if(confirm("Are you sure you want to drop the " + dropitemname + " table" + temp + "?") == true) {           
+        if(confirm("Are you sure you want to drop the " + dropitemname + " table" + temp + "?") == true) {
             return true;
         }
     } else {
-        if(confirm("Are you sure you want to drop all the tables?") == true) {           
+        if(confirm("Are you sure you want to drop all the tables?") == true) {
             return true;
         }
     }
@@ -1749,11 +1757,11 @@ function dragonvisitzyx987_confirmDrop(dropitemname, includeRelatedTables) {
 
 function dragonvisitzyx987_confirmDropSP(dropitemname) {
     if(dropitemname !== 'all') {
-        if(confirm("Are you sure you want to recreate the " + dropitemname + "?") == true) {           
+        if(confirm("Are you sure you want to recreate the " + dropitemname + "?") == true) {
             return true;
         }
     } else {
-        if(confirm("Are you sure you want to recreate all the stored procedures?") == true) {           
+        if(confirm("Are you sure you want to recreate all the stored procedures?") == true) {
             return true;
         }
     }
@@ -1761,21 +1769,21 @@ function dragonvisitzyx987_confirmDropSP(dropitemname) {
 }
 
 function dragonvisitzyx987_confirmEnableAutoBackupDatabaseEveryday() {
-    if(confirm("Are you sure you want to enable automatically backup database?") == true) {           
+    if(confirm("Are you sure you want to enable automatically backup database?") == true) {
         return true;
     }
     return false;
 }
 
 function dragonvisitzyx987_confirmDisableAutoBackupDatabaseEveryday() {
-    if(confirm("Are you sure you want to disable automatically backup database?") == true) {           
+    if(confirm("Are you sure you want to disable automatically backup database?") == true) {
         return true;
     }
     return false;
 }
 
 function dragonvisitzyx987_confirmEnableOnetimeImmediateBackupDatabase() {
-    if(confirm("Are you sure you want to backup database now for one time?") == true) {           
+    if(confirm("Are you sure you want to backup database now for one time?") == true) {
         return true;
     }
     return false;
@@ -1790,15 +1798,15 @@ function dragonvisitzyx987_submitConstantValue(textboxid, constantid, constantna
     if(textboxid === '' || jQuery('#' + textboxid).length === 0) {return "Text box does not exist";}
     var myvalue = jQuery('#' + textboxid).val();
     var myname = ((typeof constantname === 'undefined') ? '' : (constantname === null ? '' : constantname));
-    
-    var mypluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $protocol = esc_html($urlparts['scheme']) . '://'; $domain = esc_html($urlparts['host']); $myurl = strtok($protocol . $domain . strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI']))), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} echo esc_html($myurl); ?>";                 
+
+    var mypluginurl = "<?php $protocol = is_ssl() ? 'https://' : 'http://'; $urlparts = wp_parse_url(home_url()); $protocol = esc_html($urlparts['scheme']) . '://'; $domain = esc_html($urlparts['host']); $myurl = strtok($protocol . $domain . strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI']))), '?'); if(substr($myurl, -1) === '/') {$myurl = substr($myurl, 0, -1);} $myurl = str_replace("&amp;", "&", esc_html($myurl)); while (strpos($myurl, "&amp;") !== false) {$myurl = str_replace("&amp;", "&", $myurl);} echo $myurl; ?>";
     jQuery.ajax({
         type: "POST",
         url: ajaxurl,
         data: {dragonvisitzyx987_hidden_security_editconstantvalue:"<?php echo wp_create_nonce('dragonvisitzyx987_editConstantvalue'); ?>",dragonvisitzyx987_hidden:"Y",action:"dragonvisitzyx987_editConstantvalue", id: constantid, name: myname, value: myvalue, pluginurl: mypluginurl}
     }).done(function (mydata) {
         if(mydata === 'Success') {
-            dragonvisitzyx987_getConstantsList();                        
+            dragonvisitzyx987_getConstantsList();
         } else {
             var myresult = mydata === "" ? 'fail' : mydata;
             alert(myresult);
@@ -1846,20 +1854,20 @@ function dragonvisitzyx987_cloneusertypesuserto_onlyshowchecked() {
             jQuery(this).hide();
             jQuery(this).next('span').hide();
         }
-    });        
+    });
 }
 
 function dragonvisitzyx987_cloneusertypesuserto_showall() {
     jQuery('p#dragonvisitzyx987_cloneusertypesuserto_list > input').show();
-    jQuery('p#dragonvisitzyx987_cloneusertypesuserto_list > span').show();        
+    jQuery('p#dragonvisitzyx987_cloneusertypesuserto_list > span').show();
 }
 
 function dragonvisitzyx987_validateDateInput(dateString) {
     var re = /^\d{4}-\d{2}-\d{2}$/;
     var re2 = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
     var re3 = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
-    return (dateString==="") || re.test(dateString) || re2.test(dateString) || re3.test(dateString);    
-}    
+    return (dateString==="") || re.test(dateString) || re2.test(dateString) || re3.test(dateString);
+}
 </script>
 <div class="wrap">
 <?php 
@@ -1872,14 +1880,17 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         $pagecounter = 1;
         foreach( $valid_pages_found as $page ) {
             echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Page ' . $pagecounter . ': ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
+			echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Visit plugin landing page ' . $pagecounter . ': ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
             $pagecounter ++;
         }
     } else if ( count($valid_pages_found) == 1 ) {
         foreach( $valid_pages_found as $page ) {
             echo '<h2><a target="_blank" style="text-decoration: none;font-weight: bold;" href=' . $page->guid . ">" . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</a></h2>";
+			echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Visit plugin landing page: ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
         }
     } else {
-        echo '<h2 style="text-decoration: none;font-weight: bold;">' . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</h2>"; 
+        echo '<h2 style="text-decoration: none;font-weight: bold;">' . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</h2>";
+		echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Visit plugin landing page: ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
     }
 ?>
 <p>This plugin helps you to record company office visitors' visit details. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. Please click "Documents" tab to learn more from the documentation file.</p>
@@ -1904,69 +1915,69 @@ function dragonvisitzyx987_validateDateInput(dateString) {
            <option value="-1">Please choose one...</option>        
            <?php foreach ($allusers as $user) { ?>
            <option value="<?php echo $user->userid; ?>" style="<?php echo $user->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($user->firstname) . ' ' . esc_html($user->lastname) . " (" . $user->userid . ")"; ?></option>
-           <?php } ?>        
-        </select></p>    
+           <?php } ?>
+        </select></p>
 
-        <p>Search From Date: <input type="text" id="dragonvisit_visit_fromdate" name="dragonvisit_visit_fromdate" class="datepicker" value="" size="50" /></p>    
-        <p>Search To Date: <input type="text" id="dragonvisit_visit_todate" name="dragonvisit_visit_todate" class="datepicker" value="" size="50" /></p>    
+        <p>Search From Date: <input type="text" id="dragonvisit_visit_fromdate" name="dragonvisit_visit_fromdate" class="datepicker" value="" size="50" /></p>
+        <p>Search To Date: <input type="text" id="dragonvisit_visit_todate" name="dragonvisit_visit_todate" class="datepicker" value="" size="50" /></p>
 
         <p>Search Visit Type: 
             <select id="dragonvisit_visit_type" name="dragonvisit_visit_type"  class="presetto_1" >
-                <option value="-1">Please choose one...</option>        
+                <option value="-1">Please choose one...</option>
                 <?php
                 if(!empty($activevisittypes)){
                     foreach ($activevisittypes as $type){
                         echo "<option value='" . intval($type->id) . "'>" . esc_html($type->name) . ' (' . esc_html($type->typecategoryname) . ")</option>";
                     }
                 }
-                ?>            
-            </select>    
+                ?>
+            </select>
         </p>
 
         <p>Search Visit Status: 
             <select id="dragonvisit_visit_status" name="dragonvisit_visit_status" class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="1" >ACTIVE</option>
-                <option value="0" >NOT ACTIVE</option>                
-            </select>    
-        </p>        
-        
+                <option value="0" >NOT ACTIVE</option>
+            </select>
+        </p>
+
         <p>
             <input type="button" id="dragonvisit_visit_search" name="dragonvisit_visit_search" class="" value="Search" onclick="dragonvisitzyx987_getVisitsList();" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             <input type="button" id="dragonvisit_visit_searchreset" name="dragonvisit_visit_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetVisitsSearchParameters();" style="background-color:grey;"/>
-        </p>    
-        
+        </p>
+
         <p>Items per Page: 
             <select id="dragonvisit_visit_itemsperpage" name="dragonvisit_visit_itemsperpage" onchange="dragonvisitzyx987_getVisitsList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="10" >10</option>
-                <option value="20" >20</option>    
-                <option value="40" >40</option>    
-                <option value="60" >60</option>    
-                <option value="80" >80</option>    
-                <option value="100" >100</option>                    
+                <option value="20" >20</option>
+                <option value="40" >40</option>
+                <option value="60" >60</option>
+                <option value="80" >80</option>
+                <option value="100" >100</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            
+
             Sort By:
             <select id="dragonvisit_visit_sortby" name="dragonvisit_visit_sortby" onchange="dragonvisitzyx987_getVisitsList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="id|asc" >Visit ID low-high</option>
-                <option value="id|desc" >Visit ID high-low</option>    
+                <option value="id|desc" >Visit ID high-low</option>
                 <option value="userid|asc" >User id low-high</option>
-                <option value="userid|desc" >User id high-low</option>    
-                <option value="date|asc" >Visit date old-new</option>    
-                <option value="date|desc" >Visit date new-old</option>    
-                <option value="visittype|asc" >Visit type id low-high</option>    
-                <option value="visittype|desc" >Visit type id high-low</option>                    
-            </select>    
+                <option value="userid|desc" >User id high-low</option>
+                <option value="date|asc" >Visit date old-new</option>
+                <option value="date|desc" >Visit date new-old</option>
+                <option value="visittype|asc" >Visit type id low-high</option>
+                <option value="visittype|desc" >Visit type id high-low</option>
+            </select>
         </p>
-    
+
         Total visits: <span id="totalvisitquantity"></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_visitlist_loader" alt="loading" style="display:none;" />
-        
+
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_visit" style="display: inline-block;"></div>
         </div>
-        
+
         <table class="table table-bordered table-striped table-hover">
             <thead>
                 <tr>
@@ -1989,9 +2000,9 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_visit" style="display: inline-block;"></div>
-        </div>        
+        </div>
     </div><hr/>
-    
+
     <?php echo "<h3>" . __( '2. Type Category:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '2.1 Create a new type category', 'dragonvisit_trdom' ) . "</h3>" ?>
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
@@ -2009,33 +2020,33 @@ function dragonvisitzyx987_validateDateInput(dateString) {
             <p style="color:red;">You are not authorized to create a new type category. Please contact web admin.</p>
     <?php } ?>
         <hr />
-    <?php echo "<h3>" .  __( '2.2 Type Category list', 'dragonvisit_trdom' ) . "</h3>" ?>        
+    <?php echo "<h3>" .  __( '2.2 Type Category list', 'dragonvisit_trdom' ) . "</h3>" ?>
     <div id="dragonvisit_typecategory_container">
         <p>Search Name: <input type="text" id="dragonvisit_typecategory_name" name="dragonvisit_typecategory_name" class="" value="" size="50" /></p>
         <p>Search Type Category Status: 
             <select id="dragonvisit_typecategory_status" name="dragonvisit_typecategory_status" class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="1" >ACTIVE</option>
-                <option value="0" >NOT ACTIVE</option>            
-            </select>    
+                <option value="0" >NOT ACTIVE</option>
+            </select>
         </p>
-        
+
         <p>
             <input type="button" id="dragonvisit_typecategory_search" name="dragonvisit_typecategory_search" class="" value="Search" onclick="dragonvisitzyx987_getTypecategoriesList();" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             <input type="button" id="dragonvisit_typecategory_searchreset" name="dragonvisit_typecategory_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetTypecategoriesSearchParameters();" style="background-color:grey;"/>
-        </p>    
-        
-        <p>Items per Page: 
+        </p>
+
+        <p>Items per Page:
             <select id="dragonvisit_typecategory_itemsperpage" name="dragonvisit_typecategory_itemsperpage" onchange="dragonvisitzyx987_getTypecategoriesList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="10" >10</option>
-                <option value="20" >20</option>    
-                <option value="40" >40</option>    
-                <option value="60" >60</option>    
-                <option value="80" >80</option>    
-                <option value="100" >100</option>                    
+                <option value="20" >20</option>
+                <option value="40" >40</option>
+                <option value="60" >60</option>
+                <option value="80" >80</option>
+                <option value="100" >100</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            
+
             Sort By:
             <select id="dragonvisit_typecategory_sortby" name="dragonvisit_typecategory_sortby" onchange="dragonvisitzyx987_getTypecategoriesList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
@@ -2044,12 +2055,12 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                 <option value="name|asc" >Name a-z</option>
                 <option value="name|desc" >Name z-a</option>
                 <option value="createtimeutc|asc" >Created Date old-new</option>
-                <option value="createtimeutc|desc" >Created Date new-old</option>                
-            </select>    
-        </p>    
-        
+                <option value="createtimeutc|desc" >Created Date new-old</option>
+            </select>
+        </p>
+
         Total type categories: <span id="totaltypecategoryquantity"></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_typecategorylist_loader" alt="loading" style="display:none;" />
-        
+
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_typecategory" style="display: inline-block;"></div>
         </div>
@@ -2071,7 +2082,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_typecategory" style="display: inline-block;"></div>
-        </div>        
+        </div>
     </div><hr/>
 
     <?php echo "<h3>" . __( '3. Type:', 'dragonvisit_trdom' ) . "</h3>"; ?>
@@ -2079,7 +2090,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
     <form name="dragonvisit_form3_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
-        <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addType"); ?>">        
+        <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addType"); ?>">
         <p><?php _e("Type category *: "); ?>
         <select id="dragonvisitzyx987_addtypetypecategory"  name="dragonvisitzyx987_addtypetypecategory" class="presetto_1">
            <option value="-1">Please choose one...</option>
@@ -2087,46 +2098,46 @@ function dragonvisitzyx987_validateDateInput(dateString) {
            <option value="<?php echo intval($typecategory->id); ?>" ><?php echo esc_html($typecategory->name); ?></option>
            <?php } ?>
          </select></p>
-        
+
         <p><?php _e("Type Name *: " ); ?><input type="text" name="dragonvisitzyx987_addtypename" value="" size="100"></p>
         <p><?php _e("Description: " ); ?><br/><textarea name="dragonvisitzyx987_addtypedescription" rows="4" cols="100"></textarea><br/></p>
-        
+
         <p class="submit">
             <input type="submit" name="Submit" onclick="return dragonvisitzyx987_validateInput();" value="<?php _e('Create Type', 'dragonvisit_trdom' ) ?>" />
         </p>
     </form>
     <?php } else { ?>
             <p style="color:red;">You are not authorized to create a new type. Please contact web admin.</p>
-    <?php } ?>    
+    <?php } ?>
     <hr />
-    
-    <?php echo "<h3>" .  __( '3.2 Type list', 'dragonvisit_trdom' ) . "</h3>" ?>        
+
+    <?php echo "<h3>" .  __( '3.2 Type list', 'dragonvisit_trdom' ) . "</h3>" ?>
     <div id="dragonvisit_type_container">
         <p>Search Name: <input type="text" id="dragonvisit_type_name" name="dragonvisit_type_name" class="" value="" size="50" /></p>
         <p>Search Type Status: 
             <select id="dragonvisit_type_status" name="dragonvisit_type_status" class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="1" >ACTIVE</option>
-                <option value="0" >NOT ACTIVE</option>            
-            </select>    
+                <option value="0" >NOT ACTIVE</option>
+            </select>
         </p>
-        
+
         <p>
         <input type="button" id="dragonvisit_type_search" name="dragonvisit_type_search" class="" value="Search" onclick="dragonvisitzyx987_getTypesList();" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         <input type="button" id="dragonvisit_type_searchreset" name="dragonvisit_type_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetTypesSearchParameters();" style="background-color:grey;"/>
-        </p>    
-        
+        </p>
+
         <p>Items per Page: 
             <select id="dragonvisit_type_itemsperpage" name="dragonvisit_type_itemsperpage" onchange="dragonvisitzyx987_getTypesList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="10" >10</option>
-                <option value="20" >20</option>    
-                <option value="40" >40</option>    
-                <option value="60" >60</option>    
-                <option value="80" >80</option>    
-                <option value="100" >100</option>                    
+                <option value="20" >20</option>
+                <option value="40" >40</option>
+                <option value="60" >60</option>
+                <option value="80" >80</option>
+                <option value="100" >100</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            
+
             Sort By:
             <select id="dragonvisit_type_sortby" name="dragonvisit_type_sortby" onchange="dragonvisitzyx987_getTypesList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
@@ -2135,12 +2146,12 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                 <option value="name|asc" >Name a-z</option>
                 <option value="name|desc" >Name z-a</option>
                 <option value="createtimeutc|asc" >Created Date old-new</option>
-                <option value="createtimeutc|desc" >Created Date new-old</option>                
-            </select>    
-        </p>    
-        
+                <option value="createtimeutc|desc" >Created Date new-old</option>
+            </select>
+        </p>
+
         Total types: <span id="totaltypequantity"></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_typelist_loader" alt="loading" style="display:none;" />
-        
+
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_type" style="display: inline-block;"></div>
         </div>
@@ -2163,7 +2174,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_type" style="display: inline-block;"></div>
-        </div>        
+        </div>
     </div><hr/>
 </div>
 <div id="dragonvisit_tabs_3">
@@ -2176,42 +2187,42 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                 
         <p><?php _e("Role Name *: " ); ?><input type="text" name="dragonvisitzyx987_addrolename" value="" size="100"><?php _e(" e.g. manager" ); ?></p>
         <p><?php _e("Description: " ); ?><br/><textarea name="dragonvisitzyx987_addroledescription" rows="4" cols="100"></textarea><br/></p>
-               
+
         <p class="submit">
             <input type="submit" name="Submit" onclick="return dragonvisitzyx987_validateInput();" value="<?php _e('Create Role', 'dragonvisit_trdom' ) ?>" />
         </p>
     </form>
     <?php } else { ?>
             <p style="color:red;">You are not authorized to create a new role. Please contact web admin.</p>
-    <?php } ?>    
+    <?php } ?>
         <hr />
-    <?php echo "<h3>" .  __( '4.2 Role list', 'dragonvisit_trdom' ) . "</h3>" ?>        
+    <?php echo "<h3>" .  __( '4.2 Role list', 'dragonvisit_trdom' ) . "</h3>" ?>
     <div id="dragonvisit_role_container">
         <p>Search Name: <input type="text" id="dragonvisit_role_name" name="dragonvisit_role_name" class="" value="" size="50" /></p>
-        <p>Search Role Status: 
+        <p>Search Role Status:
             <select id="dragonvisit_role_status" name="dragonvisit_role_status" class="presetto_1" >
                 <option value="-1">Please choose one...</option>
-                <option value="1" >ACTIVE</option>    
-                <option value="0" >NOT ACTIVE</option>        
-            </select>    
+                <option value="1" >ACTIVE</option>
+                <option value="0" >NOT ACTIVE</option>
+            </select>
         </p>
-        
+
         <p>
             <input type="button" id="dragonvisit_role_search" name="dragonvisit_role_search" class="" value="Search" onclick="dragonvisitzyx987_getRolesList();" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             <input type="button" id="dragonvisit_role_searchreset" name="dragonvisit_role_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetRolesSearchParameters();" style="background-color:grey;"/>
-        </p>    
-        
+        </p>
+
         <p>Items per Page: 
             <select id="dragonvisit_role_itemsperpage" name="dragonvisit_role_itemsperpage" onchange="dragonvisitzyx987_getRolesList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="10" >10</option>
-                <option value="20" >20</option>    
-                <option value="40" >40</option>    
-                <option value="60" >60</option>    
-                <option value="80" >80</option>    
-                <option value="100" >100</option>                    
+                <option value="20" >20</option>
+                <option value="40" >40</option>
+                <option value="60" >60</option>
+                <option value="80" >80</option>
+                <option value="100" >100</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            
+
             Sort By:
             <select id="dragonvisit_role_sortby" name="dragonvisit_role_sortby" onchange="dragonvisitzyx987_getRolesList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
@@ -2220,12 +2231,12 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                 <option value="name|asc" >Name a-z</option>
                 <option value="name|desc" >Name z-a</option>
                 <option value="createtimeutc|asc" >Created Date old-new</option>
-                <option value="createtimeutc|desc" >Created Date new-old</option>                
-            </select>    
-        </p>    
-        
+                <option value="createtimeutc|desc" >Created Date new-old</option>
+            </select>
+        </p>
+
         Total roles: <span id="totalrolequantity"></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_rolelist_loader" alt="loading" style="display:none;" />
-        
+
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_role" style="display: inline-block;"></div>
         </div>
@@ -2247,7 +2258,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_role" style="display: inline-block;"></div>
-        </div>        
+        </div>
     </div><hr/>
 
     <?php echo "<h3>" . __( '5. Department:', 'dragonvisit_trdom' ) . "</h3>"; ?>
@@ -2256,45 +2267,45 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <form name="dragonvisit_form5_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addDepartment"); ?>">
-                
+
         <p><?php _e("Department Name *: " ); ?><input type="text" name="dragonvisitzyx987_adddepartmentname" value="" size="100"><?php _e(" e.g. Cancelled" ); ?></p>
         <p><?php _e("Description: " ); ?><br/><textarea name="dragonvisitzyx987_adddepartmentdescription" rows="4" cols="100"></textarea><br/></p>
-               
+
         <p class="submit">
             <input type="submit" name="Submit" onclick="return dragonvisitzyx987_validateInput();" value="<?php _e('Create Department', 'dragonvisit_trdom' ) ?>" />
         </p>
-    </form>    
+    </form>
     <?php } else { ?>
             <p style="color:red;">You are not authorized to create a new department. Please contact web admin.</p>
-    <?php } ?>    
+    <?php } ?>
         <hr />
-    <?php echo "<h3>" .  __( '5.2 Department list', 'dragonvisit_trdom' ) . "</h3>" ?>        
+    <?php echo "<h3>" .  __( '5.2 Department list', 'dragonvisit_trdom' ) . "</h3>" ?>
     <div id="dragonvisit_department_container">
         <p>Search Name: <input type="text" id="dragonvisit_department_name" name="dragonvisit_department_name" class="" value="" size="50" /></p>
-        <p>Search Department Status: 
+        <p>Search Department Status:
             <select id="dragonvisit_department_status" name="dragonvisit_department_status" class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="1" >ACTIVE</option>
-                <option value="0" >NOT ACTIVE</option>            
-            </select>    
+                <option value="0" >NOT ACTIVE</option>
+            </select>
         </p>
-        
+
         <p>
             <input type="button" id="dragonvisit_department_search" name="dragonvisit_department_search" class="" value="Search" onclick="dragonvisitzyx987_getDepartmentsList();" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             <input type="button" id="dragonvisit_department_searchreset" name="dragonvisit_department_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetDepartmentsSearchParameters();" style="background-color:grey;"/>
-        </p>    
-        
+        </p>
+
         <p>Items per Page: 
             <select id="dragonvisit_department_itemsperpage" name="dragonvisit_department_itemsperpage" onchange="dragonvisitzyx987_getDepartmentsList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="10" >10</option>
-                <option value="20" >20</option>    
-                <option value="40" >40</option>    
-                <option value="60" >60</option>    
-                <option value="80" >80</option>    
-                <option value="100" >100</option>                    
+                <option value="20" >20</option>
+                <option value="40" >40</option>
+                <option value="60" >60</option>
+                <option value="80" >80</option>
+                <option value="100" >100</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            
+
             Sort By:
             <select id="dragonvisit_department_sortby" name="dragonvisit_department_sortby" onchange="dragonvisitzyx987_getDepartmentsList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
@@ -2303,12 +2314,12 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                 <option value="name|asc" >Name a-z</option>
                 <option value="name|desc" >Name z-a</option>
                 <option value="createtimeutc|asc" >Created Date old-new</option>
-                <option value="createtimeutc|desc" >Created Date new-old</option>                
-            </select>    
-        </p>    
-        
+                <option value="createtimeutc|desc" >Created Date new-old</option>
+            </select>
+        </p>
+
         Total departments: <span id="totaldepartmentquantity"></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_departmentlist_loader" alt="loading" style="display:none;" />
-        
+
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_department" style="display: inline-block;"></div>
         </div>
@@ -2330,7 +2341,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_department" style="display: inline-block;"></div>
-        </div>        
+        </div>
     </div><hr/>
 
     <?php echo "<h3>" . __( '6. User:', 'dragonvisit_trdom' ) . "</h3>"; ?>
@@ -2339,7 +2350,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <form name="dragonvisit_form6_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addUser"); ?>">
-                
+
         <p><?php _e("First name *: " ); ?><input type="text" name="dragonvisitzyx987_adduserfirstname" value="" size="50"><?php _e(" e.g. John" ); ?></p>
         <p><?php _e("Last name *: " ); ?><input type="text" name="dragonvisitzyx987_adduserlastname" value="" size="50"><?php _e(" e.g. Jackson" ); ?></p>
         <p><?php _e("WordPress user ID *: " ); ?>
@@ -2347,47 +2358,47 @@ function dragonvisitzyx987_validateDateInput(dateString) {
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeWPusers as $user) { ?>
            <option value="<?php echo intval($user->ID); ?>" style=""><?php echo esc_html($user->fullname) . " (" . intval($user->ID) . ")"; ?></option>
-           <?php } ?>        
+           <?php } ?>
         </select></p>
-        
+
         <p><?php _e("Report to WordPress user ID *: " ); ?>
         <select name="dragonvisitzyx987_adduserreportto"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeWPusers as $user) { ?>
            <option value="<?php echo intval($user->ID); ?>" style=""><?php echo esc_html($user->fullname) . " (" . intval($user->ID) . ")"; ?></option>
-           <?php } ?>        
+           <?php } ?>
         </select></p>
-        
+
         <p><?php _e("User can read data in admin page (default is NO): " ); ?>
         <select name="dragonvisitzyx987_addusercanreadinadminpage"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
-        
+
         <p><?php _e("User can create data in admin page (default is NO): " ); ?>
         <select name="dragonvisitzyx987_addusercancreateinadminpage"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
         <p><?php _e("User can edit data in admin page (default is NO): " ); ?>
         <select name="dragonvisitzyx987_addusercaneditinadminpage"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
         <p><?php _e("User can activate data in admin page (default is NO): " ); ?>
         <select name="dragonvisitzyx987_addusercanactivateinadminpage"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
         <p><?php _e("User can deactivate data in admin page (default is NO): " ); ?>
         <select name="dragonvisitzyx987_addusercandeactivateinadminpage"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
 
         <p><?php _e("Role : " ); ?>
@@ -2395,22 +2406,22 @@ function dragonvisitzyx987_validateDateInput(dateString) {
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeroles as $role) { ?>
            <option value="<?php echo intval($role->id); ?>" style="<?php echo $role->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($role->name) . " (" . intval($role->id) . ")"; ?></option>
-           <?php } ?>        
+           <?php } ?>
         </select></p>
-        
+
         <p><?php _e("Department : " ); ?>
         <select name="dragonvisitzyx987_adduserdepartment"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activedepartments as $department) { ?>
            <option value="<?php echo intval($department->id); ?>" style="<?php echo $department->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($department->name) . " (" . intval($department->id) . ")"; ?></option>
-           <?php } ?>        
-        </select></p>        
-        
+           <?php } ?>
+        </select></p>
+
         <p><?php _e("Status (default is active): " ); ?>
         <select name="dragonvisitzyx987_adduserstatus"  class="presetto_1"  >
            <option value="-1">Please choose one...</option>
            <option value="1">ACTIVE</option>
-           <option value="0">NOT ACTIVE</option>           
+           <option value="0">NOT ACTIVE</option>
         </select></p>
 
         <p><?php _e("Email : " ); ?><input type="text" name="dragonvisitzyx987_adduseremail" value="" size="50"><?php _e(" e.g. abc@gmail.com" ); ?></p>
@@ -2420,69 +2431,69 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <p><?php _e("City : " ); ?><input type="text" name="dragonvisitzyx987_addusercity" value="" size="50"><?php _e(" e.g. London" ); ?></p>
         <p><?php _e("Province/State : " ); ?><input type="text" name="dragonvisitzyx987_adduserprovince" value="" size="50"><?php _e(" e.g. Iowa" ); ?></p>
         <p><?php _e("Country : " ); ?><input type="text" name="dragonvisitzyx987_addusercountry" value="" size="50"><?php _e(" e.g. Canada" ); ?></p>
-        <p><?php _e("ZIP : " ); ?><input type="text" name="dragonvisitzyx987_adduserzip" value="" size="50"><?php _e(" e.g. 03897" ); ?></p>        
+        <p><?php _e("ZIP : " ); ?><input type="text" name="dragonvisitzyx987_adduserzip" value="" size="50"><?php _e(" e.g. 03897" ); ?></p>
         <p><?php _e("Description: " ); ?><br/><textarea name="dragonvisitzyx987_adduserdescription" rows="4" cols="100"></textarea><br/></p>
-               
+
         <p class="submit">
             <input type="submit" name="Submit" onclick="return dragonvisitzyx987_validateInput();" value="<?php _e('Create User', 'dragonvisit_trdom' ) ?>" />
         </p>
-    </form>    
+    </form>
     <?php } else { ?>
             <p style="color:red;">You are not authorized to create a new user. Please contact web admin.</p>
-    <?php } ?>    
+    <?php } ?>
         <hr />
-    <?php echo "<h3>" .  __( '6.2 User list', 'dragonvisit_trdom' ) . "</h3>" ?>            
+    <?php echo "<h3>" .  __( '6.2 User list', 'dragonvisit_trdom' ) . "</h3>" ?>
     <div id="dragonvisit_order_container">
         <p>Search User ID: 
         <select id="dragonvisit_user_userid" name="dragonvisit_user_userid" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeWPusers as $user) { ?>
            <option value="<?php echo intval($user->ID); ?>" style=""><?php echo esc_html($user->fullname) . " (" . intval($user->ID) . ")"; ?></option>
-           <?php } ?>        
+           <?php } ?>
         </select></p>
 
-        <p>Search User Full Name: <input type="text" id="dragonvisit_user_userfullname" name="dragonvisit_user_userfullname" class="" value="" size="50" /></p>    
+        <p>Search User Full Name: <input type="text" id="dragonvisit_user_userfullname" name="dragonvisit_user_userfullname" class="" value="" size="50" /></p>
 
-        <p>Search User Email: <input type="text" id="dragonvisit_user_email" name="dragonvisit_user_email" class="" value="" size="50" /></p>    
+        <p>Search User Email: <input type="text" id="dragonvisit_user_email" name="dragonvisit_user_email" class="" value="" size="50" /></p>
 
         <p><?php _e("Report to user ID *: " ); ?>
         <select id="dragonvisit_user_reportto" name="dragonvisit_user_reportto" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeWPusers as $user) { ?>
            <option value="<?php echo intval($user->ID); ?>" style=""><?php echo esc_html($user->fullname) . " (" . intval($user->ID) . ")"; ?></option>
-           <?php } ?>        
+           <?php } ?>
         </select></p>
-        
+
         <p><?php _e("User can read data in admin page : " ); ?>
         <select id="dragonvisit_user_canreadinadminpage" name="dragonvisit_user_canreadinadminpage" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
-        
+
         <p><?php _e("User can create data in admin page : " ); ?>
         <select id="dragonvisit_user_cancreateinadminpage" name="dragonvisit_user_cancreateinadminpage" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
         <p><?php _e("User can edit data in admin page : " ); ?>
         <select id="dragonvisit_user_caneditinadminpage" name="dragonvisit_user_caneditinadminpage" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
         <p><?php _e("User can activate data in admin page : " ); ?>
         <select id="dragonvisit_user_canactivateinadminpage" name="dragonvisit_user_canactivateinadminpage" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
         <p><?php _e("User can deactivate data in admin page : " ); ?>
         <select id="dragonvisit_user_candeactivateinadminpage" name="dragonvisit_user_candeactivateinadminpage" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <option value="1">YES</option>
-           <option value="0">NO</option>           
+           <option value="0">NO</option>
         </select></p>
 
         <p><?php _e("Role : " ); ?>
@@ -2490,61 +2501,61 @@ function dragonvisitzyx987_validateDateInput(dateString) {
            <option value="-1">Please choose one...</option>
            <?php foreach ($activeroles as $role) { ?>
            <option value="<?php echo intval($role->id); ?>" style="<?php echo $role->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($role->name) . " (" . intval($role->id) . ")"; ?></option>
-           <?php } ?>        
+           <?php } ?>
         </select></p>
-        
+
         <p><?php _e("Department : " ); ?>
         <select id="dragonvisit_user_departmentid" name="dragonvisit_user_departmentid" class="presetto_1" >
            <option value="-1">Please choose one...</option>
            <?php foreach ($activedepartments as $department) { ?>
            <option value="<?php echo intval($department->id); ?>" style="<?php echo $department->status === '1' ? '' : 'color:grey;'; ?>"><?php echo esc_html($department->name) . " (" . intval($department->id) . ")"; ?></option>
-           <?php } ?>        
-        </select></p>        
+           <?php } ?>
+        </select></p>
 
         <p>Search User Status: 
             <select id="dragonvisit_user_status" name="dragonvisit_user_status" class="presetto_1">
                 <option value="-1">Please choose one...</option>
                 <option value="1" >ACTIVE</option>
-                <option value="0" >NOT ACTIVE</option>                    
-            </select>    
-        </p>        
-        
+                <option value="0" >NOT ACTIVE</option>
+            </select>
+        </p>
+
         <p>
             <input type="button" id="dragonvisit_user_search" name="dragonvisit_user_search" class="" value="Search" onclick="dragonvisitzyx987_getUsersList();" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             <input type="button" id="dragonvisit_user_searchreset" name="dragonvisit_user_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetUsersSearchParameters();" style="background-color:grey;"/>
         </p>
 
-        <p style="color:red;">This is not WordPress' wp_users table. This table name is wp_dragonvisitzyx987_users. All the users in this table can access the plugin's landing page. But only users with WordPress administrator role can access the dashboard settings page for this Office Visits Logbook plugin.</p>        
-        
+        <p style="color:red;">This is not WordPress' wp_users table. This table name is wp_dragonvisitzyx987_users. All the users in this table can access the plugin's landing page. But only users with WordPress administrator role can access the dashboard settings page for this Office Visits Logbook plugin.</p>
+
         <p>Items per Page: 
             <select id="dragonvisit_user_itemsperpage" name="dragonvisit_user_itemsperpage" onchange="dragonvisitzyx987_getUsersList();" class="presetto_1">
                 <option value="-1">Please choose one...</option>
                 <option value="10" >10</option>
-                <option value="20" >20</option>    
-                <option value="40" >40</option>    
-                <option value="60" >60</option>    
-                <option value="80" >80</option>    
-                <option value="100" >100</option>                    
+                <option value="20" >20</option>
+                <option value="40" >40</option>
+                <option value="60" >60</option>
+                <option value="80" >80</option>
+                <option value="100" >100</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            
+
             Sort By:
             <select id="dragonvisit_user_sortby" name="dragonvisit_user_sortby" onchange="dragonvisitzyx987_getUsersList();" class="presetto_1">
                 <option value="-1">Please choose one...</option>
                 <option value="id|asc" >ID low-high</option>
-                <option value="id|desc" >ID high-low</option>    
+                <option value="id|desc" >ID high-low</option>
                 <option value="userid|asc" >User ID low-high</option>
-                <option value="userid|desc" >User ID high-low</option>    
-                <option value="userfullname|asc" >User Full Name a-z</option>    
-                <option value="userfullname|desc" >User Full Name z-a</option>                
-            </select>    
-        </p>        
-    
+                <option value="userid|desc" >User ID high-low</option>
+                <option value="userfullname|asc" >User Full Name a-z</option>
+                <option value="userfullname|desc" >User Full Name z-a</option>
+            </select>
+        </p>
+
         Total users: <span id="totaluserquantity"></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_userlist_loader" alt="loading" style="display:none;" />
-        
+
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_user" style="display: inline-block;"></div>
         </div>
-        
+
         <table class="table table-bordered table-striped table-hover">
             <thead>
                 <tr>
@@ -2552,7 +2563,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                     <th>ID</th>
                     <th>First name</th>
                     <th>Last name</th>
-                    <th>User ID</th>                
+                    <th>User ID</th>
                     <th>can read in adminpage</th>
                     <th>can create in adminpage</th>
                     <th>can edit in adminpage</th>
@@ -2560,18 +2571,18 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                     <th>can deactivate in adminpage</th>
                     <th>Report to user ID</th>
                     <th>Role</th>
-                    <th>Department</th>                
-                    <th>Status</th>                    
+                    <th>Department</th>
+                    <th>Status</th>
                     <th>Email</th>
                     <th>Phone</th>
-                    <th>Address</th>                    
+                    <th>Address</th>
                     <th>Address2</th>
                     <th>City</th>
                     <th>Province</th>
                     <th>Country</th>
                     <th>ZIP</th>
                     <th>Description</th>
-                    <th>Created(UTC)</th>                
+                    <th>Created(UTC)</th>
                 </tr>
             </thead>
             <tbody id="dragonvisit_user">
@@ -2581,10 +2592,10 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_user" style="display: inline-block;"></div>
         </div>
-        
+
     </div><hr/>
 </div>
-<div id="dragonvisit_tabs_4">    
+<div id="dragonvisit_tabs_4">
     <?php echo "<h3>" . __( '7. Constant:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <div id="dragonvisit_constant_container">
 		<p style="color:red;font-weight:bold;">For this plugin to get your company's current local date, you must set the timezone value correctly. You can edit the timezone at Dashboard -> Settings -> General -> Timezone -> check if the value has been set correctly.</p>	
@@ -2602,20 +2613,20 @@ function dragonvisitzyx987_validateDateInput(dateString) {
             </thead>
             <tbody id="dragonvisit_constant">
             </tbody>
-        </table>    
-    </div><hr/>        
+        </table>
+    </div><hr/>
 
     <?php echo "<h3>" . __( '8. Log:', 'dragonvisit_trdom' ) . "</h3>"; ?>
-    <div id="dragonvisit_log_container">        
-        <p>Search Type: 
+    <div id="dragonvisit_log_container">
+        <p>Search Type:
         <select id="dragonvisit_log_type" name="dragonvisit_log_type" class="presetto_1">
            <option value="-1">Please choose one...</option>
            <?php foreach ($log_types as $log_type) { ?>
            <option value="<?php echo esc_html($log_type->type); ?>" ><?php echo esc_html($log_type->type); ?></option>
            <?php } ?>
          </select></p>
-        
-        <p>Search Process Name: 
+
+        <p>Search Process Name:
         <select id="dragonvisit_log_processname" name="dragonvisit_log_processname" class="presetto_1">
            <option value="-1">Please choose one...</option>
            <?php foreach ($log_processnames as $log_processname) { ?>
@@ -2630,30 +2641,30 @@ function dragonvisitzyx987_validateDateInput(dateString) {
            <option value="<?php echo ($log_userid === null || empty($log_userid->userid)) ? 0 : intval($log_userid->userid); ?>" ><?php echo ($log_userid === null || empty($log_userid->userid)) ? 0 : intval($log_userid->userid); ?></option>
            <?php } ?>
          </select></p>
-        
+
         <p>Search Description: <input type="text" id="dragonvisit_log_description" name="dragonvisit_log_description" class="" value="" size="50" /></p>
         <p>Search Status: 
             <select id="dragonvisit_log_status" name="dragonvisit_log_status" class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="0" >NOT ACTIVE</option>
-                   <option value="1" >ACTIVE</option>            
-            </select>    
-        </p>        
+                   <option value="1" >ACTIVE</option>
+            </select>
+        </p>
         <p>
         <input type="button" id="dragonvisit_log_search" name="dragonvisit_log_search" class="" value="Search" onclick="dragonvisitzyx987_getLogsList();" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         <input type="button" id="dragonvisit_log_searchreset" name="dragonvisit_log_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetLogsSearchParameters();" style="background-color:grey;"/>
-        </p>        
-        <p>Items per Page: 
+        </p>
+        <p>Items per Page:
             <select id="dragonvisit_log_itemsperpage" name="dragonvisit_log_itemsperpage" onchange="dragonvisitzyx987_getLogsList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
                 <option value="10" >10</option>
-                <option value="20" >20</option>    
-                <option value="40" >40</option>    
-                <option value="60" >60</option>    
-                <option value="80" >80</option>    
-                <option value="100" >100</option>                    
+                <option value="20" >20</option>
+                <option value="40" >40</option>
+                <option value="60" >60</option>
+                <option value="80" >80</option>
+                <option value="100" >100</option>
             </select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            
+
             Sort By:
             <select id="dragonvisit_log_sortby" name="dragonvisit_log_sortby" onchange="dragonvisitzyx987_getLogsList();"  class="presetto_1" >
                 <option value="-1">Please choose one...</option>
@@ -2662,12 +2673,12 @@ function dragonvisitzyx987_validateDateInput(dateString) {
                 <option value="type|asc" >Type a-z</option>
                 <option value="type|desc" >Type z-a</option>
                 <option value="createtimeutc|asc" >Created Date old-new</option>
-                <option value="createtimeutc|desc" >Created Date new-old</option>                
-            </select>    
-        </p>    
-        
+                <option value="createtimeutc|desc" >Created Date new-old</option>
+            </select>
+        </p>
+
         Total logs: <span id="totallogquantity"></span><img src="<?php echo plugin_dir_url( __FILE__ );  ?>images/loading.gif" id="admin_loglist_loader" alt="loading" style="display:none;" />
-        
+
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_log" style="display: inline-block;"></div>
         </div>
@@ -2690,7 +2701,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
         <div class="row master_pwrapper">
             <div class="col-xs-12 master_mypagination master_mypagination_admin_log" style="display: inline-block;"></div>
-        </div>        
+        </div>
     </div><br/>
 </div>
 <div id="dragonvisit_tabs_6">
@@ -2698,14 +2709,14 @@ function dragonvisitzyx987_validateDateInput(dateString) {
     <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
     <form name="dragonvisit_form_3_7_14" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
-        <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_dropAllStoredprocedures"); ?>">        
+        <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_dropAllStoredprocedures"); ?>">
         <p class="submit">
             <input type="submit" name="Submit" class="delete-danger" onclick="return dragonvisitzyx987_confirmDropSP('all', false);" value="<?php _e('Recreate all the stored procedures', 'dragonvisit_trdom' ) ?>" />
         </p>
     </form>
     <?php } else { ?>
             <p style="color:red;">You are not authorized to drop tables. Please contact web admin.</p>
-    <?php } ?>    
+    <?php } ?>
 </div>
 <div id="dragonvisit_tabs_7">
 <h3>Here are the manual for this plugin:</h3><br/>
