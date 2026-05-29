@@ -5,7 +5,7 @@ Tags: office, visit, visitor, log, logbook
 Requires at least: 5.4
 Tested up to: 6.9
 Requires PHP: 5.5
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
@@ -20,6 +20,8 @@ This office visits logbook plugin is for the sign-in and sign-out of office inte
 This plugin has the web accessibility feature for the disabled people to listen to the screen reader. The disabled people just need to press the tab key to access the elements on the page. Then use keyboard to input. Then press enter key for submit, reset and cancel. To use this feature, you can download and use any screen reader software such as NVDA (for Windows), VoiceOver (for Apple), etc. Most of this kind of software is free to download and use. 
 
 A visit record can be updated only when it is active and timeout is empty. Deleted visits and finished visits are not available for editing.
+
+This plugin stores all data in your own WordPress database. It does not track visitor activity or share your data with any third party, keeping your visit data completely private.
 
 This plugin has an access restriction feature. You can give a user access to the visit landing page by adding the user to the wp_dragonvisitzyx987_users table. 
 

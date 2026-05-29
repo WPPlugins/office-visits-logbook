@@ -1906,6 +1906,13 @@ function dragonvisitzyx987_validateDateInput(dateString) {
         <li><a href="#dragonvisit_tabs_7"><?php echo "<h3>" . __( 'Documents', 'dragonvisit_trdom' ) . "</h3>" ?></a></li>
     </ul>
 <div id="dragonvisit_tabs_2">
+
+        <p>
+		    <input type="button" id="dragonvisit_create_decent_welcome_page" name="dragonvisit_create_decent_welcome_page" class="" value="Create a decent welcome page like the image below (Pro)" style="background-color:#D3D3D3;cursor: not-allowed;" disabled/>
+			
+			<div style='height:400px;width:600px;background-image: url("<?php echo plugins_url( 'images/001.png', __FILE__ ); ?>");background-size: cover;background-position: center;background-repeat: no-repeat;'></div>
+        </p>
+		
 <?php echo "<h3>" . __( '1. Office Visits:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <div id="dragonvisit_order_container">
         <p>Search Visitor Name: <input type="text" id="dragonvisit_visit_name" name="dragonvisit_visit_name" class="" value="" size="50" /></p>
@@ -1944,7 +1951,8 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
         <p>
             <input type="button" id="dragonvisit_visit_search" name="dragonvisit_visit_search" class="" value="Search" onclick="dragonvisitzyx987_getVisitsList();" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            <input type="button" id="dragonvisit_visit_searchreset" name="dragonvisit_visit_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetVisitsSearchParameters();" style="background-color:grey;"/>
+            <input type="button" id="dragonvisit_visit_searchreset" name="dragonvisit_visit_searchreset" class="" value="Reset" onclick="dragonvisitzyx987_resetVisitsSearchParameters();" style="background-color:grey;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		    <input type="button" id="dragonvisit_visit_export" name="dragonvisit_visit_export" class="" value="Export visit list to Excel file (Pro)" style="background-color:#D3D3D3;cursor: not-allowed;" disabled/>
         </p>
 
         <p>Items per Page: 

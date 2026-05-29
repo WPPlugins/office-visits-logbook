@@ -5,7 +5,7 @@
     Description: A WordPress plugin to record company office visits. It will save office visitor's name, visit reason, visit type, visit date, time in and time out into database. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. Please read the documents in the admin plugin setting page before using this software.
     Author: Ming's IT Services Ltd.
     Year: 2020-05-07
-    Version: 1.1.4
+    Version: 1.1.5
     All rights reserved.
     Author URI: https://www.mingsitservices.ca/
     Disclaimer: While Ming's IT Services Ltd. makes every effort to deliver high quality products, we do not 
@@ -532,11 +532,33 @@ function dragonvisitzyx987_admin()
     include_once 'dragonvisitzyx987_admin.php';
 }
 
-function dragonvisitzyx987_admin_actions()
+function dragonvisitzyx987_admin_go_pro()
 {
-    add_menu_page("Office Visits Logbook", "Office Visits Logbook", 'manage_options', "Office Visits Logbook", "dragonvisitzyx987_admin");
+	echo '<div class="wrap"><h1>Our pro version has a decent welcome page (you can use your company\'s image to replace the background image). Plus, you can export visits into an excel file. You can get the pro version in here:</h1><br/><a href="https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress" style="font-size:23px;">https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress</a></div><br/>'
+	
+	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/001.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>'
+	
+	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/002.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>'
+	
+	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/003.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>'
+	
+	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/004.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>';
 }
 
+function dragonvisitzyx987_admin_actions()
+{
+    add_menu_page("Office Visits Logbook", "Office Visits Logbook", 'manage_options', "office-visits-logbook", "dragonvisitzyx987_admin");
+	
+	// Submenu item
+    add_submenu_page(
+        'office-visits-logbook',            // Parent Slug
+        'Go Pro',                           // Page Title
+        'Go Pro',                           // Menu Title
+        'manage_options',                   // Capability
+        'office-visits-logbook-go-pro',     // Submenu Slug
+        'dragonvisitzyx987_admin_go_pro'    // Callback function
+    );
+}
 add_action('admin_menu', 'dragonvisitzyx987_admin_actions');
 
 function dragonvisitzyx987_load_landing_page()
