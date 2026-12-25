@@ -5,13 +5,14 @@ Tags: office, visit, visitor, log, logbook
 Requires at least: 5.4
 Tested up to: 6.9
 Requires PHP: 5.5
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 Copyright: Ming's IT Services Ltd.. All rights reserved.
 License: GPLv2 or later
 
-A simple visitor management system for small businesses. Let office guests, interview candidates, contractors, and clients check in and out digitally from a tablet or kiosk. Features include visitor logs, search history, responsive design, accessibility support, and receptionist monitoring.
+A simple visitor management system for small businesses. Let office guests, interview candidates, contractors, and clients check in and out digitally from a tablet or kiosk. Features include visitor logs, search history, responsive design, accessibility support, and receptionist monitoring. 
 
 == Description ==
+https://www.youtube.com/watch?v=aSAwvrqhqW4
 
 A simple visitor management system for small businesses. Let office guests, interview candidates, contractors, and clients check in and out digitally from a tablet or kiosk. Features include visitor logs, search history, responsive design, accessibility support, and receptionist monitoring.
 
@@ -23,6 +24,8 @@ A visit record can be updated only when it is active and timeout is empty. Delet
 
 This plugin stores all data in your own WordPress database. It does not track visitor activity or share your data with any third party, keeping your visit data completely private.
 
+This plugin uses a lot of stored procedures. If you host the website in the cloud, it's better to use VPS or dedicated server. Shared hosting and free hosting sometimes do NOT support creating stored procedures.
+
 This plugin has an access restriction feature. You can give a user access to the visit landing page by adding the user to the wp_dragonvisitzyx987_users table. 
 
 After you are added to the wp_dragonvisitzyx987_users table, you must log in WordPress website to access this plugin’s landing page. On the admin setting page, admin and assigned users can access admin setting page to see table lists. 
@@ -33,13 +36,14 @@ For this plugin to get your company's current local date, you must set the timez
 
 By default, a WordPress login session timeout is usually about 2 days if “Remember Me” is not checked. If “Remember Me” is checked, it can last about 14 days. So, a receptionist only needs to log in one time in the morning, and the visitor management system does not need to log in again during the day. This makes this visitor management system perfect for being in a tablet in a kiosk. Guests just go to the tablet and check in.
 
+No third party API is used in this plugin. Your data is safe, not shared with anyone else. Your data got its own privacy. For best privacy, to prevent cyberattacks, create a localhost WordPress website inside your company's intranet or your home computer, install this plugin.
+
 Documentation file is in the root folder with the name documentation_officevisitslogbook.pdf. Please follow the instructions in the file to install this plugin.
 
 Donate URL link:
 https://paypal.me/mingsitservices?country.x=CA&locale.x=en_US
 
 Documentation:
-
 https://mingsitservicesfree.infinityfreeapp.com/wp-content/plugins/office-visits-logbook/documentation_officevisitslogbook.pdf
 
 You can run it on any platform: Windows, Mac, Linux.
@@ -73,6 +77,8 @@ https://wordpress.org/plugins/office-visits-logbook/advanced/
  
  
 == Changelog ==
+= 1.1.6 =
+* Updated: To show the landing page, removed add_action('init', 'dragonvisitzyx987_load_landing_page'); added add_action('template_redirect', xxxx);
 
 = 1.1.4 =
 * Updated: from now on, the dashboard plugin link shows in the root menu, not in the "Settings" submenu any more. Easier for you to find the plugin setting link.

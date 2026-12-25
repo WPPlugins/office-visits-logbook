@@ -42,7 +42,12 @@
         wp_enqueue_style('dragonvisit', plugins_url('css/dragonvisit.css?v=' . date('Ymd'), __FILE__ ));
     }
     add_action('wp_enqueue_scripts', function() use ($settings) {high_priority_style2( $settings );}, 999);
-    get_header(); ?>
+	if (function_exists('wp_is_block_theme') && wp_is_block_theme()) {
+		wp_head();
+		block_template_part('header');
+	} else {
+		get_header();
+	} ?>
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -403,7 +403,7 @@ function dragonvisitzyx987_getTypecategoriesList(pagenumber) {
         var tempRows = '';
         for (var i = 0; i < objArr.length; i++) {
             var temp_button = '';
-            <?php  if($userdetails[0]->caneditinadminpage === '1') {  ?>                                
+            <?php  if(intval($userdetails[0]->caneditinadminpage) === 1) {  ?>                                
             temp_button += '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editTypecategory(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_typecategory_container_\');">Edit</a>';
             temp_button += '<a role="button" tabindex="0" aria-label="save" href="javascript:void(0);" style="display:none;" class="btn btn-primary dragonvisit_typecategory_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_saveTypecategory(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_typecategory_\');">Save</a>';
             <?php } ?>
@@ -414,12 +414,12 @@ function dragonvisitzyx987_getTypecategoriesList(pagenumber) {
             tempRows += '<div style="display:none;" class="dragonvisit_typecategory_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_typecategory_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_typecategory_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';
             
             tempRows += '</td>';
-            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
+            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_typecategory_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_typecategory_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_typecategory_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? 'selected' : '') + '>ACTIVE</option>';
-            tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].status) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
+            tempRows += '<option value="1" ' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? 'selected' : '') + '>ACTIVE</option>';
+            tempRows += '<option value="0" ' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
             tempRows += '</select></div>';
             tempRows += '</td></tr>';
         }                                    
@@ -534,7 +534,7 @@ function dragonvisitzyx987_getTypesList(pagenumber) {
         var tempRows = '';
         for (var i = 0; i < objArr.length; i++) {
             var temp_button = '';
-            <?php  if($userdetails[0]->caneditinadminpage === '1') {  ?>
+            <?php  if(intval($userdetails[0]->caneditinadminpage) === 1) {  ?>
             temp_button += '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editType(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_type_container_\');">Edit</a>';
             temp_button += '<a role="button" tabindex="0" aria-label="save" href="javascript:void(0);" style="display:none;" class="btn btn-primary dragonvisit_type_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_saveType(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_type_\');">Save</a>';
             <?php } ?>
@@ -556,12 +556,12 @@ function dragonvisitzyx987_getTypesList(pagenumber) {
             tempRows += '</select></div>';
             tempRows += '</td>';
             
-            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
+            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_type_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_type_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_type_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? 'selected' : '') + '>ACTIVE</option>';
-            tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].status) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
+            tempRows += '<option value="1" ' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? 'selected' : '') + '>ACTIVE</option>';
+            tempRows += '<option value="0" ' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
             tempRows += '</select></div>';
             tempRows += '</td></tr>';
         }
@@ -681,7 +681,7 @@ function dragonvisitzyx987_getRolesList(pagenumber) {
         var tempRows = '';
         for (var i = 0; i < objArr.length; i++) {
             var temp_button = '';
-            <?php  if($userdetails[0]->caneditinadminpage === '1') {  ?>
+            <?php  if(intval($userdetails[0]->caneditinadminpage) === 1) {  ?>
             temp_button += '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editRole(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_role_container_\');">Edit</a>';
             temp_button += '<a role="button" tabindex="0" aria-label="save" href="javascript:void(0);" style="display:none;" class="btn btn-primary dragonvisit_role_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_saveRole(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_role_\');">Save</a>';
             <?php } ?>
@@ -692,12 +692,12 @@ function dragonvisitzyx987_getRolesList(pagenumber) {
             tempRows += '<div style="display:none;" class="dragonvisit_role_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_role_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_role_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';
 
             tempRows += '</td>';
-            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
+            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_role_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_role_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_role_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? 'selected' : '') + '>ACTIVE</option>';
-            tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].status) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
+            tempRows += '<option value="1" ' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? 'selected' : '') + '>ACTIVE</option>';
+            tempRows += '<option value="0" ' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
             tempRows += '</select></div>';
             tempRows += '</td></tr>';
         }
@@ -812,7 +812,7 @@ function dragonvisitzyx987_getDepartmentsList(pagenumber) {
         var tempRows = '';
         for (var i = 0; i < objArr.length; i++) {
             var temp_button = '';
-            <?php  if($userdetails[0]->caneditinadminpage === '1') {  ?>
+            <?php  if(intval($userdetails[0]->caneditinadminpage) === 1) {  ?>
             temp_button += '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editDepartment(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_department_container_\');">Edit</a>';
             temp_button += '<a role="button" tabindex="0" aria-label="save" href="javascript:void(0);" style="display:none;" class="btn btn-primary dragonvisit_department_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_saveDepartment(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_department_\');">Save</a>';
             <?php } ?>
@@ -823,12 +823,12 @@ function dragonvisitzyx987_getDepartmentsList(pagenumber) {
             tempRows += '<div style="display:none;" class="dragonvisit_department_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_department_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_department_description_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '\\&#34;') + '" /></div>';
 
             tempRows += '</td>';
-            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
+            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_department_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_department_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_department_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1" ' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? 'selected' : '') + '>ACTIVE</option>';
-            tempRows += '<option value="0" ' + (dragonvisitzyx987_validString(objArr[i].status) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
+            tempRows += '<option value="1" ' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? 'selected' : '') + '>ACTIVE</option>';
+            tempRows += '<option value="0" ' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
             tempRows += '</select></div>';
             tempRows += '</td></tr>';
         }
@@ -956,7 +956,7 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
         var tempRows = '';
         for (var i = 0; i < objArr.length; i++) {
             var temp_button = '';
-            <?php  if($userdetails[0]->caneditinadminpage === '1') {  ?>
+            <?php  if(intval($userdetails[0]->caneditinadminpage) === 1) {  ?>
             temp_button += '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editUser(' + dragonvisitzyx987_validString(objArr[i].id) + ', \'dragonvisit_user_container_\');">Edit</a>';
             temp_button += '<a role="button" tabindex="0" aria-label="save" href="javascript:void(0);" style="display:none;" class="btn btn-primary dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_saveUser(' + dragonvisitzyx987_validString(objArr[i].id) + ',' + dragonvisitzyx987_validString(objArr[i].userid) + ', \'dragonvisit_user_\');">Save</a>';
             <?php } ?>
@@ -968,44 +968,44 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" ><input type="text" name="dragonvisit_user_lastname_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_lastname_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].lastname).replace(/"/g, '\\&#34;') + '" /></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].userid); + '</td>';
-            tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].canreadinadminpage) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
+            tempRows += '<td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].canreadinadminpage)) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_canreadinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_canreadinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].canreadinadminpage) === 1 ? 'selected' : '') + '>YES</option>';
-            tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].canreadinadminpage) === 0 ? 'selected' : '') + '>NO</option>';
+            tempRows += '<option value="1"' + (parseInt(dragonvisitzyx987_validString(objArr[i].canreadinadminpage)) === 1 ? 'selected' : '') + '>YES</option>';
+            tempRows += '<option value="0"' + (parseInt(dragonvisitzyx987_validString(objArr[i].canreadinadminpage)) === 0 ? 'selected' : '') + '>NO</option>';
             tempRows += '</select></div>';
             tempRows += '</td>';
-            tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].cancreateinadminpage) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
+            tempRows += '<td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].cancreateinadminpage)) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_cancreateinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_cancreateinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].cancreateinadminpage) === 1 ? 'selected' : '') + '>YES</option>';
-            tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].cancreateinadminpage) === 0 ? 'selected' : '') + '>NO</option>';
+            tempRows += '<option value="1"' + (parseInt(dragonvisitzyx987_validString(objArr[i].cancreateinadminpage)) === 1 ? 'selected' : '') + '>YES</option>';
+            tempRows += '<option value="0"' + (parseInt(dragonvisitzyx987_validString(objArr[i].cancreateinadminpage)) === 0 ? 'selected' : '') + '>NO</option>';
             tempRows += '</select></div>';
             tempRows += '</td>';
-            tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].caneditinadminpage) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
+            tempRows += '<td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].caneditinadminpage)) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_caneditinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_caneditinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].caneditinadminpage) === 1 ? 'selected' : '') + '>YES</option>';
-            tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].caneditinadminpage) === 0 ? 'selected' : '') + '>NO</option>';
+            tempRows += '<option value="1"' + (parseInt(dragonvisitzyx987_validString(objArr[i].caneditinadminpage)) === 1 ? 'selected' : '') + '>YES</option>';
+            tempRows += '<option value="0"' + (parseInt(dragonvisitzyx987_validString(objArr[i].caneditinadminpage)) === 0 ? 'selected' : '') + '>NO</option>';
             tempRows += '</select></div>';
             tempRows += '</td>';
-            tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].canactivateinadminpage) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
+            tempRows += '<td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].canactivateinadminpage)) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_canactivateinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_canactivateinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].canactivateinadminpage) === 1 ? 'selected' : '') + '>YES</option>';
-            tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].canactivateinadminpage) === 0 ? 'selected' : '') + '>NO</option>';
+            tempRows += '<option value="1"' + (parseInt(dragonvisitzyx987_validString(objArr[i].canactivateinadminpage)) === 1 ? 'selected' : '') + '>YES</option>';
+            tempRows += '<option value="0"' + (parseInt(dragonvisitzyx987_validString(objArr[i].canactivateinadminpage)) === 0 ? 'selected' : '') + '>NO</option>';
             tempRows += '</select></div>';
             tempRows += '</td>';
-            tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].candeactivateinadminpage) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
+            tempRows += '<td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].candeactivateinadminpage)) === 1 ? '<span style="color:green;">YES</span>' : '<span style="color:red;">NO</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_candeactivateinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_candeactivateinadminpage_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].candeactivateinadminpage) === 1 ? 'selected' : '') + '>YES</option>';
-            tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].candeactivateinadminpage) === 0 ? 'selected' : '') + '>NO</option>';
+            tempRows += '<option value="1"' + (parseInt(dragonvisitzyx987_validString(objArr[i].candeactivateinadminpage)) === 1 ? 'selected' : '') + '>YES</option>';
+            tempRows += '<option value="0"' + (parseInt(dragonvisitzyx987_validString(objArr[i].candeactivateinadminpage)) === 0 ? 'selected' : '') + '>NO</option>';
             tempRows += '</select></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].reportto);
@@ -1037,12 +1037,12 @@ function dragonvisitzyx987_getUsersList(pagenumber) {
             <?php } ?>
             tempRows += '</select></div>';
             tempRows += '</td>';
-            tempRows += '<td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
+            tempRows += '<td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>');
             tempRows += '<div style="display:none;" class="dragonvisit_user_container_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<select name="dragonvisit_user_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="dragonvisit_user_status_' + dragonvisitzyx987_validString(objArr[i].id) + '" >';
             tempRows += '<option value="-1">Choose one...</option>';
-            tempRows += '<option value="1"' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? 'selected' : '') + '>ACTIVE</option>';
-            tempRows += '<option value="0"' + (dragonvisitzyx987_validString(objArr[i].status) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
+            tempRows += '<option value="1"' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? 'selected' : '') + '>ACTIVE</option>';
+            tempRows += '<option value="0"' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 0 ? 'selected' : '') + '>NOT ACTIVE</option>';
             tempRows += '</select></div>';
             tempRows += '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].email);
@@ -1310,7 +1310,7 @@ function dragonvisitzyx987_getLogsList(pagenumber) {
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].processname) + '</td>';
             tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].userid) + '</td>';
             tempRows += '<td><span class="logspan" >' + dragonvisitzyx987_validString(objArr[i].description) + '</span><input class="logedittextbox" style="display:none;" name="log_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="log_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].description).replace(/"/g, '&#34;') + '" /><input class="logedittextbox" style="display:none;" type="button" value="Update" name="logeditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="logeditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitLogValue(\'log_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';
-            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>') + '</td></tr>';
+            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? '<span style="color:green;">ACTIVE</span>' : '<span style="color:red;">INACTIVE</span>') + '</td></tr>';
         }
         jQuery('tbody#dragonvisit_log').html(tempRows);
         var totallogquantity = mydata["total"] == null ? '0' : mydata["total"];
@@ -1356,7 +1356,7 @@ function dragonvisitzyx987_getConstantsList() {
                 temp_name += '&nbsp;(manually change it for daylight savings time)';;
             }
             var temp_button = '';
-            <?php  if($userdetails[0]->caneditinadminpage === '1') {  ?>
+            <?php  if(intval($userdetails[0]->caneditinadminpage) === 1) {  ?>
             temp_button = '<a role="button" tabindex="0" aria-label="edit" href="javascript:void(0);" class="btn btn-primary" onclick="dragonvisitzyx987_editConstant(this, ' + dragonvisitzyx987_validString(objArr[i].id) + ');">Edit</a>';
             if(temp_name === 'DBBACKUP_DETAILS' || temp_name === 'PAYMENT_METHOD') {
                 temp_button = '';
@@ -1517,7 +1517,7 @@ function dragonvisitzyx987_getConstantsList() {
             } else {
                 tempRows += '<td><span class="constantspan" >' + dragonvisitzyx987_validString(objArr[i].value) + '</span><input class="constantedittextbox" style="display:none;" name="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constant_' + dragonvisitzyx987_validString(objArr[i].id) + '" value="' + dragonvisitzyx987_validString(objArr[i].value) + '" /><input class="constantedittextbox" style="display:none;" type="button" value="Update" name="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" id="constanteditsubmitbutton_' + dragonvisitzyx987_validString(objArr[i].id) + '" onclick="dragonvisitzyx987_submitConstantValue(\'constant_' + dragonvisitzyx987_validString(objArr[i].id) + '\', ' + dragonvisitzyx987_validString(objArr[i].id) + ');" /></td>';
             }
-            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (dragonvisitzyx987_validString(objArr[i].status) === 1 ? 'ACTIVE' : 'INACTIVE') + '</td></tr>';
+            tempRows += '<td>' + dragonvisitzyx987_validString(objArr[i].createtimeutc) + '</td><td>' + (parseInt(dragonvisitzyx987_validString(objArr[i].status)) === 1 ? 'ACTIVE' : 'INACTIVE') + '</td></tr>';
         }
         jQuery('tbody#dragonvisit_constant').html(tempRows);
         var totalconstantquantity = mydata["total"] == null ? '0' : mydata["total"];
@@ -1883,18 +1883,21 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 			echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Visit plugin landing page ' . $pagecounter . ': ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
             $pagecounter ++;
         }
+		echo "<p style='color:red;'>To get more features, try this professional version: <a target='_blank' href='https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress'>Office Visits Logbook Pro</a>.</p>";
     } else if ( count($valid_pages_found) == 1 ) {
         foreach( $valid_pages_found as $page ) {
             echo '<h2><a target="_blank" style="text-decoration: none;font-weight: bold;" href=' . $page->guid . ">" . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</a></h2>";
 			echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Visit plugin landing page: ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
         }
+		echo "<p style='color:red;'>To get more features, try this professional version: <a target='_blank' href='https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress'>Office Visits Logbook Pro</a>.</p>";
     } else {
         echo '<h2 style="text-decoration: none;font-weight: bold;">' . __( 'Office Visits Logbook', 'dragonvisit_trdom' ) . "</h2>";
-		echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Visit plugin landing page: ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
+		echo "<p style='color:red;'>Your web server may not support stored procedures. You can change to a web server ath supports stored procedure. Or you can try this professional version: <a target='_blank' href='https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress'>Office Visits Logbook Pro</a>.</p>";
+		//echo '<p><a target="_blank" style="text-decoration: none;" href=' . $page->guid . ">" . __( 'Visit plugin landing page: ' . $page->guid, 'dragonvisit_trdom' ) . "</a></p>";
     }
 ?>
 <p>This plugin helps you to record company office visitors' visit details. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. Please click "Documents" tab to learn more from the documentation file.</p>
-<?php if($userdetails[0]->canreadinadminpage !== '1') { ?>
+<?php if(intval($userdetails[0]->canreadinadminpage) !== 1) { ?>
     <p style="color:red;">You are not authorized to read this page. Please contact web admin.</p>
 <?php exit;} ?>
 <div id="dragonvisit_tabs">
@@ -1909,7 +1912,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
         <p>
 		    <input type="button" id="dragonvisit_create_decent_welcome_page" name="dragonvisit_create_decent_welcome_page" class="" value="Create a decent welcome page like the image below (Pro)" style="background-color:#D3D3D3;cursor: not-allowed;" disabled/>
-			
+		    <?php echo "<p style='color:red;'>To get more features, try this professional version: <a target='_blank' href='https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress'>Office Visits Logbook Pro</a>.</p>";		 ?>	
 			<div style='height:400px;width:600px;background-image: url("<?php echo plugins_url( 'images/001.png', __FILE__ ); ?>");background-size: cover;background-position: center;background-repeat: no-repeat;'></div>
         </p>
 		
@@ -2013,7 +2016,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
     <?php echo "<h3>" . __( '2. Type Category:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '2.1 Create a new type category', 'dragonvisit_trdom' ) . "</h3>" ?>
-    <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
+    <?php  if(intval($userdetails[0]->cancreateinadminpage) === 1) {  ?>
     <form name="dragonvisit_form2_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html($_SERVER['REQUEST_URI']))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addTypecategory"); ?>">
@@ -2095,7 +2098,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
     <?php echo "<h3>" . __( '3. Type:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '3.1 Create a new type', 'dragonvisit_trdom' ) . "</h3>" ?>
-    <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
+    <?php  if(intval($userdetails[0]->cancreateinadminpage) === 1) {  ?>
     <form name="dragonvisit_form3_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addType"); ?>">
@@ -2188,7 +2191,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 <div id="dragonvisit_tabs_3">
     <?php echo "<h3>" . __( '4. Role:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" .  __( '4.1 Create a new role', 'dragonvisit_trdom' ) . "</h3>" ?>
-    <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
+    <?php  if(intval($userdetails[0]->cancreateinadminpage) === 1) {  ?>
     <form name="dragonvisit_form4_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addRole"); ?>">
@@ -2271,7 +2274,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
     <?php echo "<h3>" . __( '5. Department:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" . __( '5.1 Create a new department', 'dragonvisit_trdom' ) . "</h3>" ?>
-    <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
+    <?php  if(intval($userdetails[0]->cancreateinadminpage) === 1) {  ?>
     <form name="dragonvisit_form5_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addDepartment"); ?>">
@@ -2354,7 +2357,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 
     <?php echo "<h3>" . __( '6. User:', 'dragonvisit_trdom' ) . "</h3>"; ?>
     <?php echo "<h3>" . __( '6.1 Create a new user', 'dragonvisit_trdom' ) . "</h3>" ?>
-    <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
+    <?php  if(intval($userdetails[0]->cancreateinadminpage) === 1) {  ?>
     <form name="dragonvisit_form6_1" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_addUser"); ?>">
@@ -2714,7 +2717,7 @@ function dragonvisitzyx987_validateDateInput(dateString) {
 </div>
 <div id="dragonvisit_tabs_6">
     <p>Attention: The old stored procedures will be dropped. Then the new stored procedures will be created.</p>
-    <?php  if($userdetails[0]->cancreateinadminpage === '1') {  ?>
+    <?php  if(intval($userdetails[0]->cancreateinadminpage) === 1) {  ?>
     <form name="dragonvisit_form_3_7_14" method="post" action="<?php echo str_replace( '%7E', '~', strip_tags(esc_html(str_replace(' ', '%20', $_SERVER['REQUEST_URI'])))); ?>" enctype="multipart/form-data">
         <input type="hidden" name="dragonvisitzyx987_hidden" value="Y">
         <input type="hidden" name="dragonvisitzyx987_hidden_security" value="<?php echo wp_create_nonce("dragonvisitzyx987_dropAllStoredprocedures"); ?>">

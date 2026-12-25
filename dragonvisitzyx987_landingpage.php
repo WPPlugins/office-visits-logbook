@@ -626,7 +626,7 @@
             }
         }
     } elseif ($_SERVER['REQUEST_METHOD'] === 'GET') {
-        if($_GET['action'] === 'create') {
+        if(isset($_GET['action']) && $_GET['action'] === 'create') {
             add_filter('pre_get_document_title', function() {
                 return 'Create Visit';
             }, 10, 1);
@@ -645,7 +645,7 @@
             require_once('dragonvisitzyx987_createvisit.php');
             require_once('dragonvisitzyx987_masterpage2.php');
             exit();
-        }elseif($_GET['action'] === 'edit') {
+        }elseif(isset($_GET['action']) && $_GET['action'] === 'edit') {
             add_filter('pre_get_document_title', function() {
                 return 'Edit Visit';
             }, 10, 1);
@@ -744,7 +744,7 @@
             unset($_COOKIE['dragon_visit_submitform_Result']);
         }
 
-        if($_GET['action'] === 'activateaccount') {
+        if(isset($_GET['action']) && $_GET['action'] === 'activateaccount') {
             if(empty($_GET['id']) || empty($_GET['token'])) {
                 echo 'We need your id and token to activate your account.';
                 exit();
@@ -760,20 +760,21 @@
 
         //a - amount per page; o - order (asc, desc); pg - page number; st - sortby; n - search visitor name; r - search visit reason; status - visit status
         //f - from date; t - to date;
-        $amountperpage_get = sanitize_text_field(strip_tags($_GET['a']));
-        $amountperpage_temp = trim($amountperpage_get) === '' ? '10' : $amountperpage_get;
+        $amountperpage_temp = isset($_GET['a']) ? (trim($_GET['a']) === '' ? '10' : strip_tags($_GET['a'])) : '10';
+        $amountperpage_temp = sanitize_text_field($amountperpage_temp);
         $amountperpage_temp = preg_replace('/[^0-9]/', '', $amountperpage_temp);
         if(intval($amountperpage_temp) === 20 || intval($amountperpage_temp) === 40 || intval($amountperpage_temp) === 60 || intval($amountperpage_temp) === 80 || intval($amountperpage_temp) === 100) {
             $amountperpage = intval($amountperpage_temp);
         }
-        $pagenumber_get = sanitize_text_field(strip_tags($_GET['pg']));
-        $pagenumber_temp = trim($pagenumber_get) === '' ? '' : $pagenumber_get;
+        $pagenumber_temp = isset($_GET['pg']) ? (trim($_GET['pg']) === '' ? '' : strip_tags($_GET['pg'])) : '';
+        $pagenumber_temp = sanitize_text_field($pagenumber_temp);
         $pagenumber_temp = preg_replace('/[^0-9]/', '', $pagenumber_temp);
         $pagenumber = trim($pagenumber_temp) === '' ? 1 : intval($pagenumber_temp);
 
         $offset = ($pagenumber - 1) * $amountperpage;
-        $mysortby_get = sanitize_text_field(strip_tags($_GET['st']));
-        $mysortby_temp = trim($mysortby_get) === '' ? '' : $mysortby_get;
+		
+        $mysortby_temp = isset($_GET['st']) ? (trim($_GET['st']) === '' ? '' : strip_tags($_GET['st'])) : '';
+        $mysortby_temp = sanitize_text_field($mysortby_temp);
         if(trim($mysortby_temp) === ''){
             $mysortby = 'id';
         } elseif(trim($mysortby_temp) === 'id') {
@@ -783,34 +784,41 @@
         } else {
             $mysortby = 'id';
         }
-        $myorder_get = sanitize_text_field(strip_tags($_GET['o']));
-        $myorder_temp = trim($myorder_get) === '' ? '' : $myorder_get;
+        $myorder_temp = isset($_GET['o']) ? (trim($_GET['o']) === '' ? '' : strip_tags($_GET['o'])) : '';
+        $myorder_temp = sanitize_text_field($myorder_temp);
         $myorder = trim($myorder_temp) === '' ? 'desc' : (strtolower($myorder_temp) === "desc" ? "desc" : "asc");
 
-        $searchname_temp = trim(sanitize_text_field(strip_tags($_GET['n']))) === '' ? '' : sanitize_text_field(strip_tags($_GET['n']));
-        $searchname_temp = sanitize_text_field($searchname_temp);
-        $searchname_temp = preg_replace('/[^a-zA-Z0-9\/()$@?!\[\]{}#%^*+|~]/', '%', $searchname_temp);
-        $searchname = trim($searchname_temp) === '' ? '' : $searchname_temp;
+		$searchname_temp = isset($_GET['n']) ? wp_unslash($_GET['n']) : '';
+		if ($searchname_temp !== '') {
+			$searchname_temp = strip_tags($searchname_temp);
 
-        $searchvisitreason_temp = trim(sanitize_text_field(strip_tags($_GET['r']))) === '' ? '' : sanitize_text_field(strip_tags($_GET['r']));
+			$searchname_temp = preg_replace(
+				'/[^a-zA-Z0-9\/()$@?!\[\]{}#%^*+|~]/',
+				'%',
+				$searchname_temp
+			);
+		}
+		$searchname = trim($searchname_temp) === '' ? '' : $searchname_temp;
+
+        $searchvisitreason_temp = isset($_GET['r']) ? (trim($_GET['r']) === '' ? '' : strip_tags($_GET['r'])) : '';
         $searchvisitreason_temp = sanitize_text_field($searchvisitreason_temp);
         $searchvisitreason_temp = preg_replace('/[^a-zA-Z0-9\/()$@?!\[\]{}#%^*+|~]/', '%', $searchvisitreason_temp);
         $searchvisitreason = trim($searchvisitreason_temp) === '' ? '' : $searchvisitreason_temp;
 
-        $visitfromdate_temp = trim(sanitize_text_field(strip_tags($_GET['f']))) === '' ? '' : sanitize_text_field(strip_tags($_GET['f']));
+        $visitfromdate_temp = isset($_GET['f']) ? (trim($_GET['f']) === '' ? '' : strip_tags($_GET['f'])) : '';
         $visitfromdate = trim($visitfromdate_temp) === '' ? $visitfromdate : urldecode($visitfromdate_temp);
 
-        $visittodate_temp = trim(sanitize_text_field(strip_tags($_GET['t']))) === '' ? '' : sanitize_text_field(strip_tags($_GET['t']));
-        $visittodate = trim($visittodate_temp) === '' ? $visittodate : urldecode($visittodate_temp);    
+        $visittodate_temp = isset($_GET['t']) ? (trim($_GET['t']) === '' ? '' : strip_tags($_GET['t'])) : '';
+        $visittodate = trim($visittodate_temp) === '' ? $visittodate : urldecode($visittodate_temp);  
 
-        $visittypeid_temp = trim($_GET['tid']) === '' ? '' : strip_tags($_GET['tid']);
+        $visittypeid_temp = isset($_GET['tid']) ? (trim($_GET['tid']) === '' ? '' : strip_tags($_GET['tid'])) : '';
         $visittypeid_temp = sanitize_text_field($visittypeid_temp);
         $visittypeid = trim($visittypeid_temp) === '' ? -1 : intval($visittypeid_temp);
 
-        $visitstatus_temp = trim($_GET['status']) === '' ? '' : strip_tags($_GET['status']);
+        $visitstatus_temp = isset($_GET['status']) ? (trim($_GET['status']) === '' ? '' : strip_tags($_GET['status'])) : '';
         $visitstatus_temp = sanitize_text_field($visitstatus_temp);
         $visitstatus = trim($visitstatus_temp) === '' ? $visitstatus : intval($visitstatus_temp);
-        //error_log("at 812, $amountperpage: " . $amountperpage . ", pagenumber: " . $pagenumber . ", offset: " . $offset . ", mysortby: " . $mysortby . ", myorder: " . $myorder . ", visittypeid: " . $visittypeid . ", searchname: " . $searchname . ", searchvisitreason: " . $searchvisitreason . ", visitfromdate: " . $visitfromdate . ", visittodate: " . $visittodate . ", visitstatus: " . $visitstatus);
+        //error_log("at 821, $amountperpage: " . $amountperpage . ", pagenumber: " . $pagenumber . ", offset: " . $offset . ", mysortby: " . $mysortby . ", myorder: " . $myorder . ", visittypeid: " . $visittypeid . ", searchname: " . $searchname . ", searchvisitreason: " . $searchvisitreason . ", visitfromdate: " . $visitfromdate . ", visittodate: " . $visittodate . ", visitstatus: " . $visitstatus);
         $myresult = dragonvisitzyx987_getVisits_not_by_ajax($amountperpage, $pagenumber, $offset, $mysortby, $myorder, $visittypeid, $searchname, $searchvisitreason, $visitfromdate, $visittodate, $visitstatus);
 
         if(count($myresult) > 0) {
@@ -882,8 +890,12 @@
         }
         return '';
     }
-    get_header(); 
-    ?>
+	if (function_exists('wp_is_block_theme') && wp_is_block_theme()) {
+		wp_head();
+		block_template_part('header');
+	} else {
+		get_header();
+	} ?>
 <script>
 var mytemp = "<?php echo esc_html(dragonvisitzyx987_getConstants('LANGUAGE')); ?>", mylang = "en", mytrans = {};
 if(mytemp === "bp") {
@@ -1859,8 +1871,8 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
                     </h2>
                     <div id="collapseThree" class="accordion-collapse show" aria-labelledby="headingThree" data-bs-parent="#accordionVisit">
                         <div class="accordion-body">
-                            <p><span tabindex="0">Search Visitor Name:</span> <input type="text" aria-label="Search Visitor Name" id="dragonvisit_visit_name" name="dragonvisit_visit_name" class="" value="<?php echo $searchname; ?>" size="50" /></p>
-                            <p><span tabindex="0">Search Visit Reason:</span> <input type="text" aria-label="Search Visit Reason" id="dragonvisit_visit_reason" name="dragonvisit_visit_reason" class="" value="<?php echo $searchvisitreason; ?>" size="50" /></p>
+                            <p><span tabindex="0">Search Visitor Name:</span> <input type="text" aria-label="Search Visitor Name" id="dragonvisit_visit_name" name="dragonvisit_visit_name" class="form-control" value="<?php echo $searchname; ?>" size="50" /></p>
+                            <p><span tabindex="0">Search Visit Reason:</span> <input type="text" aria-label="Search Visit Reason" id="dragonvisit_visit_reason" name="dragonvisit_visit_reason" class="form-control" value="<?php echo $searchvisitreason; ?>" size="50" /></p>
 
                             <p><span tabindex="0">Search Visit Type:</span>
                                 <select aria-label="Search Visit Type" id="dragonvisit_visit_type" name="dragonvisit_visit_type"  autocomplete="off" class="form-select form-select-lg">
@@ -1889,11 +1901,11 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
                                     ?>
                                 </select>
 
-                            <p><span tabindex="0">Search From Date:</span> <input type="text" aria-label="Search From Date" id="dragonvisit_visit_fromdate" name="dragonvisit_visit_fromdate" class="datepicker" value="<?php echo $visitfromdate === '1000-01-01' ? '' : $visitfromdate; ?>" size="50" /></p>
-                            <p><span tabindex="0">Search To Date:</span> <input type="text" aria-label="Search To Date" id="dragonvisit_visit_todate" name="dragonvisit_visit_todate" class="datepicker" value="<?php echo $visittodate === '9999-12-31' ? '' : $visittodate; ?>" size="50" /></p>
+                            <p><span tabindex="0">Search From Date:</span> <input type="text" aria-label="Search From Date" id="dragonvisit_visit_fromdate" name="dragonvisit_visit_fromdate" class="datepicker form-control" value="<?php echo $visitfromdate === '1000-01-01' ? '' : $visitfromdate; ?>" size="50" /></p>
+                            <p><span tabindex="0">Search To Date:</span> <input type="text" aria-label="Search To Date" id="dragonvisit_visit_todate" name="dragonvisit_visit_todate" class="datepicker form-control" value="<?php echo $visittodate === '9999-12-31' ? '' : $visittodate; ?>" size="50" /></p>
 
                             <p><span tabindex="0">Search Visit Status: </span>
-                                <select aria-label="Search Visit Status" id="dragonvisit_visit_status" name="dragonvisit_visit_status" autocomplete="off">
+                                <select aria-label="Search Visit Status" id="dragonvisit_visit_status" name="dragonvisit_visit_status" class="form-select form-select-lg" autocomplete="off">
                                     <option value="-1" <?php if (intval($visitstatus) === -1){echo 'selected';} ?>>Please choose one...</option>
                                     <option value="1" <?php if (intval($visitstatus) === 1){echo 'selected';} ?>>ACTIVE</option>
                                     <option value="0" <?php if (intval($visitstatus) === 0){echo 'selected';} ?>>NOT ACTIVE</option>
@@ -2031,12 +2043,20 @@ div#dragonvisit_visit_container table thead tr th:nth-child(9) {
     </div>
     <hr/>
 
-    <div class="copyright">
-        <h4 tabindex="0">© <?php echo date("Y"); ?> <?php echo empty($settings["COMPANY_NAME"]) ? '' : esc_html($settings["COMPANY_NAME"]); ?>. All rights reserved.</h4>
-        <h4 tabindex="0"><?php echo empty($settings["COMPANY_ADDRESS"]) ? '' : esc_html($settings["COMPANY_ADDRESS"]); ?></h4>
-    </div>
+    <!-- <div class="copyright">
+        <h4 tabindex="0">© <?php //echo date("Y"); ?> <?php //echo empty($settings["COMPANY_NAME"]) ? '' : esc_html($settings["COMPANY_NAME"]); ?>. All rights reserved.</h4>
+        <h4 tabindex="0"><?php //echo empty($settings["COMPANY_ADDRESS"]) ? '' : esc_html($settings["COMPANY_ADDRESS"]); ?></h4>
+    </div>  -->
 </div>
 <div id="loading" style="display:none;"></div>
+<?php 
+if (function_exists('wp_is_block_theme') && wp_is_block_theme()) {
+    block_template_part('footer');
+    wp_footer();
+} else {
+    get_footer();
+} 
+?>
 </body>
 </html>
 <?php  exit;  ?>

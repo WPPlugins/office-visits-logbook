@@ -5,7 +5,7 @@
     Description: A WordPress plugin to record company office visits. It will save office visitor's name, visit reason, visit type, visit date, time in and time out into database. After plugin activation, go to the "Settings" menu to find the plugin admin page. By default, when you activate this plugin, it will automatically create a visit landing page for you. For some themes, if it does not automatically create a visit landing page for you, add this plugin root folder template-officevisitslogbook.php file to your template folder. For example, if you are using theme twentytwenty, then add the template-officevisitslogbook.php file to this folder: wordpress\wp-content\themes\twentytwenty\templates. Then you can create a new page (not a new post) using this template. When you use the template method to create a new visit page, do not set the page title to "officevisitslogbook". If you set the page title to "officevisitslogbook", it could conflict with the page automatically created when you activate this plugin. Please read the documents in the admin plugin setting page before using this software.
     Author: Ming's IT Services Ltd.
     Year: 2020-05-07
-    Version: 1.1.5
+    Version: 1.1.6
     All rights reserved.
     Author URI: https://www.mingsitservices.ca/
     Disclaimer: While Ming's IT Services Ltd. makes every effort to deliver high quality products, we do not 
@@ -75,7 +75,7 @@ function dragonvisitzyx987_createFirstAdminUser()
     if(count($userdetails) !== 1) {
         if(intval($current_user->data->ID) > 0 && in_array( 'administrator', (array) $current_user->roles )) {
             //if wp_dragonvisitzyx987_users table does not have an admin user yet, add this user to wp_dragonvisitzyx987_users table automatically
-            if(!dragonvisitzyx987_users_already_has_admin_user()) {
+            //if(!dragonvisitzyx987_users_already_has_admin_user()) {
                 require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
                 $table_name = 'wp_dragonvisitzyx987_users';
                 $firstname = 'admin';
@@ -215,7 +215,7 @@ function dragonvisitzyx987_createFirstAdminUser()
                     echo 'Mysqli is not supported by your system. ';
                     exit;
                 }
-            }
+            //}
         } else {
             echo "Invalid User. Please contact web admin to add you to this plugin's user list: wp_dragonvisitzyx987_users table. You need to enter your first name, last name, and createtimeutc (e.g. ‘2022-01-01’). You also need to set canreadinadminpage, cancreateinadminpage, caneditinadminpage, canactivateinadminpage, candeactivateinadminpage to 1. You can also set reportto to your supervisor’s ID in the wp_users table. Then add this record to wp_dragonvisitzyx987_users table. See the root folder, documentation_dragonvisit.pdf file for details.";
             exit;
@@ -468,7 +468,7 @@ function dragonvisitzyx987_createWebpage()
 {
     global $wpdb;
     $title = "Office Visits Log Book";
-    $slug = 'officevisitslogbook';
+    $slug = "officevisitslogbook";
 
     // Search for an existing page with the specified page slug.
     $valid_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status NOT IN ( 'pending', 'trash', 'future', 'auto-draft' )  AND post_name = %s LIMIT 1;", $slug ) );
@@ -534,15 +534,29 @@ function dragonvisitzyx987_admin()
 
 function dragonvisitzyx987_admin_go_pro()
 {
-	echo '<div class="wrap"><h1>Our pro version has a decent welcome page (you can use your company\'s image to replace the background image). Plus, you can export visits into an excel file. You can get the pro version in here:</h1><br/><a href="https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress" style="font-size:23px;">https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress</a></div><br/>'
+	echo '<div class="wrap"><h1>Our pro version has a decent welcome page (you can use your company\'s image to replace the background image). It does not use stored procedures and sqli extension. So you can install this plugin on any cloud platform, even free wordpress platform such as https://infinityfreeapp.com. Plus, you can export visits into an excel file. You can get the pro version in here:</h1><br/><a href="https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress" style="font-size:23px;">https://www.codester.com/items/39162/office-visits-logbook-plugin-for-wordpress</a></div><br/>'
 	
+	. '<br/><div class="wrap"><h1>Demo is here:</h1><br/><a href="https://mingsitservicesfree.infinityfreeapp.com/officevisitslogbookpro/" style="font-size:23px;">https://mingsitservicesfree.infinityfreeapp.com/officevisitslogbookpro/</a></div><br/>'
+
+	. '<br/><div class="wrap"><h1>Demo log in URL:</h1><br/><a href="https://mingsitservicesfree.infinityfreeapp.com/wp-admin/" style="font-size:23px;">https://mingsitservicesfree.infinityfreeapp.com/wp-admin/</a></div>'
+	
+	. '<div class="wrap"><h1>Username: test</h1></div>'
+	
+	. '<div class="wrap"><h1>Password: test</h1><br/></div>'
+	
+	. '<br/><div class="wrap"><h1>Youtube Link:</h1><br/><a href="https://www.youtube.com/watch?v=ejDUh_D4Kow" style="font-size:23px;">https://www.youtube.com/watch?v=ejDUh_D4Kow</a></div>'
+
+	. '<br/><div style=\'height:800px;width:1800px;background-image: url("' . plugins_url( 'images/compare.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>'	
+
 	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/001.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>'
 	
 	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/002.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>'
 	
 	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/003.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>'
+
+	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/004.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>'
 	
-	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/004.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>';
+	. '<div style=\'height:400px;width:600px;background-image: url("' . plugins_url( 'images/005.png', __FILE__ ) . '");background-size: cover;background-position: center;background-repeat: no-repeat;\'></div>';
 }
 
 function dragonvisitzyx987_admin_actions()
@@ -557,10 +571,11 @@ function dragonvisitzyx987_admin_actions()
         'manage_options',                   // Capability
         'office-visits-logbook-go-pro',     // Submenu Slug
         'dragonvisitzyx987_admin_go_pro'    // Callback function
-    );
+    );	
 }
 add_action('admin_menu', 'dragonvisitzyx987_admin_actions');
 
+/*
 function dragonvisitzyx987_load_landing_page()
 {
     $urlparts = wp_parse_url(home_url());
@@ -573,14 +588,26 @@ function dragonvisitzyx987_load_landing_page()
     $post_id = url_to_postid($actual_url);
     if($post_id <= 0) {return;}
     $currentpost = get_post($post_id);
-    //error_log("at 550, actual_url: " . $actual_url);
-    //error_log("at 551, post_id: " . $post_id);
-    //error_log("at 552, current Post: " . json_encode($currentpost));
+    error_log("at 550, actual_url: " . $actual_url);
+    error_log("at 551, post_id: " . $post_id);
+    error_log("at 552, current Post: " . json_encode($currentpost));
     if($currentpost->post_name !== 'officevisitslogbook') {return;}
 
-    dragonvisitzyx987_showLandingPage();
+	global $post;
+
+	if ($post && $post->post_name === 'officevisitslogbook') {
+		dragonvisitzyx987_showLandingPage();
+	}
 }
-add_action('init', 'dragonvisitzyx987_load_landing_page');
+add_action('init', 'dragonvisitzyx987_load_landing_page');*/
+
+
+add_action('template_redirect', function () {
+    if (is_page('officevisitslogbook')) {
+        include_once dirname(__FILE__) . '/' . "dragonvisitzyx987_landingpage.php";
+        //exit;
+    }
+});
 
 function dragonvisitzyx987_validateDate($date, $format = 'Y-m-d H:i:s')
 {
@@ -631,6 +658,7 @@ function dragonvisitzyx987_getVisits_not_by_ajax($amountperpage, $pagenumber, $m
     $fromdate = $fromdate === '' ? '1000-01-01' : $fromdate;
     $todate = $todate === '' ? '9999-12-31' : $todate;
     $needToCallStoredProcedure = true;
+	$table_name_prefix = 'wp_dragonvisitzyx987';
     $table_name = $table_name_prefix . '_users';
     $sql = "SELECT value FROM $table_name3 WHERE status = 1 AND name = 'SHOW_ALL_VISITS_WHEN_NOT_SEARCH' LIMIT 1 ";
     $temp = $wpdb->get_results($sql);
@@ -4082,10 +4110,10 @@ function dragonvisitzyx987_dropAllTables()
     }
 }
 
-function dragonvisitzyx987_showLandingPage()
+/*function dragonvisitzyx987_showLandingPage()
 {
     include_once dirname(__FILE__) . '/' . "dragonvisitzyx987_landingpage.php";
-}
+}*/
 
 function dragonvisitzyx987_saveToLogTable($message, $processname  = '', $type = 'info', $userid = null)
 {
@@ -4439,10 +4467,38 @@ function dragonvisitzyx987_user_has_role($user_id, $role_name)
  * @since  1.0
  */
 function dragonvisitzyx987_login_redirect( $redirect_to, $request, $user ) {
-	if ( 'user3' === $user->user_login ) {
+	if ( $user !== null && 'user3' === $user->user_login ) {
 		return home_url( '/officevisitslogbook' );
 	} else {
 		return $redirect_to;
 	}
 }
 add_filter( 'login_redirect', 'dragonvisitzyx987_login_redirect', 10, 3 );
+
+/**
+ * Generate Installation ID.
+ *
+ *
+ * @return string
+ * @since  1.0
+ */
+function office_visits_get_installation_id() {
+
+    $option_name = 'office_visits_installation_id';
+
+    $installation_id = get_option( $option_name, '' );
+
+    if ( empty( $installation_id ) ) {
+
+        $installation_id = wp_generate_uuid4();
+
+        add_option(
+            $option_name,
+            $installation_id,
+            '',
+            false
+        );
+    }
+
+    return $installation_id;
+}
